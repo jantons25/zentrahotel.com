@@ -5,7 +5,7 @@
 // Usa el web component <cb-multi-property-date-picker> de Immersive Experience 2.0:
 // muestra un selector de sede + check-in / check-out + botón de búsqueda en una sola
 // fila (`layout="horizontal"`) y redirige al Booking Engine de la propiedad elegida.
-// El script se carga una vez en el layout raíz (`siteConfig.cloudbeds.scriptUrl`).
+// El script se carga una vez en el layout raíz (`siteConfig.cloudbeds.loader`).
 //
 // El web component ya pinta su propia tarjeta blanca, por eso su contenedor aquí no
 // lleva fondo ni sombra: duplicarlos dejaba un panel blanco alrededor del motor.

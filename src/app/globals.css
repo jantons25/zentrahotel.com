@@ -171,3 +171,63 @@
   display: block;
   width: 100%;
 }
+
+/* Capas de los componentes de Cloudbeds (Immersive Experience 2.0). Lo "sticky" de
+   Cloudbeds queda bajo el header del sitio; la ventana emergente, los popovers del
+   calendario y los tooltips siguen por encima de todo, con sus valores por defecto. */
+.cb-bookingengine-root {
+  --booking-engine-zIndices-sticky: 30;
+}
+
+/* Botón "Reservar" de Cloudbeds (<cb-book-now-button>): se pinta fuera del shadow
+   DOM con la clase que le pasamos en `class-name`, así que toma la píldora del sitio. */
+cb-book-now-button .zentra-book-now {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.85rem 1.6rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: background-color var(--duration-normal) ease;
+}
+
+cb-book-now-button .zentra-book-now:hover {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+cb-book-now-button .zentra-book-now:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  cb-book-now-button .zentra-book-now {
+    transition: none;
+  }
+}
+
+/* Páginas de sede en celular y tablet: deja sitio a la barra de reserva fija para que
+   no tape el pie de página. */
+@media (width < 64rem) {
+  body:has([data-venue-booking-bar]) {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* WhatsApp y "volver arriba" suben sobre la barra. */
+  body:has([data-venue-booking-bar]) [data-floating="whatsapp"] {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  body:has([data-venue-booking-bar]) [data-floating="scroll-top"] {
+    bottom: calc(9.75rem + env(safe-area-inset-bottom));
+  }
+}

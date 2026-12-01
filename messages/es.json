@@ -127,14 +127,6 @@
       "countdownLastDay": "Último día",
       "countdownEnded": "Oferta finalizada"
     },
-    "services": {
-      "eyebrow": "Servicios",
-      "titleA": "Nuestros",
-      "titleEmphasis": "servicios.",
-      "lead": "Todo pensado para que solo te preocupes por descansar. Wi-Fi 5G, desayuno buffet, servicio 24/7 y detalles que hacen tu estadía sencilla, cómoda y segura.",
-      "ctaBook": "Reservar ahora",
-      "listAria": "{count} servicios incluidos"
-    },
     "roomsShowcase": {
       "eyebrow": "Habitaciones",
       "titleA": "Conoce nuestras",
@@ -263,15 +255,11 @@
       "ctaAria": "Reservar por WhatsApp: {offer}",
       "whatsappPrefill": "Hola, quiero reservar la promoción «{offer}» en {venue}. Código: {code}"
     },
-    "venues": {
-      "eyebrow": "Nuestras sedes",
-      "titleA": "Tres hoteles y un coworking en el",
-      "titleEmphasis": "centro de Chiclayo.",
-      "lead": "Elige la sede que mejor te queda: todas están a pocos minutos de la Plaza de Armas, el centro financiero y la zona comercial.",
-      "cardEyebrow": "Sede",
-      "cta": "Ver más",
-      "ctaAria": "Ver más sobre {venue}",
-      "whatsappPrefill": "Hola, quiero información sobre {venue}."
+    "hotelIntros": {
+      "ctaBook": "Reservar",
+      "ctaAria": "Reservar en {name} (abre el motor de reservas en una pestaña nueva)",
+      "ratingsAria": "Calificaciones de {name} en agencias de viaje en línea",
+      "reviews": "{count, plural, one {# reseña} other {# reseñas}} en {ota}"
     }
   },
   "corporate": {
@@ -604,58 +592,112 @@
     "prefix": "Oferta flash",
     "ctaAria": "Ver las ofertas de Zentra Hotel"
   },
-  "welcomePromo": {
-    "floatingEyebrow": "Regístrate y gana",
-    "floatingTitle": "Hasta 10% de descuento adicional",
-    "dismiss": "Ocultar la promoción",
-    "close": "Cerrar",
-    "title": "Regístrate y gana hasta 10% de descuento",
-    "titleEmphasis": "adicional.",
-    "lead": "Únete al programa de beneficios de Zentra Hotel, sin costo de membresía, y recibe tu código de bienvenida en el correo.",
-    "benefitRates": "Tarifas y beneficios exclusivos para socios.",
-    "benefitExperiences": "Acceso preferente a las experiencias Zen.",
-    "benefitBirthday": "Sorpresa de cumpleaños en tu estadía.",
-    "form": {
-      "firstName": "Nombres",
-      "lastName": "Apellidos",
-      "documentType": "Tipo de documento",
-      "documentDni": "DNI",
-      "documentCe": "Carné de extranjería",
-      "documentPassport": "Pasaporte",
-      "documentNumber": "Número de documento",
-      "email": "Correo electrónico",
-      "terms": "Acepto los Términos y Condiciones y la Política de privacidad de Zentra Hotel.",
-      "marketing": "Acepto recibir publicidad y el tratamiento de mis datos con fines comerciales.",
-      "submit": "Quiero mi descuento",
-      "submitting": "Enviando…",
-      "footnote": "Enviamos tu código de bienvenida al correo que registres. Puedes darte de baja cuando quieras.",
-      "errorFirstName": "Ingresa tus nombres.",
-      "errorLastName": "Ingresa tus apellidos.",
-      "errorDocument": "Ingresa un número de documento válido.",
-      "errorEmail": "Ingresa un correo electrónico válido.",
-      "errorTerms": "Debes aceptar los términos y condiciones.",
-      "errorSubmit": "No pudimos completar tu registro. Inténtalo de nuevo en unos minutos.",
-      "successTitle": "¡Listo! Ya eres parte de Zentra.",
-      "successLead": "Revisa tu correo: te enviamos el código de bienvenida para usarlo en tu próxima reserva directa.",
-      "successCta": "Cerrar"
-    },
-    "floatingLead": "Afíliate sin costo y recibe tu código de bienvenida en el correo.",
-    "floatingCta": "Quiero mi descuento"
-  },
   "venuePage": {
-    "rooms": {
-      "eyebrow": "Alojamiento",
-      "title": "Nuestras habitaciones",
-      "lead": "De la Clásica a la Suite. Las tarifas cambian según la temporada y el canal, así que se consultan en el motor de reservas.",
-      "ctaSeeAll": "Ver todas las habitaciones",
-      "openDetail": "Ver detalle de {room}",
+    "spaces": {
+      "eyebrow": "Espacios",
+      "title": "Conoce {name}",
+      "lead": "Toca una foto para ver la ficha de la habitación o recorre todos los espacios de la sede.",
+      "seeAll": "Ver todos los espacios",
+      "openRoom": "Ver la ficha de la habitación {room}",
+      "openArea": "Ver las fotos de {area}"
+    },
+    "overview": {
+      "eyebrow": "La sede",
+      "title": "Sobre {name}",
+      "showMore": "Mostrar más",
+      "showLess": "Mostrar menos",
+      "activitiesTitle": "Qué tienes cerca",
+      "distanceNote": "Distancias y tiempos aproximados desde el hotel."
+    },
+    "rest": {
+      "eyebrow": "{count, plural, one {# tipo de habitación} other {# tipos de habitación}}",
+      "title": "Tu lugar de descanso",
+      "prev": "Habitaciones anteriores",
+      "next": "Más habitaciones",
+      "region": "Tipos de habitación",
+      "noPhotos": "Fotos próximamente"
+    },
+    "room": {
       "close": "Cerrar",
       "prev": "Foto anterior",
       "next": "Foto siguiente",
-      "goTo": "Ir a la foto {index}",
-      "amenitiesTitle": "Servicios de la habitación",
-      "rateNote": "Consultar tarifa",
-      "ctaAvailability": "Consultar disponibilidad"
+      "goTo": "Ver la foto {index} de {total}",
+      "amenitiesTitle": "En la habitación",
+      "capacity": "{count, plural, one {# persona} other {Hasta # personas}}",
+      "view": {
+        "interior": "Vista interior",
+        "street": "Vista a la calle"
+      },
+      "climate": {
+        "fan": "Ventilador",
+        "ac": "Aire acondicionado",
+        "fanSomeAc": "Ventilador (algunas con aire acondicionado, consúltalo)"
+      },
+      "gallery": "Ver todas las fotos",
+      "noPhotos": "Pronto subiremos las fotos de esta habitación.",
+      "cta": "Ver disponibilidad"
+    },
+    "amenities": {
+      "bath": "Baño privado con agua caliente",
+      "tv": "Smart TV con canales nacionales",
+      "desk": "Escritorio",
+      "closet": "Closet",
+      "towels": "Toallas",
+      "wifi": "Wi-Fi",
+      "breakfast": "Desayuno buffet incluido",
+      "fridge": "Frigobar",
+      "key": "Llave electrónica",
+      "jacuzzi": "Tina jacuzzi"
+    },
+    "services": {
+      "eyebrow": "Servicios",
+      "title": "Lo que ofrece el hotel",
+      "showAll": "Mostrar los {count} servicios",
+      "showLess": "Mostrar menos"
+    },
+    "location": {
+      "eyebrow": "Ubicación",
+      "titleA": "En el centro",
+      "titleEmphasis": "de Chiclayo.",
+      "lead": "{name} está en {address}. Estas son las paradas que tienes a mano.",
+      "ctaDirections": "Cómo llegar",
+      "mapTitle": "Mapa de ubicación de {name}"
+    },
+    "policies": {
+      "eyebrow": "Antes de llegar",
+      "title": "Lo que debes saber",
+      "showMore": "Mostrar más",
+      "showMoreAria": "Mostrar más: {title}",
+      "close": "Cerrar"
+    },
+    "gallery": {
+      "back": "Volver a {name}",
+      "share": "Compartir",
+      "copied": "Enlace copiado",
+      "title": "Recorrido fotográfico",
+      "lead": "{count} fotos de {name}: cada tipo de habitación, el comedor del desayuno y los baños. Toca una foto para verla en grande.",
+      "indexAria": "Categorías del recorrido fotográfico",
+      "photos": "{count, plural, one {# foto} other {# fotos}}",
+      "open": "Ampliar foto: {alt}",
+      "metaTitle": "Fotos de {name}",
+      "metaDescription": "Recorrido fotográfico de {name} en Chiclayo: habitaciones, comedor del desayuno y baños. Mira cada espacio antes de reservar directo.",
+      "viewer": {
+        "label": "Visor de fotos",
+        "close": "Cerrar visor",
+        "prev": "Foto anterior",
+        "next": "Foto siguiente",
+        "counter": "{current} / {total}"
+      }
+    },
+    "booking": {
+      "aria": "Reservar en {name}",
+      "eyebrow": "Reserva directa",
+      "submit": "Ver disponibilidad",
+      "note": "Te llevamos al motor de reservas oficial de la sede, en una pestaña nueva.",
+      "barLead": "Desayuno buffet incluido",
+      "bookNow": "Reservar",
+      "close": "Cerrar",
+      "openEngine": "Abrir el motor de reservas"
     }
   },
   "thankYou": {

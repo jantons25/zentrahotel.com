@@ -1,5 +1,5 @@
 // Sección de ubicación: cards de ventajas cercanas + croquis de ubicación con panel de dirección.
-// Va sobre el tono claro de marca (--accent) para abrir el bloque tras el campo navy de sedes.
+// Va sobre el tono claro de marca (--accent) para cerrar el recorrido tras las secciones de cada hotel.
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowUpRight, MapPin } from "lucide-react";

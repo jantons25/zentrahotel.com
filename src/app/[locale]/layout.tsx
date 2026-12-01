@@ -1,6 +1,5 @@
 // Layout raíz por locale: tipografía global, metadata SEO y estructura común (header, footer, flotantes).
 import type { Metadata } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -10,7 +9,6 @@ import { ScrollToTop } from "@/components/common/scroll-to-top";
 import { WhatsAppButton } from "@/components/common/whatsapp-button";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { WelcomePromo } from "@/features/promo-modal/components/welcome-promo";
 import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
@@ -78,14 +76,22 @@ gtag('js', new Date());
 gtag('config', '${siteConfig.googleAdsId}');`,
           }}
         />
+        {/* Web components del Booking Engine de Cloudbeds (Immersive Experience 2.0),
+            con el cargador oficial. Va como <script> directo: el cargador lee su propio
+            `data-entry` con `document.currentScript`. Sin `type="text/plain"` del
+            ejemplo de Cloudbeds, que solo sirve con un gestor de consentimiento (CMP);
+            `data-categories="essential"` queda por si se instala uno. Los elementos
+            <cb-*> se activan cuando el script termina de cargar. */}
+        <script
+          async
+          data-entry="immersive"
+          data-categories="essential"
+          src={siteConfig.cloudbeds.loader.src}
+          integrity={siteConfig.cloudbeds.loader.integrity}
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="flex min-h-full flex-col">
-        {/* Web components del Booking Engine de Cloudbeds (Immersive Experience 2.0).
-            Debe cargarse antes de que el navegador analice las etiquetas <cb-*>. */}
-        <Script
-          src={siteConfig.cloudbeds.scriptUrl}
-          strategy="beforeInteractive"
-        />
         <NextIntlClientProvider>
           {/* Banner de ofertas flash oculto hasta que haya promociones activas:
               reactivarlo con banner={<FlashOffersBanner />} y --h-flash en globals.css. */}
@@ -94,7 +100,6 @@ gtag('config', '${siteConfig.googleAdsId}');`,
           <Footer />
           <WhatsAppButton />
           <BookingFloatingButton />
-          <WelcomePromo />
           <ScrollToTop />
         </NextIntlClientProvider>
       </body>

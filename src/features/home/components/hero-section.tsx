@@ -22,6 +22,7 @@ export async function HeroSection() {
     alt: pick(slide.alt, locale),
     title: pick(slide.title, locale),
     titleEmphasis: pick(slide.titleEmphasis, locale),
+    emphasisFirst: slide.emphasisFirst ?? false,
     subtitle: pick(slide.subtitle, locale),
   }));
 

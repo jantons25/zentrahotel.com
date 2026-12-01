@@ -1,6 +1,25 @@
-// Cuerpo compartido de las tres páginas de sede: hero propio + "Nuestras habitaciones".
+// Cuerpo compartido de las tres páginas de sede (docs/plan-landing-sedes.md, Fase 3):
+//
+// 1. Hero con el motor de reservas de la sede.
+// 2. Mosaico de espacios.
+// 3. Zona de dos columnas: descripción y actividades, "Tu lugar de descanso" y
+//    servicios; a la derecha (lg+) la tarjeta de reserva fija.
+// 4. Ubicación y 5. "Lo que debes saber".
+// En celular y tablet la reserva va en la barra inferior fija.
+import { Container } from "@/components/common/container";
+import {
+  VenueBookingBar,
+  VenueBookingCard,
+} from "@/features/venues/components/venue-booking-aside";
 import { VenueHeroSection } from "@/features/venues/components/venue-hero-section";
-import { VenueRoomsSection } from "@/features/venues/components/venue-rooms-section";
+import { VenueLocation } from "@/features/venues/components/venue-location";
+import { VenueOverview } from "@/features/venues/components/venue-overview";
+import { VenuePolicies } from "@/features/venues/components/venue-policies";
+import { VenueRestSection } from "@/features/venues/components/venue-rest-section";
+import { VenueRooms } from "@/features/venues/components/venue-rooms";
+import { VenueServices } from "@/features/venues/components/venue-services";
+import { VenueSpacesMosaic } from "@/features/venues/components/venue-spaces-mosaic";
+import { fontVenuesDisplay } from "@/features/venues/config/venues-fonts";
 import { venuePages } from "@/features/venues/data/venue-pages";
 import type { VenueSlug } from "@/features/venues/types";
 
@@ -8,9 +27,28 @@ export function VenuePageView({ slug }: { slug: VenueSlug }) {
   const venue = venuePages[slug];
 
   return (
-    <>
+    <div className={fontVenuesDisplay.variable}>
       <VenueHeroSection venue={venue} />
-      <VenueRoomsSection venue={venue} />
-    </>
+
+      <VenueRooms venue={venue}>
+        <VenueSpacesMosaic venue={venue} />
+
+        <Container className="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14 xl:gap-20">
+          <div className="min-w-0 divide-y divide-secondary/10">
+            <VenueOverview venue={venue} />
+            <VenueRestSection venue={venue} />
+            <VenueServices venue={venue} />
+          </div>
+          {/* La columna se estira a la altura de la zona; la tarjeta queda fija. */}
+          <div className="hidden py-12 md:py-14 lg:block">
+            <VenueBookingCard venue={venue} />
+          </div>
+        </Container>
+      </VenueRooms>
+
+      <VenueLocation venue={venue} />
+      <VenuePolicies venue={venue} />
+      <VenueBookingBar venue={venue} />
+    </div>
   );
 }

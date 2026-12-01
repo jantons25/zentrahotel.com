@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 
 import { mainNav, siteConfig } from "@/config/site";
 import { getPublishedSlugs } from "@/features/blog/lib/get-post";
+import { venuePageSlugs } from "@/features/venues/data/venue-pages";
 import { routing } from "@/i18n/routing";
 
 function buildLocaleUrl(locale: string, href: string) {
@@ -15,9 +16,11 @@ function buildLocaleUrl(locale: string, href: string) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  // Rutas fijas del menú principal + un detalle por artículo publicado del diario.
+  // Rutas fijas del menú principal + la galería de espacios de cada sede + un detalle
+  // por artículo publicado del diario.
   const routes = [
     ...mainNav.map((item) => item.href),
+    ...venuePageSlugs.map((slug) => `/${slug}/espacios`),
     ...getPublishedSlugs().map((slug) => `/blog/${slug}`),
   ];
 

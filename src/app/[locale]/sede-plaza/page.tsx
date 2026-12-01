@@ -1,21 +1,19 @@
-// Página de la sede: hero con carrusel y motor de reservas propios + mosaico de habitaciones.
+// Página de la sede: hero con su motor de reservas, mosaico de espacios, habitaciones,
+// servicios, ubicación y políticas (ver VenuePageView).
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import { VenuePageView } from "@/features/venues/components/venue-page-view";
-import { venuePages } from "@/features/venues/data/venue-pages";
-
-const venue = venuePages["sede-plaza"];
-
-export const metadata: Metadata = {
-  title: venue.name,
-  description: venue.metaDescription.es,
-  alternates: { canonical: "/sede-plaza" },
-};
+import { venueMetadata } from "@/features/venues/lib/venue-metadata";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  return venueMetadata("sede-plaza", locale);
+}
 
 export default async function Page({ params }: Props) {
   const { locale } = await params;

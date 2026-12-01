@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { CalendarCheck } from "lucide-react";
 
 import { usePathname } from "@/i18n/navigation";
-import { bookingLinkProps } from "@/lib/booking";
+import { bookingLinkProps, isVenuePath } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
 const IDLE_BEFORE_EXPAND = 3200;
@@ -44,8 +44,14 @@ export function BookingFloatingButton() {
   const expanded = autoExpanded || interacting;
 
   // En la landing corporativa se sustituye por el botón "Hablar con un asesor";
-  // en la de agradecimiento el huésped ya reservó y la acción es pagar.
-  if (pathname === "/empresa" || pathname === "/gracias-reserva") return null;
+  // en la de agradecimiento el huésped ya reservó y la acción es pagar. En las
+  // páginas de sede reservan la tarjeta lateral y la barra inferior de Cloudbeds.
+  if (
+    pathname === "/empresa" ||
+    pathname === "/gracias-reserva" ||
+    isVenuePath(pathname)
+  )
+    return null;
 
   return (
     <a

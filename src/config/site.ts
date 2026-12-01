@@ -15,8 +15,17 @@ export const siteConfig = {
   // antecede a `.cloudbeds.com` en la URL del Group Booking Engine. NO es el dominio
   // del sitio ni el código de propiedad de `hotels.cloudbeds.com/reservation/XXXX`.
   cloudbeds: {
-    scriptUrl:
-      "https://static1.cloudbeds.com/booking-engine/latest/static/js/immersive-experience/cb-immersive-experience.js",
+    // Cargador oficial (guía "Immersive Experience 2.0", act. 02-nov-2026). Reemplaza
+    // al uso directo de `cb-immersive-experience.js`, que la guía marca como obsoleto:
+    // lee `data-entry`, baja el manifiesto `remote-entries.json` y carga ese mismo
+    // bundle con su propio `integrity` y respaldo entre CDNs. El hash es el que publica
+    // Cloudbeds para `loader.js` (verificado el 01-dic-2026); si Cloudbeds lo cambia,
+    // el navegador bloquea el script y hay que copiar el nuevo de la guía.
+    loader: {
+      src: "https://static1.cloudbeds.com/booking-engine/latest/loader.js",
+      integrity:
+        "sha384-hd98w88pqnDT+lRLwyII/mRmbacols+VWYZF3HKdxnIlTYO+cF38GA1/I/+V8U4a",
+    },
     // Vacío a propósito: "zentrahotels" no es una Organización real de Cloudbeds y el
     // web component respondía "Error al cargar las propiedades", dejando la barra
     // inutilizable. Sin subdominio se pinta la barra propia, que ya redirige al

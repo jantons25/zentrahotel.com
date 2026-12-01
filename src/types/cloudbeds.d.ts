@@ -1,6 +1,6 @@
 // Declaración de los web components del Booking Engine de Cloudbeds
 // (Immersive Experience 2.0) para que TypeScript los acepte en JSX.
-// Los atributos son los documentados para <cb-multi-property-date-picker>.
+// Atributos según las guías de Cloudbeds (date pickers e Immersive Experience 2.0).
 import "react";
 
 declare module "react" {
@@ -36,6 +36,27 @@ declare module "react" {
         currency?: string;
         "class-name"?: string;
         "custom-url"?: string;
+      };
+      // Motor completo en ventana emergente, abierto desde un botón propio de Cloudbeds.
+      "cb-book-now-button": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      > & {
+        /** Código de propiedad de 6 caracteres. Obligatorio. */
+        "property-code": string;
+        label?: string;
+        "close-label"?: string;
+        /** Alto y ancho de la ventana emergente (p. ej. "90vh", "90vw"). */
+        height?: string;
+        width?: string;
+        "class-name"?: string;
+        lang?: string;
+        currency?: string;
+        "hide-property-info"?: "yes" | "no";
+        "hide-custom-header"?: "yes" | "no";
+        "hide-custom-footer"?: "yes" | "no";
+        "ignore-search-params"?: "yes" | "no";
+        "disable-css-title-reset"?: "yes" | "no";
       };
     }
   }

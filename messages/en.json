@@ -127,14 +127,6 @@
       "countdownLastDay": "Last day",
       "countdownEnded": "Offer ended"
     },
-    "services": {
-      "eyebrow": "Services",
-      "titleA": "Our",
-      "titleEmphasis": "services.",
-      "lead": "Every detail thought out so you only have to worry about resting. 5G Wi-Fi, buffet breakfast, 24/7 service, and touches that make your stay simple, comfortable, and safe.",
-      "ctaBook": "Book now",
-      "listAria": "{count} services included"
-    },
     "roomsShowcase": {
       "eyebrow": "Rooms",
       "titleA": "Meet our",
@@ -263,15 +255,11 @@
       "ctaAria": "Book on WhatsApp: {offer}",
       "whatsappPrefill": "Hi, I would like to book the «{offer}» offer at {venue}. Code: {code}"
     },
-    "venues": {
-      "eyebrow": "Our locations",
-      "titleA": "Three hotels and one coworking in",
-      "titleEmphasis": "downtown Chiclayo.",
-      "lead": "Pick the location that suits you best: all of them are minutes from the main square, the financial district and the shopping area.",
-      "cardEyebrow": "Location",
-      "cta": "See more",
-      "ctaAria": "See more about {venue}",
-      "whatsappPrefill": "Hi, I would like information about {venue}."
+    "hotelIntros": {
+      "ctaBook": "Book now",
+      "ctaAria": "Book at {name} (opens the booking engine in a new tab)",
+      "ratingsAria": "{name} ratings on online travel agencies",
+      "reviews": "{count, plural, one {# review} other {# reviews}} on {ota}"
     }
   },
   "corporate": {
@@ -604,58 +592,112 @@
     "prefix": "Flash offer",
     "ctaAria": "See Zentra Hotel offers"
   },
-  "welcomePromo": {
-    "floatingEyebrow": "Sign up and get",
-    "floatingTitle": "Up to 10% extra discount",
-    "dismiss": "Hide this offer",
-    "close": "Close",
-    "title": "Sign up and get up to 10%",
-    "titleEmphasis": "extra off.",
-    "lead": "Join the Zentra Hotel benefits programme, free of charge, and get your welcome code by email.",
-    "benefitRates": "Exclusive member rates and benefits.",
-    "benefitExperiences": "Priority access to Zen experiences.",
-    "benefitBirthday": "A birthday surprise during your stay.",
-    "form": {
-      "firstName": "First name",
-      "lastName": "Last name",
-      "documentType": "Document type",
-      "documentDni": "National ID",
-      "documentCe": "Foreign resident card",
-      "documentPassport": "Passport",
-      "documentNumber": "Document number",
-      "email": "Email address",
-      "terms": "I accept the Terms and Conditions and the Privacy Policy of Zentra Hotel.",
-      "marketing": "I agree to receive marketing and the processing of my data for commercial purposes.",
-      "submit": "Get my discount",
-      "submitting": "Sending…",
-      "footnote": "We send your welcome code to the email you register. You can unsubscribe at any time.",
-      "errorFirstName": "Enter your first name.",
-      "errorLastName": "Enter your last name.",
-      "errorDocument": "Enter a valid document number.",
-      "errorEmail": "Enter a valid email address.",
-      "errorTerms": "You must accept the terms and conditions.",
-      "errorSubmit": "We could not complete your registration. Please try again in a few minutes.",
-      "successTitle": "You are in! Welcome to Zentra.",
-      "successLead": "Check your inbox: we have sent the welcome code to use on your next direct booking.",
-      "successCta": "Close"
-    },
-    "floatingLead": "Join free and get your welcome code by email.",
-    "floatingCta": "Get my discount"
-  },
   "venuePage": {
-    "rooms": {
-      "eyebrow": "Stay",
-      "title": "Our rooms",
-      "lead": "From the Classic to the Suite. Rates change with the season and the channel, so they are quoted in the booking engine.",
-      "ctaSeeAll": "See all rooms",
-      "openDetail": "See details for {room}",
+    "spaces": {
+      "eyebrow": "Spaces",
+      "title": "Discover {name}",
+      "lead": "Tap a photo to see the room details, or browse every space at this location.",
+      "seeAll": "See all spaces",
+      "openRoom": "See the details of the {room} room",
+      "openArea": "See photos of the {area}"
+    },
+    "overview": {
+      "eyebrow": "The hotel",
+      "title": "About {name}",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "activitiesTitle": "What's nearby",
+      "distanceNote": "Approximate distances and times from the hotel."
+    },
+    "rest": {
+      "eyebrow": "{count, plural, one {# room type} other {# room types}}",
+      "title": "Where you'll rest",
+      "prev": "Previous rooms",
+      "next": "More rooms",
+      "region": "Room types",
+      "noPhotos": "Photos coming soon"
+    },
+    "room": {
       "close": "Close",
       "prev": "Previous photo",
       "next": "Next photo",
-      "goTo": "Go to photo {index}",
-      "amenitiesTitle": "Room amenities",
-      "rateNote": "Rate on request",
-      "ctaAvailability": "Check availability"
+      "goTo": "See photo {index} of {total}",
+      "amenitiesTitle": "In the room",
+      "capacity": "{count, plural, one {# guest} other {Up to # guests}}",
+      "view": {
+        "interior": "Interior view",
+        "street": "Street view"
+      },
+      "climate": {
+        "fan": "Fan",
+        "ac": "Air conditioning",
+        "fanSomeAc": "Fan (some with air conditioning, please ask)"
+      },
+      "gallery": "See all photos",
+      "noPhotos": "Photos of this room are coming soon.",
+      "cta": "Check availability"
+    },
+    "amenities": {
+      "bath": "Private bathroom with hot water",
+      "tv": "Smart TV with local channels",
+      "desk": "Desk",
+      "closet": "Wardrobe",
+      "towels": "Towels",
+      "wifi": "Wi-Fi",
+      "breakfast": "Breakfast buffet included",
+      "fridge": "Minibar",
+      "key": "Electronic key card",
+      "jacuzzi": "Jacuzzi tub"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "What the hotel offers",
+      "showAll": "Show all {count} services",
+      "showLess": "Show less"
+    },
+    "location": {
+      "eyebrow": "Location",
+      "titleA": "In the heart",
+      "titleEmphasis": "of Chiclayo.",
+      "lead": "{name} is at {address}. These are the spots within easy reach.",
+      "ctaDirections": "Get directions",
+      "mapTitle": "Location map of {name}"
+    },
+    "policies": {
+      "eyebrow": "Before you arrive",
+      "title": "Good to know",
+      "showMore": "Show more",
+      "showMoreAria": "Show more: {title}",
+      "close": "Close"
+    },
+    "gallery": {
+      "back": "Back to {name}",
+      "share": "Share",
+      "copied": "Link copied",
+      "title": "Photo tour",
+      "lead": "{count} photos of {name}: every room type, the breakfast dining room and the bathrooms. Tap a photo to see it full size.",
+      "indexAria": "Photo tour categories",
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "open": "Enlarge photo: {alt}",
+      "metaTitle": "Photos of {name}",
+      "metaDescription": "Photo tour of {name} in Chiclayo: rooms, the breakfast dining room and bathrooms. See every space before you book direct.",
+      "viewer": {
+        "label": "Photo viewer",
+        "close": "Close viewer",
+        "prev": "Previous photo",
+        "next": "Next photo",
+        "counter": "{current} / {total}"
+      }
+    },
+    "booking": {
+      "aria": "Book at {name}",
+      "eyebrow": "Book direct",
+      "submit": "Check availability",
+      "note": "We take you to this hotel's official booking engine, in a new tab.",
+      "barLead": "Breakfast buffet included",
+      "bookNow": "Book now",
+      "close": "Close",
+      "openEngine": "Open the booking engine"
     }
   },
   "thankYou": {

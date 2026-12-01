@@ -1,0 +1,117 @@
+/* Microanimaciones exclusivas de las secciones de presentación de cada hotel. */
+
+@keyframes hotel-intro-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  animation: hotel-intro-reveal-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Marcos que rotan fotos: fundido cruzado de 0.9 s y el mismo zoom lento del banner
+   (1.02 → 1.12, ease-out) sobre la foto visible. El zoom dura lo que la foto está en
+   pantalla más el fundido de salida (`--frame-zoom-ms`, lo fija el componente) y se
+   congela cuando el marco sale de pantalla. Solo crece la imagen: el marco recorta
+   (overflow hidden) y conserva su tamaño. */
+@keyframes hotel-intro-frame-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hotel-intro-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.frame {
+  transition: box-shadow 500ms ease;
+}
+
+/* Capa intermedia para el zoom del hover: escala aparte de la foto (que ya anima su
+   propio transform), así los dos efectos se suman sin pisarse. */
+.frameZoom {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+@media (hover: hover) {
+  .frame:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+  .frame:hover .frameZoom {
+    transform: scale(1.05);
+    filter: brightness(1.05);
+  }
+}
+
+.framePhoto {
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 900ms ease-in-out;
+}
+
+.framePhotoActive {
+  opacity: 1;
+  animation: hotel-intro-frame-zoom var(--frame-zoom-ms, 3900ms) ease-out
+    forwards;
+}
+
+/* La saliente conserva el zoom final mientras se desvanece, sin salto. */
+.framePhotoLeaving {
+  transform: scale(1.12);
+}
+
+.frame[data-playing="false"] .framePhotoActive {
+  animation-play-state: paused;
+}
+
+.frameLabel {
+  animation: hotel-intro-label-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  /* Queda el fundido entre fotos, sin zoom. */
+  .framePhotoActive,
+  .framePhotoLeaving {
+    transform: none;
+    animation: none;
+  }
+  .frame,
+  .frameZoom {
+    transition: none;
+  }
+  .frame:hover .frameZoom {
+    transform: none;
+  }
+  .frameLabel {
+    animation: none;
+  }
+}

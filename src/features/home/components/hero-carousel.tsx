@@ -16,6 +16,8 @@ export interface HeroCarouselSlide {
   alt: string;
   title: string;
   titleEmphasis: string;
+  /** El remate en itálica va antes que el título ligero. */
+  emphasisFirst?: boolean;
   subtitle: string;
 }
 
@@ -34,7 +36,6 @@ export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
   const [previous, setPrevious] = React.useState<number | null>(null);
   // "next" barre de izquierda a derecha; "prev" invierte el sentido.
   const [direction, setDirection] = React.useState<"next" | "prev">("next");
-  const [paused, setPaused] = React.useState(false);
 
   const go = React.useCallback(
     (nextIndex: number, dir: "next" | "prev") => {
@@ -48,23 +49,20 @@ export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
   const goNext = React.useCallback(() => go(index + 1, "next"), [go, index]);
   const goPrev = React.useCallback(() => go(index - 1, "prev"), [go, index]);
 
-  // Avance automático en bucle; se detiene con el puntero encima o con foco dentro.
+  // Avance automático en bucle con un intervalo fijo. No se pausa con el puntero ni
+  // con el foco: el motor de reservas vive dentro del hero y esa pausa alargaba el
+  // tiempo de cada banner. Como el temporizador depende de `index`, un clic en las
+  // flechas reinicia la cuenta.
   React.useEffect(() => {
-    if (paused || total < 2) return;
+    if (total < 2) return;
     const timer = setTimeout(goNext, AUTOPLAY_MS);
     return () => clearTimeout(timer);
-  }, [goNext, paused, total, index]);
+  }, [goNext, total, index]);
 
   const active = slides[index];
 
   return (
-    <div
-      className="absolute inset-0"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
+    <div className="absolute inset-0">
       {/* Capa de imágenes */}
       <div className="absolute inset-0 overflow-hidden bg-secondary">
         {slides.map((slide, position) => {
@@ -125,10 +123,21 @@ export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
               className={`${styles.copy} mt-5 font-[family-name:var(--font-hero-display)] text-[clamp(2.1rem,6vw,5rem)] leading-[0.98] font-light tracking-[-0.02em] text-balance text-white md:mt-6`}
               style={{ "--copy-delay": "120ms" } as React.CSSProperties}
             >
-              {active.title}{" "}
-              <span className="font-normal text-primary italic">
-                {active.titleEmphasis}
-              </span>
+              {active.emphasisFirst ? (
+                <>
+                  <span className="font-normal text-primary italic">
+                    {active.titleEmphasis}
+                  </span>{" "}
+                  {active.title}
+                </>
+              ) : (
+                <>
+                  {active.title}{" "}
+                  <span className="font-normal text-primary italic">
+                    {active.titleEmphasis}
+                  </span>
+                </>
+              )}
             </h1>
 
             <p
