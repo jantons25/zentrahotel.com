@@ -185,7 +185,13 @@
   ) {
   height: 36px;
   min-height: 0;
-  padding: 2px 6px;
+  /* Cloudbeds fija `min-width: 120px` y `width: 100%`: dos botones + icono + flecha
+     (294 px) no caben en los 221 px de la tarjeta lateral y "Check-out" se salía. Cada
+     botón pasa a repartirse el ancho disponible. */
+  width: auto;
+  min-width: 0;
+  flex: 1 1 0;
+  padding: 2px 4px;
   font-size: 0.875rem;
 }
 
@@ -197,6 +203,18 @@
   )
   .date-field-content {
   font-size: inherit;
+}
+
+/* Tarjeta lateral de sede: menos relleno interno para que las fechas (p. ej.
+   "28 ene 2026") quepan completas con la fuente más pequeña. */
+.cb-embed
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  .cb-search-card,
+.cb-embed
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  .cb-search-card
+  > .chakra-stack {
+  padding: 12px;
 }
 
 /* Capas de los componentes de Cloudbeds (Immersive Experience 2.0). Lo "sticky" de
