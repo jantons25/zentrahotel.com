@@ -4,9 +4,13 @@
 // 2. Mosaico de espacios.
 // 3. Zona de dos columnas: descripción y actividades, "Tu lugar de descanso" y
 //    servicios; a la derecha (lg+) la tarjeta de reserva fija.
-// 4. Ubicación y 5. "Lo que debes saber".
+// 4. Opiniones, a todo el ancho (docs/plan-resenas-sedes.md). Va fuera del grid para
+//    que la tarjeta de reserva deje de acompañar al usuario al terminar los servicios:
+//    su `sticky` está limitado a la columna del grid.
+// 5. Ubicación y 6. "Lo que debes saber".
 // En celular y tablet la reserva va en la barra inferior fija.
 import { Container } from "@/components/common/container";
+import { VenueReviews } from "@/features/reviews/components/venue-reviews";
 import {
   VenueBookingBar,
   VenueBookingCard,
@@ -46,6 +50,7 @@ export function VenuePageView({ slug }: { slug: VenueSlug }) {
         </Container>
       </VenueRooms>
 
+      <VenueReviews venue={venue} />
       <VenueLocation venue={venue} />
       <VenuePolicies venue={venue} />
       <VenueBookingBar venue={venue} />

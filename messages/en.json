@@ -698,6 +698,65 @@
       "bookNow": "Book now",
       "close": "Close",
       "openEngine": "Open the booking engine"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "titleA": "What our",
+      "titleEmphasis": "guests say.",
+      "summaryAria": "{score} out of 5 stars, average of {count} reviews",
+      "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+      "platforms": "on {count, plural, one {# platform} other {# platforms}}",
+      "overall": "Overall rating",
+      "barAria": "{level} {level, plural, one {star} other {stars}}: {percent}% of reviews",
+      "categories": {
+        "cleanliness": "Cleanliness",
+        "service": "Service",
+        "comfort": "Comfort",
+        "facilities": "Facilities",
+        "location": "Location",
+        "value": "Value"
+      },
+      "categoryAria": "{category}: {score} out of 5",
+      "listAria": "Guest reviews of {name}",
+      "showAll": "Show all {count} reviews",
+      "showLess": "Show fewer reviews",
+      "readMore": "Show more",
+      "readLess": "Show less",
+      "translatedFrom": {
+        "es": "Translated from Spanish",
+        "en": "Translated from English"
+      },
+      "showOriginal": "Show original",
+      "showTranslation": "Show translation",
+      "tripType": {
+        "solo": "Solo traveller",
+        "couple": "Couple",
+        "family": "Family",
+        "friends": "With friends",
+        "group": "Group",
+        "business": "Business"
+      },
+      "starsAria": "{score} out of 5 stars",
+      "guestScore": "{score}/{scale} on {ota}",
+      "guestScoreAria": "Rated {score} out of {scale} on {ota}. See the review on {ota} (opens in a new tab)",
+      "sourcesTitle": "Reviews gathered from",
+      "sourcesAria": "Platforms we take {name}'s ratings from",
+      "sourceListings": "average of {count} listings",
+      "sourceLinkAria": "{ota}: {score} out of {scale}, {count, plural, one {# review} other {# reviews}}. See the listing (opens in a new tab)",
+      "method": {
+        "trigger": "How do we calculate the rating?",
+        "title": "How do we calculate the rating?",
+        "close": "Close",
+        "scaleTitle": "One scale",
+        "scaleBody": "Booking and Expedia rate out of 10; Airbnb, Tripadvisor and Google, out of 5. We convert everything to 5 stars by halving the scores out of 10 (a 9.0 on Booking counts as 4.5).",
+        "weightTitle": "Each platform weighs by its reviews",
+        "weightBody": "The overall rating is a weighted average: a platform with 400 reviews counts more than one with 2. The bars show what share of all reviews gave 5, 4 and 3 stars.",
+        "categoriesTitle": "Six categories",
+        "categoriesBody": "We group the aspect ratings each platform publishes (staff, communication, rooms, sleep…) into cleanliness, service, comfort, facilities, location and value. Each category averages only the platforms that rate it.",
+        "selectionTitle": "The reviews we show",
+        "selectionBody": "We pick recent reviews, rated 4.5 stars or more, that say something specific. We copy them exactly as each guest wrote them, with their first name and a link to the platform. Translations are ours. Every rating, good or bad, counts towards the average.",
+        "updated": "Data taken from the public listings on {date}. We review it every month."
+      }
     }
   },
   "thankYou": {

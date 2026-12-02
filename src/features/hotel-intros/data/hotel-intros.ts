@@ -2,12 +2,12 @@
 // El orden del arreglo es el orden en pantalla; las fotos alternan de lado
 // (izquierda, derecha, izquierda) según la posición.
 //
-// Calificaciones tomadas de cada OTA el 26-nov-2026 (Tripadvisor de Balta, el
-// 01-dic-2026). Al actualizarlas, copiar la nota, la etiqueta y el número de reseñas
-// tal como los muestra la plataforma. Google queda pendiente en las tres sedes.
-// Del "N.º 2 de 182" de Tripadvisor no se muestra nada: lo calcula "en relación al
-// mejor precio", no es un ranking de calidad.
+// Las calificaciones por OTA no se escriben aquí: salen de
+// `features/reviews/data/venue-reviews.ts` (la misma fuente que la sección de reseñas
+// de cada sede). Del ranking de Tripadvisor ("N.º 1 de 41") no se muestra nada.
 import type { HotelIntro } from "@/features/hotel-intros/types";
+import { venueReviews } from "@/features/reviews/data/venue-reviews";
+import { otaRatings } from "@/features/reviews/lib/normalize";
 
 export const hotelIntros: HotelIntro[] = [
   {
@@ -81,26 +81,7 @@ export const hotelIntros: HotelIntro[] = [
         },
       ],
     ],
-    ratings: [
-      {
-        ota: "booking",
-        score: 8.1,
-        scale: 10,
-        label: { es: "Muy bien", en: "Very good" },
-        reviews: 168,
-      },
-      {
-        ota: "expedia",
-        score: 7.2,
-        scale: 10,
-        label: { es: "Bueno", en: "Good" },
-        reviews: 11,
-      },
-      { ota: "airbnb", score: 4.0, scale: 5, reviews: 4 },
-      { ota: "tripadvisor", score: 4.8, scale: 5, reviews: 87 },
-      // Ficha de Google Hoteles "Zentra Hotel" (captura del 01-dic-2026).
-      { ota: "google", score: 4.1, scale: 5, reviews: 398 },
-    ],
+    ratings: otaRatings(venueReviews.balta.sources),
   },
   {
     id: "plaza",
@@ -173,24 +154,7 @@ export const hotelIntros: HotelIntro[] = [
         },
       ],
     ],
-    ratings: [
-      {
-        ota: "booking",
-        score: 9.0,
-        scale: 10,
-        label: { es: "Fantástico", en: "Wonderful" },
-        reviews: 14,
-      },
-      {
-        ota: "expedia",
-        score: 10,
-        scale: 10,
-        label: { es: "Excepcional", en: "Exceptional" },
-        reviews: 2,
-      },
-      // Ficha de Google Hoteles "ZENTRA PLAZA" (captura del 01-dic-2026).
-      { ota: "google", score: 4.8, scale: 5, reviews: 8 },
-    ],
+    ratings: otaRatings(venueReviews.plaza.sources),
   },
   {
     id: "san-jose",
@@ -263,17 +227,6 @@ export const hotelIntros: HotelIntro[] = [
         },
       ],
     ],
-    ratings: [
-      {
-        ota: "booking",
-        score: 9.6,
-        scale: 10,
-        label: { es: "Excepcional", en: "Exceptional" },
-        reviews: 5,
-      },
-      { ota: "expedia", score: 6.0, scale: 10, reviews: 4 },
-      // Ficha de Google Hoteles "Zentra Hotel & Cowork San José" (captura del 01-dic-2026).
-      { ota: "google", score: 5.0, scale: 5, reviews: 2 },
-    ],
+    ratings: otaRatings(venueReviews["san-jose"].sources),
   },
 ];

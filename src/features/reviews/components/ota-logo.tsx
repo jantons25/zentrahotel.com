@@ -1,6 +1,7 @@
-// Distintivo compacto de cada OTA para la fila de calificaciones: inicial sobre el
-// color de la marca, sin reproducir su logotipo. El nombre completo va en el texto.
-import type { OtaId } from "@/features/hotel-intros/types";
+// Distintivo compacto de cada OTA (fila de calificaciones de la home y sección de
+// reseñas de las sedes): inicial sobre el color de la marca, sin reproducir su
+// logotipo. El nombre completo va en el texto.
+import type { OtaId } from "@/features/reviews/types";
 import { cn } from "@/lib/utils";
 
 export const otaNames: Record<OtaId, string> = {
@@ -48,11 +49,22 @@ const otaStyles: Record<OtaId, { tile: string; mark: React.ReactNode }> = {
   },
 };
 
+const SIZES = {
+  // Fila de la home y franja de fuentes.
+  md: { tile: "size-12 rounded-[0.7rem]", mark: "" },
+  // Franja de fuentes en celular.
+  sm: { tile: "size-9 rounded-[0.55rem]", mark: "scale-[0.75]" },
+  // Distintivo sobre el avatar de cada reseña.
+  xs: { tile: "size-5 rounded-[0.3rem]", mark: "scale-[0.42]" },
+} as const;
+
 export function OtaLogo({
   ota,
+  size = "md",
   className,
 }: {
   ota: OtaId;
+  size?: keyof typeof SIZES;
   className?: string;
 }) {
   const { tile, mark } = otaStyles[ota];
@@ -60,12 +72,13 @@ export function OtaLogo({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex size-12 shrink-0 items-center justify-center rounded-[0.7rem] shadow-card",
+        "inline-flex shrink-0 items-center justify-center shadow-card",
+        SIZES[size].tile,
         tile,
         className,
       )}
     >
-      {mark}
+      <span className={cn("inline-flex", SIZES[size].mark)}>{mark}</span>
     </span>
   );
 }

@@ -14,7 +14,7 @@ import {
   HotelIntroPhotoFrame,
   type HotelIntroFramePhoto,
 } from "@/features/hotel-intros/components/hotel-intro-photo-frame";
-import { OtaLogo, otaNames } from "@/features/hotel-intros/components/ota-logo";
+import { OtaLogo, otaNames } from "@/features/reviews/components/ota-logo";
 import { fontHotelIntrosDisplay } from "@/features/hotel-intros/config/hotel-intros-fonts";
 import type { HotelIntro } from "@/features/hotel-intros/types";
 import { propertyBookingUrl } from "@/lib/booking";

@@ -698,6 +698,65 @@
       "bookNow": "Reservar",
       "close": "Cerrar",
       "openEngine": "Abrir el motor de reservas"
+    },
+    "reviews": {
+      "eyebrow": "Opiniones",
+      "titleA": "Lo que dicen",
+      "titleEmphasis": "nuestros huéspedes.",
+      "summaryAria": "{score} de 5 estrellas, promedio de {count} reseñas",
+      "reviewsCount": "{count, plural, one {# reseña} other {# reseñas}}",
+      "platforms": "en {count, plural, one {# plataforma} other {# plataformas}}",
+      "overall": "Valoración general",
+      "barAria": "{level} {level, plural, one {estrella} other {estrellas}}: {percent} % de las reseñas",
+      "categories": {
+        "cleanliness": "Limpieza",
+        "service": "Atención",
+        "comfort": "Confort",
+        "facilities": "Instalaciones",
+        "location": "Ubicación",
+        "value": "Calidad-precio"
+      },
+      "categoryAria": "{category}: {score} de 5",
+      "listAria": "Reseñas de huéspedes de {name}",
+      "showAll": "Ver las {count} reseñas",
+      "showLess": "Ver menos reseñas",
+      "readMore": "Mostrar más",
+      "readLess": "Mostrar menos",
+      "translatedFrom": {
+        "es": "Traducido del español",
+        "en": "Traducido del inglés"
+      },
+      "showOriginal": "Ver original",
+      "showTranslation": "Ver traducción",
+      "tripType": {
+        "solo": "Viajó solo/a",
+        "couple": "En pareja",
+        "family": "En familia",
+        "friends": "Con amigos",
+        "group": "En grupo",
+        "business": "Por trabajo"
+      },
+      "starsAria": "{score} de 5 estrellas",
+      "guestScore": "{score}/{scale} en {ota}",
+      "guestScoreAria": "Nota {score} sobre {scale} en {ota}. Ver la reseña en {ota} (se abre en una pestaña nueva)",
+      "sourcesTitle": "Reseñas reunidas de",
+      "sourcesAria": "Plataformas de las que tomamos las notas de {name}",
+      "sourceListings": "promedio de {count} anuncios",
+      "sourceLinkAria": "{ota}: {score} sobre {scale}, {count, plural, one {# reseña} other {# reseñas}}. Ver la ficha (se abre en una pestaña nueva)",
+      "method": {
+        "trigger": "¿Cómo calculamos la nota?",
+        "title": "¿Cómo calculamos la nota?",
+        "close": "Cerrar",
+        "scaleTitle": "Una sola escala",
+        "scaleBody": "Booking y Expedia califican sobre 10; Airbnb, Tripadvisor y Google, sobre 5. Pasamos todo a 5 estrellas dividiendo entre 2 las notas sobre 10 (un 9,0 de Booking cuenta como 4,5).",
+        "weightTitle": "Cada plataforma pesa según sus reseñas",
+        "weightBody": "La nota general es un promedio ponderado: una plataforma con 400 reseñas cuenta más que una con 2. Las barras muestran qué parte de todas las reseñas tiene 5, 4 y 3 estrellas.",
+        "categoriesTitle": "Seis categorías",
+        "categoriesBody": "Agrupamos las notas por aspecto que publica cada plataforma (personal, comunicación, habitaciones, sueño…) en limpieza, atención, confort, instalaciones, ubicación y calidad-precio. Cada categoría promedia solo las plataformas que la califican.",
+        "selectionTitle": "Las reseñas que mostramos",
+        "selectionBody": "Elegimos reseñas recientes, de 4,5 estrellas o más, que cuentan algo concreto. Las copiamos tal como las escribió cada huésped, con su nombre de pila y un enlace a la plataforma. Las traducciones son nuestras. Todas las notas, buenas y malas, cuentan en el promedio.",
+        "updated": "Datos tomados de las fichas públicas el {date}. Los revisamos cada mes."
+      }
     }
   },
   "thankYou": {
