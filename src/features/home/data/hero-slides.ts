@@ -30,8 +30,8 @@ export const heroSlides: HeroSlide[] = [
     },
     emphasisFirst: true,
     subtitle: {
-      es: "Disfruta descuentos exclusivos cada domingo en Plaza, San José y Balta reservando directamente con tu código ZENTRA30, solo los domingos.",
-      en: "Enjoy exclusive Sunday discounts at Plaza, San José and Balta when you book direct with your code ZENTRA30, Sundays only.",
+      es: "Disfruta descuentos exclusivos cada domingo en Plaza, San José y Balta reservando directamente con tu código ZentraDomingo, solo los domingos.",
+      en: "Enjoy exclusive Sunday discounts at Plaza, San José and Balta when you book direct with your code ZentraDomingo, Sundays only.",
     },
   },
   {
