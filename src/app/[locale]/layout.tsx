@@ -90,6 +90,15 @@ gtag('config', '${siteConfig.googleAdsId}');`,
           integrity={siteConfig.cloudbeds.loader.integrity}
           crossOrigin="anonymous"
         />
+        {/* Webchat de Visito (asistente de reservas). El aspecto (color, lado izquierdo
+            para no tapar los botones flotantes de la derecha, textos) se configura en
+            Visito → Canales → Webchat y se carga en tiempo de ejecución. Debe existir
+            una sola vez en el sitio. */}
+        <script
+          async
+          src="https://chat.visitoai.com/widget/webchat.js"
+          data-tenant-slug="zentrahotel"
+        />
       </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

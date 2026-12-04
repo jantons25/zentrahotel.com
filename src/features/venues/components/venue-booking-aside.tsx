@@ -104,7 +104,9 @@ export async function VenueBookingBar({ venue }: Props) {
       data-venue-booking-bar
       className="fixed inset-x-0 bottom-0 z-(--z-floating) border-t border-secondary/10 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.18)] backdrop-blur lg:hidden"
     >
-      <div className="mx-auto flex h-18 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
+      {/* pl-20: deja libre la esquina inferior izquierda, donde va el botón del
+          webchat de Visito (en móvil el widget ignora la separación inferior). */}
+      <div className="mx-auto flex h-18 max-w-3xl items-center justify-between gap-4 pr-4 pl-20 sm:pr-6">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-secondary">
             {venue.name}
