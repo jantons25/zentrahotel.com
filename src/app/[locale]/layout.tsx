@@ -6,9 +6,10 @@ import { setRequestLocale } from "next-intl/server";
 
 import { BookingFloatingButton } from "@/components/common/booking-floating-button";
 import { ScrollToTop } from "@/components/common/scroll-to-top";
-import { WhatsAppButton } from "@/components/common/whatsapp-button";
+import { VisitoAvatar } from "@/components/common/visito-avatar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { HeaderBookingBar } from "@/features/booking/components/header-booking-bar";
 import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
@@ -90,10 +91,10 @@ gtag('config', '${siteConfig.googleAdsId}');`,
           integrity={siteConfig.cloudbeds.loader.integrity}
           crossOrigin="anonymous"
         />
-        {/* Webchat de Visito (asistente de reservas). El aspecto (color, lado izquierdo
-            para no tapar los botones flotantes de la derecha, textos) se configura en
-            Visito → Canales → Webchat y se carga en tiempo de ejecución. Debe existir
-            una sola vez en el sitio. */}
+        {/* Webchat de Visito (asistente de reservas). Color y textos se configuran en
+            Visito → Canales → Webchat. Su botón propio queda oculto: lo abre el avatar
+            de `VisitoAvatar`, que además coloca el panel junto a los botones flotantes.
+            Debe existir una sola vez en el sitio. */}
         <script
           async
           src="https://chat.visitoai.com/widget/webchat.js"
@@ -104,11 +105,13 @@ gtag('config', '${siteConfig.googleAdsId}');`,
         <NextIntlClientProvider>
           {/* Banner de ofertas flash oculto hasta que haya promociones activas:
               reactivarlo con banner={<FlashOffersBanner />} y --h-flash en globals.css. */}
-          <Header />
+          <Header booking={<HeaderBookingBar />} />
           <main className="flex-1">{children}</main>
           <Footer />
-          <WhatsAppButton />
+          {/* Pila flotante de la derecha, de abajo arriba: "Reservar" (o "Hablar con un
+              asesor" en /empresa), avatar del chat de Visito y "volver arriba". */}
           <BookingFloatingButton />
+          <VisitoAvatar />
           <ScrollToTop />
         </NextIntlClientProvider>
       </body>

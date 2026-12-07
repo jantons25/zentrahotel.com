@@ -207,14 +207,61 @@
 
 /* Tarjeta lateral de sede: menos relleno interno para que las fechas (p. ej.
    "28 ene 2026") quepan completas con la fuente más pequeña. */
-.cb-embed
-  :is(#cb-bookingengine, .cb-bookingengine-root)
-  .cb-search-card,
+.cb-embed :is(#cb-bookingengine, .cb-bookingengine-root) .cb-search-card,
 .cb-embed
   :is(#cb-bookingengine, .cb-bookingengine-root)
   .cb-search-card
   > .chakra-stack {
   padding: 12px;
+}
+
+/* Buscador compacto del header (`variant="compact"`): la tarjeta de Cloudbeds pasa a
+   una píldora de 44 px que cabe en la barra de navegación. Mismo prefijo de
+   especificidad que arriba; los selectores evitan las clases hash de emotion. */
+.cb-embed--compact
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  .cb-search-card {
+  min-height: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 8px;
+  border-radius: 9999px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+}
+
+.cb-embed--compact
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  .cb-search-card
+  > div,
+.cb-embed--compact
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  .cb-search-card
+  > div
+  > div {
+  padding: 0;
+}
+
+.cb-embed--compact
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  [data-testid$="property-selector"] {
+  height: 36px;
+  font-size: 0.8rem;
+}
+
+.cb-embed--compact
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  .cb-search-card-vertical-separator {
+  height: 20px;
+}
+
+.cb-embed--compact
+  :is(#cb-bookingengine, .cb-bookingengine-root)
+  [data-testid$="search-button"] {
+  height: 36px;
+  min-height: 0;
+  padding: 0 20px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
 }
 
 /* Capas de los componentes de Cloudbeds (Immersive Experience 2.0). Lo "sticky" de
@@ -260,6 +307,49 @@ cb-book-now-button .zentra-book-now:focus-visible {
   }
 }
 
+/* Pila flotante de la derecha (de abajo arriba): botón base ("Reservar" o "Hablar con
+   un asesor", `data-floating="base"`), avatar de Visito y "volver arriba". En páginas
+   sin botón base (sedes, agradecimiento) el avatar baja a la esquina. */
+body:not(:has([data-floating="base"])) [data-floating="avatar"] {
+  bottom: 1rem;
+}
+
+body:not(:has([data-floating="base"])) [data-floating="scroll-top"] {
+  bottom: 5.25rem;
+}
+
+@media (width >= 48rem) {
+  body:not(:has([data-floating="base"])) [data-floating="avatar"] {
+    bottom: 1.5rem;
+  }
+
+  body:not(:has([data-floating="base"])) [data-floating="scroll-top"] {
+    bottom: 6.25rem;
+  }
+}
+
+/* Avatar del chat: parpadeo, flote suave y aviso de "en línea". */
+@keyframes zentra-avatar-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes zentra-avatar-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
 /* Páginas de sede en celular y tablet: deja sitio a la barra de reserva fija para que
    no tape el pie de página. */
 @media (width < 64rem) {
@@ -267,12 +357,12 @@ cb-book-now-button .zentra-book-now:focus-visible {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
-  /* WhatsApp y "volver arriba" suben sobre la barra. */
-  body:has([data-venue-booking-bar]) [data-floating="whatsapp"] {
+  /* Avatar de Visito y "volver arriba" suben sobre la barra. */
+  body:has([data-venue-booking-bar]) [data-floating="avatar"] {
     bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 
   body:has([data-venue-booking-bar]) [data-floating="scroll-top"] {
-    bottom: calc(9.75rem + env(safe-area-inset-bottom));
+    bottom: calc(10.25rem + env(safe-area-inset-bottom));
   }
 }

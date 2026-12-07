@@ -15,8 +15,9 @@ import {
 } from "@/components/common/social-icons";
 import { fontMenuDisplay } from "@/components/layout/menu-fonts";
 import { siteConfig, visibleNavTree } from "@/config/site";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { bookingLinkProps } from "@/lib/booking";
+import { scrollToTopOnHome } from "@/lib/scroll-home";
 import { cn } from "@/lib/utils";
 import type { NavNode } from "@/types";
 
@@ -36,6 +37,7 @@ const socialLinks = [
 
 export function NavMenu() {
   const t = useTranslations("nav");
+  const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const close = () => setOpen(false);
 
@@ -95,7 +97,11 @@ export function NavMenu() {
       <li key={node.key} className="border-b border-white/10">
         <Link
           href={node.href ?? "/"}
-          onClick={close}
+          onClick={(event) => {
+            // "Inicio" estando ya en el inicio: sube al tope en vez de no hacer nada.
+            if (node.href === "/") scrollToTopOnHome(event, pathname);
+            close();
+          }}
           className="group flex items-center gap-2 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <span

@@ -2,17 +2,15 @@
 
 // Botón flotante de reservas: círculo persistente que se expande a píldora
 // para recordar la acción "Reservar" del header, en un ciclo suave e infinito.
+// Va en la esquina inferior derecha, la base de la pila flotante.
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { CalendarCheck } from "lucide-react";
 
+import { FLOATING_CYCLE } from "@/components/common/floating-cycle";
 import { usePathname } from "@/i18n/navigation";
 import { bookingLinkProps, isVenuePath } from "@/lib/booking";
 import { cn } from "@/lib/utils";
-
-const IDLE_BEFORE_EXPAND = 3200;
-const EXPANDED_HOLD = 2000;
-const IDLE_BETWEEN_CYCLES = 6000;
 
 export function BookingFloatingButton() {
   const t = useTranslations("common.bookingFloat");
@@ -32,12 +30,12 @@ export function BookingFloatingButton() {
         setAutoExpanded(true);
         timer = setTimeout(() => {
           setAutoExpanded(false);
-          scheduleExpand(IDLE_BETWEEN_CYCLES);
-        }, EXPANDED_HOLD);
+          scheduleExpand(FLOATING_CYCLE.pause);
+        }, FLOATING_CYCLE.hold);
       }, delay);
     };
 
-    scheduleExpand(IDLE_BEFORE_EXPAND);
+    scheduleExpand(FLOATING_CYCLE.firstDelay);
     return () => clearTimeout(timer);
   }, []);
 
@@ -57,12 +55,14 @@ export function BookingFloatingButton() {
     <a
       {...bookingLinkProps}
       aria-label={t("aria")}
+      // Base de la pila flotante: el avatar de Visito se apoya encima (globals.css).
+      data-floating="base"
       onMouseEnter={() => setInteracting(true)}
       onMouseLeave={() => setInteracting(false)}
       onFocus={() => setInteracting(true)}
       onBlur={() => setInteracting(false)}
       className={cn(
-        "fixed right-4 bottom-21 z-(--z-floating) inline-flex h-12 items-center overflow-hidden rounded-full bg-primary pl-3.5 text-primary-foreground shadow-card transition-[max-width,padding-right,transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:scale-105 hover:shadow-card-hover focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 md:right-6 md:bottom-24 md:h-14 md:pl-4",
+        "fixed right-4 bottom-4 z-(--z-floating) inline-flex h-12 items-center overflow-hidden rounded-full bg-primary pl-3.5 text-primary-foreground shadow-card transition-[max-width,padding-right,transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:scale-105 hover:shadow-card-hover focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 md:right-6 md:bottom-6 md:h-14 md:pl-4",
         expanded
           ? "max-w-[10rem] pr-5 md:max-w-[10.5rem] md:pr-6"
           : "max-w-12 pr-3.5 md:max-w-14 md:pr-4",

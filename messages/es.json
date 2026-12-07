@@ -26,9 +26,12 @@
     "soon": "Próximamente"
   },
   "common": {
-    "whatsapp": {
-      "aria": "Escríbenos por WhatsApp",
-      "prefill": "Hola, necesito más información."
+    "visitoAvatar": {
+      "open": "Abrir el chat de reservas",
+      "close": "Cerrar el chat de reservas",
+      "greeting": "¡Hola! 👋",
+      "promptBooking": "¿Te ayudo con tu reserva?",
+      "promptQuestions": "¿Dudas sobre sedes o tarifas? Pregúntame."
     },
     "bookingFloat": {
       "aria": "Reservar ahora",

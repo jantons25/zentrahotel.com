@@ -55,6 +55,7 @@ export function CorporateAdvisorButton() {
       onMouseLeave={() => setInteracting(false)}
       onFocus={() => setInteracting(true)}
       onBlur={() => setInteracting(false)}
+      data-floating="base"
       className={cn(
         "fixed right-4 bottom-4 z-(--z-floating) inline-flex h-12 items-center overflow-hidden rounded-full bg-[#25d366] pl-3.5 text-white shadow-card transition-[max-width,padding-right,transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:scale-105 hover:shadow-card-hover focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 md:right-6 md:bottom-6 md:h-14 md:pl-4",
         expanded

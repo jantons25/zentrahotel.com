@@ -26,9 +26,12 @@
     "soon": "Coming soon"
   },
   "common": {
-    "whatsapp": {
-      "aria": "Message us on WhatsApp",
-      "prefill": "Hi, I'd like more information."
+    "visitoAvatar": {
+      "open": "Open the booking chat",
+      "close": "Close the booking chat",
+      "greeting": "Hi there! 👋",
+      "promptBooking": "Can I help you with your booking?",
+      "promptQuestions": "Questions about our hotels or rates? Ask me."
     },
     "bookingFloat": {
       "aria": "Book now",

@@ -26,18 +26,20 @@ export const siteConfig = {
       integrity:
         "sha384-hd98w88pqnDT+lRLwyII/mRmbacols+VWYZF3HKdxnIlTYO+cF38GA1/I/+V8U4a",
     },
-    // Vacío a propósito: "zentrahotels" no es una Organización real de Cloudbeds y el
-    // web component respondía "Error al cargar las propiedades", dejando la barra
-    // inutilizable. Sin subdominio se pinta la barra propia, que ya redirige al
-    // Booking Engine de cada sede. Se rellena por env cuando exista la Organización.
-    orgSubdomain: process.env.NEXT_PUBLIC_CLOUDBEDS_SUBDOMAIN ?? "",
+    // Organización de Cloudbeds con las tres sedes (zentrahotels.cloudbeds.com/manage),
+    // con Premium Embeds y zentrahotel.com en "Dominios permitidos". Cloudbeds solo
+    // entrega la lista de sedes a dominios permitidos: en localhost o en previews el
+    // componente no carga y `CloudbedsSearchBar` pasa sola a la barra propia. Con la
+    // variable vacía se fuerza siempre la barra propia.
+    orgSubdomain: process.env.NEXT_PUBLIC_CLOUDBEDS_SUBDOMAIN ?? "zentrahotels",
     currency: "pen",
     // Orden y nombre visible de las sedes dentro del selector de propiedades.
-    // `code` es el identificador de hotels.cloudbeds.com/es/reservation/<code>.
+    // `code` es el identificador de hotels.cloudbeds.com/es/reservation/<code>;
+    // `path`, la página de la sede (allí el buscador del header queda fijo en ella).
     properties: [
-      { code: "h4UU3o", name: "Zentra Balta" },
-      { code: "6lEIN9", name: "Zentra Plaza" },
-      { code: "NXhCN9", name: "Zentra San José" },
+      { code: "h4UU3o", name: "Zentra Balta", path: "/sede-balta" },
+      { code: "6lEIN9", name: "Zentra Plaza", path: "/sede-plaza" },
+      { code: "NXhCN9", name: "Zentra San José", path: "/sede-san-jose" },
     ],
   },
   contact: {

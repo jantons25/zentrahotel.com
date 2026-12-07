@@ -1,27 +1,32 @@
 "use client";
 
-// Motor de reservas horizontal de Cloudbeds embebido en el hero.
+// Motor de reservas horizontal de Cloudbeds: barra grande del hero (`variant="hero"`)
+// y versión compacta para el header (`variant="compact"`).
 //
 // Usa el web component <cb-multi-property-date-picker> de Immersive Experience 2.0:
-// muestra un selector de sede + check-in / check-out + botón de búsqueda en una sola
-// fila (`layout="horizontal"`) y redirige al Booking Engine de la propiedad elegida.
+// selector de sede + check-in / check-out + botón de búsqueda en una sola fila
+// (`layout="horizontal"`), que redirige al Booking Engine de la propiedad elegida.
 // El script se carga una vez en el layout raíz (`siteConfig.cloudbeds.loader`).
 //
 // El web component ya pinta su propia tarjeta blanca, por eso su contenedor aquí no
 // lleva fondo ni sombra: duplicarlos dejaba un panel blanco alrededor del motor.
 //
-// El selector de sede lo dibuja el propio web component: según la documentación de
-// Cloudbeds, `<cb-multi-property-date-picker>` solo carga la lista de propiedades a
-// partir del atributo `sub-domain` (subdominio de la Organización). Sin Organización
-// creada no hay lista que pedir, así que mientras tanto se pinta un formulario propio
-// con el mismo aspecto —incluido su propio selector de sede— que apunta al Booking
-// Engine de la propiedad elegida.
+// El selector de sede lo dibuja el propio web component a partir del subdominio de la
+// Organización (`sub-domain`). Cloudbeds solo lo entrega a los dominios permitidos: si
+// no llega a cargar las sedes (localhost, previews, script bloqueado), el watchdog lo
+// marca como fallido y se pinta una barra propia con el mismo aspecto —incluido su
+// selector de sede— que apunta al Booking Engine de la propiedad elegida.
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CalendarDays, MapPin, UsersRound } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
+import {
+  useCloudbedsEmbedFailed,
+  useCloudbedsEmbedWatchdog,
+} from "@/features/booking/lib/cloudbeds-embed-status";
 import { propertyBookingUrl } from "@/lib/booking";
+import { cn } from "@/lib/utils";
 
 function toISODate(date: Date) {
   const y = date.getFullYear();
@@ -45,50 +50,69 @@ const propertyOrder = cloudbeds.properties.every((property) => property.code)
   ? cloudbeds.properties.map((property) => property.code).join(";")
   : "";
 
+type SearchBarVariant = "hero" | "compact";
+
 interface CloudbedsSearchBarProps {
   /**
    * Fija el motor a una sola propiedad (páginas de sede): en vez del selector de
    * sedes se pinta el nombre de la sede y se reserva siempre contra su código.
    */
   property?: { code: string; name: string };
+  /** `hero` (por defecto): barra grande. `compact`: una píldora de 44 px para el header. */
+  variant?: SearchBarVariant;
 }
 
-export function CloudbedsSearchBar({ property }: CloudbedsSearchBarProps = {}) {
+export function CloudbedsSearchBar({
+  property,
+  variant = "hero",
+}: CloudbedsSearchBarProps = {}) {
   const t = useTranslations("home.searchBar");
   const locale = useLocale();
+  const embedFailed = useCloudbedsEmbedFailed();
+  const embedRef = React.useRef<HTMLDivElement>(null);
 
   // Con sede fija se usa siempre la barra propia: el web component de Organización
   // lista todas las propiedades y no admite restringirlo a una sola.
-  if (property) {
-    return <FallbackSearchBar locked={property} />;
-  }
+  const showEmbed =
+    !property && Boolean(cloudbeds.orgSubdomain) && !embedFailed;
+  useCloudbedsEmbedWatchdog(embedRef, showEmbed);
 
-  if (cloudbeds.orgSubdomain) {
-    return (
-      <div className="cb-embed">
-        <cb-multi-property-date-picker
-          sub-domain={cloudbeds.orgSubdomain}
-          layout="horizontal"
-          button-label={t("submit")}
-          lang={locale}
-          currency={cloudbeds.currency}
-          open-in-new-tab="true"
-          class-name="zentra-date-picker"
-          {...(propertyOrder ? { "property-order": propertyOrder } : {})}
-        />
-      </div>
-    );
-  }
+  const content = showEmbed ? (
+    <div
+      ref={embedRef}
+      className={cn("cb-embed", variant === "compact" && "cb-embed--compact")}
+    >
+      <cb-multi-property-date-picker
+        sub-domain={cloudbeds.orgSubdomain}
+        layout="horizontal"
+        button-label={t("submit")}
+        lang={locale}
+        currency={cloudbeds.currency}
+        open-in-new-tab="true"
+        class-name="zentra-date-picker"
+        {...(propertyOrder ? { "property-order": propertyOrder } : {})}
+      />
+    </div>
+  ) : (
+    <FallbackSearchBar locked={property} variant={variant} />
+  );
 
-  return <FallbackSearchBar />;
+  // La barra del hero queda marcada para que el header sepa cuándo salió de pantalla.
+  return variant === "hero" ? (
+    <div data-booking-search="">{content}</div>
+  ) : (
+    content
+  );
 }
 
 // Barra horizontal propia (fechas + huéspedes + buscar) con los mismos tokens de
 // marca. Redirige al Booking Engine con los parámetros ya prellenados.
 function FallbackSearchBar({
   locked,
+  variant,
 }: {
   locked?: { code: string; name: string };
+  variant: SearchBarVariant;
 }) {
   const t = useTranslations("home.searchBar");
 
@@ -134,6 +158,89 @@ function FallbackSearchBar({
     url.searchParams.set("kids", "0");
     window.open(url.toString(), "_blank", "noopener,noreferrer");
   };
+
+  if (variant === "compact") {
+    const field =
+      "flex h-9 min-w-0 items-center gap-2 rounded-full px-3 transition-colors duration-(--duration-normal) focus-within:bg-secondary/8 hover:bg-secondary/5 motion-reduce:transition-none";
+    const divider = (
+      <span className="h-5 w-px shrink-0 bg-secondary/15" aria-hidden="true" />
+    );
+
+    return (
+      <form
+        onSubmit={handleSubmit}
+        aria-label={t("aria")}
+        className="mx-auto flex h-11 w-fit max-w-full items-center gap-0.5 rounded-full bg-white/95 p-1 pl-1.5 text-secondary shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
+      >
+        <label className={cn(field, "max-w-[11rem]")}>
+          <MapPin
+            className="hidden size-3.5 shrink-0 text-secondary/60 xl:block"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+          {locked ? (
+            <span className="truncate text-[0.8rem] font-semibold">
+              {locked.name}
+            </span>
+          ) : (
+            <select
+              value={property}
+              onChange={(e) => setProperty(e.target.value)}
+              aria-label={t("venueAria")}
+              className="min-w-0 bg-transparent text-[0.8rem] font-semibold outline-none"
+            >
+              {cloudbeds.properties.map(({ code, name }) => (
+                <option key={name} value={code} disabled={!code}>
+                  {code ? name : `${name} ${t("venueSoon")}`}
+                </option>
+              ))}
+            </select>
+          )}
+        </label>
+        {divider}
+        <label className={field}>
+          <CalendarDays
+            className="size-3.5 shrink-0 text-secondary/60"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+          <input
+            type="date"
+            required
+            min={today}
+            value={checkin}
+            onChange={(e) => handleCheckinChange(e.target.value)}
+            aria-label={t("checkIn")}
+            className="min-w-0 bg-transparent text-[0.8rem] font-semibold outline-none"
+          />
+        </label>
+        <ArrowRight
+          className="hidden size-3.5 shrink-0 text-secondary/40 xl:block"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+        <label className={field}>
+          <input
+            type="date"
+            required
+            min={checkoutMin}
+            value={checkout}
+            onChange={(e) => setCheckout(e.target.value)}
+            aria-label={t("checkOut")}
+            className="min-w-0 bg-transparent text-[0.8rem] font-semibold outline-none"
+          />
+        </label>
+        <button
+          type="submit"
+          className="ml-1 inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary px-3.5 text-[0.68rem] font-semibold tracking-[0.16em] text-primary-foreground uppercase transition-colors duration-(--duration-normal) hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none xl:px-5"
+        >
+          {/* Entre 1024 y 1280 px solo cabe la flecha: el texto queda para lectores. */}
+          <span className="sr-only xl:not-sr-only">{t("submit")}</span>
+          <ArrowRight className="size-3.5" strokeWidth={2} aria-hidden="true" />
+        </button>
+      </form>
+    );
+  }
 
   return (
     <form

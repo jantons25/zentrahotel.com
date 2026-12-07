@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/common/container";
+import { HomeLink } from "@/components/common/home-link";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -113,12 +114,19 @@ export async function Footer() {
             <ul className="mt-6 space-y-3 text-sm">
               {mainNavLeft.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`${styles.link} text-white/80`}
-                  >
-                    {tNav(item.key)}
-                  </Link>
+                  {/* "Inicio" sube al tope si ya se está en el inicio. */}
+                  {item.href === "/" ? (
+                    <HomeLink className={`${styles.link} text-white/80`}>
+                      {tNav(item.key)}
+                    </HomeLink>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={`${styles.link} text-white/80`}
+                    >
+                      {tNav(item.key)}
+                    </Link>
+                  )}
                 </li>
               ))}
               {legalLinks.map((item) => (

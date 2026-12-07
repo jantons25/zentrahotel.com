@@ -1,7 +1,8 @@
 "use client";
 
 // Encabezado sticky en dos pisos: banner negro de ofertas flash (marquesina infinita)
-// y barra de navegación con logo, menú desplegable flotante y conmutador ES | EN.
+// y barra de navegación con logo, buscador de reservas (al hacer scroll), menú
+// desplegable flotante y conmutador ES | EN.
 // Su altura total vive en `--h-header` (globals.css) para que el hero de la home
 // ocupe exactamente el resto del viewport.
 import * as React from "react";
@@ -11,7 +12,14 @@ import { BrandLogo } from "@/components/common/brand-logo";
 import { NavMenu } from "@/components/layout/nav-menu";
 import { LocaleSwitch } from "@/components/layout/locale-switch";
 
-export function Header({ banner }: { banner?: React.ReactNode }) {
+export function Header({
+  banner,
+  booking,
+}: {
+  banner?: React.ReactNode;
+  /** Buscador compacto que va al centro de la barra, entre el logo y el menú. */
+  booking?: React.ReactNode;
+}) {
   const t = useTranslations("nav");
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -38,6 +46,8 @@ export function Header({ banner }: { banner?: React.ReactNode }) {
       >
         <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <BrandLogo priority className="[&_img]:brightness-0 [&_img]:invert" />
+
+          {booking}
 
           <nav
             aria-label={t("primary")}
