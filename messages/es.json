@@ -27,11 +27,12 @@
   },
   "common": {
     "visitoAvatar": {
-      "open": "Abrir el chat de reservas",
-      "close": "Cerrar el chat de reservas",
-      "greeting": "¡Hola! 👋",
-      "promptBooking": "¿Te ayudo con tu reserva?",
-      "promptQuestions": "¿Dudas sobre sedes o tarifas? Pregúntame."
+      "open": "Abrir el chat con Clara, asistente virtual de Zentra",
+      "close": "Cerrar el chat con Clara",
+      "name": "Clara",
+      "role": "Asistente virtual de Zentra",
+      "promptBooking": "¡Hola! 👋 ¿Te ayudo a reservar tu habitación ideal?",
+      "promptQuestions": "¿Dudas sobre sedes, tarifas o cowork? Pregúntame."
     },
     "bookingFloat": {
       "aria": "Reservar ahora",

@@ -315,7 +315,7 @@ body:not(:has([data-floating="base"])) [data-floating="avatar"] {
 }
 
 body:not(:has([data-floating="base"])) [data-floating="scroll-top"] {
-  bottom: 5.25rem;
+  bottom: 6.5rem;
 }
 
 @media (width >= 48rem) {
@@ -324,19 +324,57 @@ body:not(:has([data-floating="base"])) [data-floating="scroll-top"] {
   }
 
   body:not(:has([data-floating="base"])) [data-floating="scroll-top"] {
-    bottom: 6.25rem;
+    bottom: 7.75rem;
   }
 }
 
-/* Avatar del chat: parpadeo, flote suave y aviso de "en línea". */
+/* Avatar del chat (Clara): busto que asoma por encima del círculo. La caja mide
+   1,7 × 1,56 veces el círculo, que ocupa su parte baja (centro al 67,95 % del alto; radio
+   = 29,41 % del ancho = 32,05 % del alto). Se ve todo lo que queda por encima del ecuador
+   del círculo, con un borde que se desvanece en 0,12 círculos, y por debajo solo lo que
+   cae dentro. */
+.zentra-avatar-figure {
+  mask-image:
+    radial-gradient(29.41% 32.05% at 50% 67.95%, #000 99%, transparent 100%),
+    linear-gradient(#000 60.26%, transparent 67.95%);
+}
+
+/* Parpadeo: la foto con los ojos cerrados aparece un instante sobre la pose de frente. */
 @keyframes zentra-avatar-blink {
   0%,
-  92%,
+  93%,
+  97%,
   100% {
-    transform: scaleY(1);
+    opacity: 0;
   }
-  95% {
-    transform: scaleY(0.1);
+  93.6%,
+  96.4% {
+    opacity: 1;
+  }
+}
+
+@keyframes zentra-avatar-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.02;
+  }
+}
+
+/* Saltito al saludar. */
+@keyframes zentra-avatar-hop {
+  0%,
+  55%,
+  100% {
+    translate: 0 0;
+  }
+  28% {
+    translate: 0 -4px;
+  }
+  75% {
+    translate: 0 -1.5px;
   }
 }
 
@@ -363,6 +401,6 @@ body:not(:has([data-floating="base"])) [data-floating="scroll-top"] {
   }
 
   body:has([data-venue-booking-bar]) [data-floating="scroll-top"] {
-    bottom: calc(10.25rem + env(safe-area-inset-bottom));
+    bottom: calc(11.5rem + env(safe-area-inset-bottom));
   }
 }

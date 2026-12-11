@@ -27,11 +27,12 @@
   },
   "common": {
     "visitoAvatar": {
-      "open": "Open the booking chat",
-      "close": "Close the booking chat",
-      "greeting": "Hi there! 👋",
-      "promptBooking": "Can I help you with your booking?",
-      "promptQuestions": "Questions about our hotels or rates? Ask me."
+      "open": "Open the chat with Clara, Zentra's virtual assistant",
+      "close": "Close the chat with Clara",
+      "name": "Clara",
+      "role": "Zentra virtual assistant",
+      "promptBooking": "Hi! 👋 Can I help you book your ideal room?",
+      "promptQuestions": "Questions about our hotels, rates or cowork? Ask me."
     },
     "bookingFloat": {
       "aria": "Book now",

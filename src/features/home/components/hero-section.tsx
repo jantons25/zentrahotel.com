@@ -19,6 +19,7 @@ export async function HeroSection() {
   const slides = heroSlides.map((slide) => ({
     id: slide.id,
     image: slide.image,
+    imageMobile: slide.imageMobile,
     alt: pick(slide.alt, locale),
     title: pick(slide.title, locale),
     titleEmphasis: pick(slide.titleEmphasis, locale),

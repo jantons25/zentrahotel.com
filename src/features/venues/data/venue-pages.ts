@@ -230,6 +230,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "balta-suite",
         image: "/images/balta/landing/banners/suite-jacuzzi.webp",
+        imageMobile: "/images/balta/landing/banners/mobile/suite-jacuzzi.webp",
         alt: {
           es: "Suite de Zentra Balta con cama King y tina jacuzzi al fondo.",
           en: "Zentra Balta suite with a King bed and a jacuzzi tub behind.",
@@ -244,6 +245,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "balta-doble",
         image: "/images/balta/landing/banners/doble-standard.webp",
+        imageMobile: "/images/balta/landing/banners/mobile/doble-standard.webp",
         alt: {
           es: "Habitación doble estándar de Zentra Balta con cama matrimonial y pared verde.",
           en: "Standard double room at Zentra Balta with a double bed and a green wall.",
@@ -261,6 +263,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "balta-desayuno",
         image: "/images/balta/landing/banners/desayuno.webp",
+        imageMobile: "/images/balta/landing/banners/mobile/desayuno.webp",
         alt: {
           es: "Desayuno servido en una mesa del comedor de Zentra Balta.",
           en: "Breakfast served at a table in the Zentra Balta dining room.",
@@ -275,6 +278,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "balta-comedor",
         image: "/images/balta/landing/banners/comedor.webp",
+        imageMobile: "/images/balta/landing/banners/mobile/comedor.webp",
         alt: {
           es: "Comedor de Zentra Balta con mesas y la barra del desayuno.",
           en: "Zentra Balta dining room with tables and the breakfast counter.",
@@ -441,6 +445,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "plaza-quintuple",
         image: "/images/plaza/landing/banners/quintuple.webp",
+        imageMobile: "/images/plaza/landing/banners/mobile/quintuple.webp",
         alt: {
           es: "Habitación quíntuple de Zentra Plaza con camas y camarote.",
           en: "Quintuple room at Zentra Plaza with beds and a bunk bed.",
@@ -455,6 +460,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "plaza-confort",
         image: "/images/plaza/landing/banners/doble-confort.webp",
+        imageMobile: "/images/plaza/landing/banners/mobile/doble-confort.webp",
         alt: {
           es: "Habitación doble confort de Zentra Plaza con cama Queen y cabecera capitonada.",
           en: "Comfort double room at Zentra Plaza with a Queen bed and a tufted headboard.",
@@ -472,6 +478,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "plaza-comedor",
         image: "/images/plaza/landing/banners/comedor.webp",
+        imageMobile: "/images/plaza/landing/banners/mobile/comedor.webp",
         alt: {
           es: "Comedor de Zentra Plaza con mesas de madera y ventanales.",
           en: "Zentra Plaza dining room with wooden tables and large windows.",
@@ -486,6 +493,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "plaza-buffet",
         image: "/images/plaza/landing/banners/buffet-ia.webp",
+        imageMobile: "/images/plaza/landing/banners/mobile/buffet-ia.webp",
         alt: {
           es: "Mesa de desayuno buffet con frutas, panes y jugos.",
           en: "Breakfast buffet table with fruit, bread and juices.",
@@ -674,6 +682,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "sanjose-suite",
         image: "/images/sanjose/landing/banners/suite-jacuzzi.webp",
+        imageMobile: "/images/sanjose/landing/banners/mobile/suite-jacuzzi.webp",
         alt: {
           es: "Suite de Zentra San José con cama King y tina jacuzzi.",
           en: "Zentra San José suite with a King bed and a jacuzzi tub.",
@@ -688,6 +697,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "sanjose-confort",
         image: "/images/sanjose/landing/banners/doble-confort.webp",
+        imageMobile: "/images/sanjose/landing/banners/mobile/doble-confort.webp",
         alt: {
           es: "Habitación doble confort de Zentra San José con cama Queen junto al ventanal.",
           en: "Comfort double room at Zentra San José with a Queen bed by the large window.",
@@ -702,6 +712,8 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "sanjose-twin",
         image: "/images/sanjose/landing/banners/twin.webp",
+        // Sin `imageMobile`: la adaptación vertical muestra un cuadro que no está en la
+        // habitación. Falta la imagen corregida.
         alt: {
           es: "Habitación twin de Zentra San José con dos camas y mesa de noche.",
           en: "Twin room at Zentra San José with two beds and a bedside table.",
@@ -716,6 +728,7 @@ export const venuePages: Record<VenueSlug, VenuePage> = {
       {
         id: "sanjose-desayuno",
         image: "/images/sanjose/landing/banners/desayuno.webp",
+        imageMobile: "/images/sanjose/landing/banners/mobile/desayuno.webp",
         alt: {
           es: "Huésped desayunando en el comedor de Zentra San José.",
           en: "Guest having breakfast in the Zentra San José dining room.",

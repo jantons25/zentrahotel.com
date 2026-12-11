@@ -5,6 +5,8 @@ import type { LocalizedString } from "@/lib/i18n-pick";
 export interface HeroSlide {
   id: string;
   image: string;
+  /** Versión vertical para celular. Sin ella se usa `image` en todos los anchos. */
+  imageMobile?: string;
   alt: LocalizedString;
   /** Parte del titular en peso ligero. */
   title: LocalizedString;
@@ -19,6 +21,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "promo-dominical",
     image: "/images/banners/hero-promo-dominical.jpg",
+    imageMobile: "/images/banners/mobile/hero-promo-dominical.webp",
     alt: {
       es: "Pareja en bata conversando en una habitación de Zentra.",
       en: "Couple in bathrobes chatting in a Zentra room.",
@@ -37,6 +40,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "masajes-zen",
     image: "/images/banners/hero-masajes-zen.jpg",
+    imageMobile: "/images/banners/mobile/hero-masajes-zen.webp",
     alt: {
       es: "Huésped recibiendo un masaje relajante en la sala Zen.",
       en: "Guest enjoying a relaxing massage in the Zen room.",
@@ -52,6 +56,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "veladas-romanticas",
     image: "/images/banners/hero-veladas-romanticas.jpg",
+    imageMobile: "/images/banners/mobile/hero-veladas-romanticas.webp",
     alt: {
       es: "Pareja brindando en una habitación decorada con corazones y pétalos.",
       en: "Couple toasting in a room decorated with hearts and petals.",
@@ -67,6 +72,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "desayuno-buffet",
     image: "/images/banners/hero-desayuno-buffet.jpg",
+    imageMobile: "/images/banners/mobile/hero-desayuno-buffet.webp",
     alt: {
       es: "Huésped disfrutando del desayuno buffet en el comedor de Zentra.",
       en: "Guest enjoying the buffet breakfast in the Zentra dining room.",
@@ -81,6 +87,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "habitaciones-confort",
     image: "/images/banners/hero-habitaciones-confort.jpg",
+    imageMobile: "/images/banners/mobile/hero-habitaciones-confort.webp",
     alt: {
       es: "Huésped en bata con una taza de café en una habitación confort.",
       en: "Guest in a bathrobe with a cup of coffee in a comfort room.",

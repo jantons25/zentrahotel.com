@@ -4,7 +4,7 @@
 // infinito con un barrido horizontal de izquierda a derecha, flechas de control y
 // un titular + bajada propios de cada imagen.
 import * as React from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import styles from "./hero-carousel.module.css";
@@ -13,6 +13,8 @@ import styles from "./hero-carousel.module.css";
 export interface HeroCarouselSlide {
   id: string;
   image: string;
+  /** Versión vertical para celular. */
+  imageMobile?: string;
   alt: string;
   title: string;
   titleEmphasis: string;
@@ -29,6 +31,52 @@ interface HeroCarouselProps {
 }
 
 const AUTOPLAY_MS = 7000;
+// Por debajo de `md` se usa la versión vertical.
+const MOBILE_MEDIA = "(max-width: 767px)";
+
+// Con versión de celular se usa <picture>, para que el navegador descargue solo la
+// que corresponde a su ancho. Por eso la primera no lleva `preload` (bajaría las
+// dos): solo `fetchPriority`.
+function SlideImage({
+  slide,
+  alt,
+  first,
+}: {
+  slide: HeroCarouselSlide;
+  alt: string;
+  first: boolean;
+}) {
+  const common = { alt, fill: true, sizes: "100vw", className: styles.media };
+
+  if (!slide.imageMobile) {
+    return (
+      <Image
+        {...common}
+        alt={alt}
+        src={slide.image}
+        priority={first}
+        loading={first ? undefined : "lazy"}
+      />
+    );
+  }
+
+  const { props } = getImageProps({
+    ...common,
+    src: slide.image,
+    fetchPriority: first ? "high" : undefined,
+  });
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({ ...common, src: slide.imageMobile });
+
+  return (
+    <picture>
+      <source media={MOBILE_MEDIA} srcSet={mobileSrcSet} sizes={common.sizes} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- `alt` llega en `props`. */}
+      <img {...props} />
+    </picture>
+  );
+}
 
 export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
   const total = slides.length;
@@ -87,14 +135,10 @@ export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
                 } as React.CSSProperties
               }
             >
-              <Image
-                src={slide.image}
+              <SlideImage
+                slide={slide}
                 alt={isActive ? slide.alt : ""}
-                fill
-                priority={position === 0}
-                loading={position === 0 ? undefined : "lazy"}
-                sizes="100vw"
-                className={styles.media}
+                first={position === 0}
               />
             </div>
           );
