@@ -565,30 +565,41 @@
   },
   "promotions": {
     "hero": {
-      "sectionAria": "Bienvenida a promociones",
-      "eyebrow": "Ofertas vigentes · {total}",
-      "titleA": "Promociones de la casa,",
-      "titleEmphasis": "por sede.",
-      "lead": "Larga estadía, workation, primer día de coworking. Elige la sede que te queda cerca y aprovecha la oferta con reserva directa. Todas incluyen Wi-Fi 5G y desayuno."
+      "sectionAria": "Promociones de Zentra Hotel",
+      "eyebrow": "Promociones vigentes · {total}",
+      "titleA": "Reserva directo,",
+      "titleEmphasis": "paga menos.",
+      "lead": "Promociones exclusivas de la web para nuestras tres sedes en Chiclayo. Elige tu sede y entra al motor de reservas con el código ya aplicado."
     },
-    "explorer": {
-      "filterEyebrow": "Filtra por sede",
-      "titleA": "Elige la sede,",
-      "titleEmphasis": "encuentra la oferta.",
-      "filterAll": "Todas",
-      "filterAria": "Filtro por sede",
-      "emptyEyebrow": "Sin resultados",
-      "emptyTitle": "No hay promociones vigentes en esta sede.",
-      "emptyLead": "Escríbenos por WhatsApp y armamos una a tu medida."
-    },
-    "card": {
-      "discountAria": "Descuento {discount}",
+    "listAria": "Promociones vigentes",
+    "feature": {
+      "validity": "Vigencia",
+      "locations": "Sedes",
       "codeLabel": "Código",
       "copy": "Copiar",
       "copied": "Copiado",
       "copyAria": "Copiar código {code}",
       "copiedAria": "Código copiado",
-      "ctaAria": "{action}: {title}"
+      "bookLabel": "Reserva en tu sede",
+      "bookAria": "Reservar {promotion} en Zentra {sede} (se abre en una pestaña nueva)",
+      "arrival": "Te llevamos al motor con llegada el {date} y el código ya aplicado. Puedes cambiar las fechas allí.",
+      "conditions": "Condiciones"
+    },
+    "empty": {
+      "title": "Por ahora no hay promociones vigentes.",
+      "lead": "Escríbenos por WhatsApp y te contamos la mejor tarifa para tus fechas.",
+      "cta": "Escribir por WhatsApp"
+    },
+    "perks": {
+      "title": "Por qué reservar directo",
+      "codeTitle": "Código ya aplicado",
+      "codeText": "Eliges tu sede y entras al motor con el descuento cargado.",
+      "officialTitle": "Reserva oficial",
+      "officialText": "Reservas en el motor de Zentra, sin intermediarios.",
+      "helpTitle": "Te ayudamos",
+      "helpText": "¿Dudas con tu reserva? Te respondemos por WhatsApp.",
+      "helpCta": "Escribir por WhatsApp",
+      "whatsappPrefill": "Hola, quiero información sobre las promociones vigentes de Zentra Hotel."
     }
   },
   "flashOffers": {

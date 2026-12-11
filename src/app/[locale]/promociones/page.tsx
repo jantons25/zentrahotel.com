@@ -1,15 +1,22 @@
-// Página "Promociones": hero editorial + explorador con filtro por sede y tarjetas con código copiable.
+// Página "Promociones": hero, una ficha por promoción vigente con reserva directa por
+// sede (fechas y código ya puestos en Cloudbeds) y la franja de reservar directo.
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
-import { PromotionsExplorer } from "@/features/promotions/components/promotions-explorer";
+import { PromotionsList } from "@/features/promotions/components/promotions-list";
 import { PromotionsPageHero } from "@/features/promotions/components/promotions-page-hero";
 import { fontPromotionsDisplay } from "@/features/promotions/config/promotions-fonts";
+import { promotions } from "@/features/promotions/data/promotions";
+import { firstStayDate, limaToday } from "@/features/promotions/lib/stay-dates";
+
+// Se regenera cada hora: así las promociones vencidas salen solas y la llegada
+// propuesta (p. ej. "el próximo domingo") no se queda en una fecha pasada.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Promociones · Zentra Hotel",
   description:
-    "Promociones vigentes de Zentra Hotel Balta, Plaza, San José y Nexus Cowork. Larga estadía, workation y primer día de coworking con descuentos exclusivos.",
+    "Promociones vigentes de Zentra Hotel en Chiclayo para sus sedes Balta, Plaza y San José. Reserva directo en la web con el código ya aplicado.",
   alternates: { canonical: "/promociones" },
 };
 
@@ -21,10 +28,15 @@ export default async function PromocionesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const today = limaToday();
+  const active = promotions.filter(
+    (promotion) => firstStayDate(today, promotion.window) !== null,
+  );
+
   return (
     <div className={fontPromotionsDisplay.variable}>
-      <PromotionsPageHero />
-      <PromotionsExplorer />
+      <PromotionsPageHero total={active.length} />
+      <PromotionsList promotions={active} today={today} />
     </div>
   );
 }

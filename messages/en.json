@@ -565,30 +565,41 @@
   },
   "promotions": {
     "hero": {
-      "sectionAria": "Welcome to offers",
+      "sectionAria": "Zentra Hotel offers",
       "eyebrow": "Active offers · {total}",
-      "titleA": "House deals,",
-      "titleEmphasis": "by location.",
-      "lead": "Long stays, workation, first coworking day. Pick the location near you and grab the deal with a direct booking. All include 5G Wi-Fi and breakfast."
+      "titleA": "Book direct,",
+      "titleEmphasis": "pay less.",
+      "lead": "Web-only offers for our three locations in Chiclayo. Pick your location and land on the booking engine with the code already applied."
     },
-    "explorer": {
-      "filterEyebrow": "Filter by location",
-      "titleA": "Pick the location,",
-      "titleEmphasis": "find the offer.",
-      "filterAll": "All",
-      "filterAria": "Filter by location",
-      "emptyEyebrow": "No results",
-      "emptyTitle": "No active offers for this location.",
-      "emptyLead": "Message us on WhatsApp and we'll put one together for you."
-    },
-    "card": {
-      "discountAria": "Discount {discount}",
+    "listAria": "Active offers",
+    "feature": {
+      "validity": "Valid",
+      "locations": "Locations",
       "codeLabel": "Code",
       "copy": "Copy",
       "copied": "Copied",
       "copyAria": "Copy code {code}",
       "copiedAria": "Code copied",
-      "ctaAria": "{action}: {title}"
+      "bookLabel": "Book at your location",
+      "bookAria": "Book {promotion} at Zentra {sede} (opens in a new tab)",
+      "arrival": "We take you to the booking engine with arrival on {date} and the code already applied. You can change the dates there.",
+      "conditions": "Terms"
+    },
+    "empty": {
+      "title": "There are no active offers right now.",
+      "lead": "Message us on WhatsApp and we'll find you the best rate for your dates.",
+      "cta": "Message us on WhatsApp"
+    },
+    "perks": {
+      "title": "Why book direct",
+      "codeTitle": "Code already applied",
+      "codeText": "Pick your location and the discount is already loaded in the engine.",
+      "officialTitle": "Official booking",
+      "officialText": "You book on Zentra's own engine, with no middlemen.",
+      "helpTitle": "We're here to help",
+      "helpText": "Questions about your booking? We'll answer on WhatsApp.",
+      "helpCta": "Message us on WhatsApp",
+      "whatsappPrefill": "Hi, I'd like information about Zentra Hotel's current offers."
     }
   },
   "flashOffers": {

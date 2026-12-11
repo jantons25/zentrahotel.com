@@ -82,11 +82,11 @@ export const mainNavTree: NavNode[] = [
       { key: "sedeSanJose", href: "/sede-san-jose", newTab: true },
     ],
   },
+  { key: "promociones", href: "/promociones" },
   { key: "empresa", href: "/empresa" },
   // Etiqueta "Ruta del papa": única entrada del menú con la tipografía en verde.
   { key: "blog", href: "/blog", highlight: true },
   { key: "galeria", href: "/galeria" },
-  { key: "promociones", href: "/promociones", hidden: true },
   { key: "nosotros", href: "/nosotros", hidden: true },
   { key: "habitaciones", href: "/habitaciones", hidden: true },
 ];
