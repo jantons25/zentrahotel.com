@@ -58,35 +58,4 @@ export const promotions: Promotion[] = [
       allLocations,
     ],
   },
-  {
-    slug: "zentra-club-30",
-    name: { es: "Zentra Club", en: "Zentra Club" },
-    title: { es: "30% OFF", en: "30% OFF" },
-    titleEmphasis: { es: "en todas las sedes.", en: "at every location." },
-    summary: {
-      es: "Una promoción exclusiva de la web: reserva cualquier día hasta fin de año y llévate 30% de descuento.",
-      en: "A web-only deal: book any day until the end of the year and get 30% off.",
-    },
-    validityLabel: {
-      es: "Hasta el 31 de diciembre",
-      en: "Until December 31",
-    },
-    code: "ZENTRA30",
-    sedes: allSedes,
-    window: { validUntil: "2026-12-31" },
-    nights: 1,
-    image: "/images/promociones/zentra-club-30.jpeg",
-    imageAlt: {
-      es: "Pieza Zentra Club: huésped con una taza de café en la cama, 30% OFF en todas las sedes con el código ZENTRA30.",
-      en: "Zentra Club artwork: guest holding a cup of coffee on the bed, 30% OFF at every location with code ZENTRA30.",
-    },
-    conditions: [
-      directBooking,
-      {
-        es: "Válido hasta el 31 de diciembre de 2026",
-        en: "Valid until December 31, 2026",
-      },
-      allLocations,
-    ],
-  },
 ];

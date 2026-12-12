@@ -48,7 +48,7 @@ describe("Domingos de Zentra", () => {
   });
 });
 
-describe("Zentra Club (ZENTRA30)", () => {
+describe("Ventana sin día de la semana (hasta fin de año)", () => {
   it("propone llegar hoy mientras esté vigente", () => {
     assert.equal(firstStayDate("2026-12-11", untilNewYear), "2026-12-11");
     assert.equal(firstStayDate("2026-12-31", untilNewYear), "2026-12-31");
