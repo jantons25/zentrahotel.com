@@ -264,6 +264,18 @@
   font-size: 0.8rem;
 }
 
+/* Lista de sedes del motor del hero. Cloudbeds la pinta `position: absolute` DENTRO del
+   motor y hacia abajo, pero la barra está pegada al borde inferior del hero (que recorta
+   con overflow-hidden) y de la pantalla: la lista quedaba fuera de vista y, sin elegir
+   sede, las fechas no se habilitan. Aquí se abre hacia arriba. El calendario no necesita
+   esto: es un popover `fixed` en un portal que Cloudbeds reubica solo. El buscador del
+   header (`cb-embed--compact`) no va dentro de `[data-booking-search]`: abre hacia abajo. */
+[data-booking-search] .cb-embed [role="listbox"] {
+  /* `!important`: los estilos de Cloudbeds pesan más por especificidad. */
+  top: auto !important;
+  bottom: calc(100% + 8px) !important;
+}
+
 /* Capas de los componentes de Cloudbeds (Immersive Experience 2.0). Lo "sticky" de
    Cloudbeds queda bajo el header del sitio; la ventana emergente, los popovers del
    calendario y los tooltips siguen por encima de todo, con sus valores por defecto. */

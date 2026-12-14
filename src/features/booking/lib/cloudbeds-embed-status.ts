@@ -1,10 +1,12 @@
 // Estado compartido del buscador de Organización de Cloudbeds
-// (<cb-multi-property-date-picker>): si en esta sesión no llegó a cargar las sedes
-// (dominio no permitido como localhost, script bloqueado, caída de Cloudbeds), todas
-// las barras del sitio —hero y header— pasan a la barra propia sin volver a probar.
+// (<cb-multi-property-date-picker>). Mientras no se sepa si funciona ("unknown"), las
+// barras del sitio muestran la barra propia y montan el componente de Cloudbeds oculto
+// detrás; solo cuando carga las sedes ("ready") lo dejan ver. Si no llega a cargarlas
+// (dominio no permitido, script bloqueado, caída de Cloudbeds) queda "failed" y se
+// desmonta. El resultado se guarda en la sesión para no repetir la prueba en cada página.
 import * as React from "react";
 
-type EmbedStatus = "unknown" | "failed";
+export type EmbedStatus = "unknown" | "ready" | "failed";
 
 const STORAGE_KEY = "zentra:cloudbeds-org-picker";
 const listeners = new Set<() => void>();
@@ -13,10 +15,8 @@ let current: EmbedStatus | null = null;
 function read(): EmbedStatus {
   if (current) return current;
   try {
-    current =
-      window.sessionStorage.getItem(STORAGE_KEY) === "failed"
-        ? "failed"
-        : "unknown";
+    const stored = window.sessionStorage.getItem(STORAGE_KEY);
+    current = stored === "failed" || stored === "ready" ? stored : "unknown";
   } catch {
     current = "unknown";
   }
@@ -28,30 +28,30 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-export function markCloudbedsEmbedFailed() {
-  current = "failed";
+function setStatus(status: EmbedStatus) {
+  if (current === status) return;
+  current = status;
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, "failed");
+    window.sessionStorage.setItem(STORAGE_KEY, status);
   } catch {
     // Sin sessionStorage (modo privado estricto) el estado vive solo en memoria.
   }
   listeners.forEach((listener) => listener());
 }
 
-// En el servidor y durante la hidratación se asume que el componente funciona.
-export function useCloudbedsEmbedFailed() {
-  return (
-    React.useSyncExternalStore(subscribe, read, () => "unknown") === "failed"
-  );
+// En el servidor y durante la hidratación se asume "unknown": se pinta la barra propia.
+export function useCloudbedsEmbedStatus() {
+  return React.useSyncExternalStore(subscribe, read, () => "unknown");
 }
 
-// Cloudbeds deshabilita el selector de sedes cuando no pudo cargarlas y lo habilita al
-// recibirlas. Si tras `timeoutMs` no hay selector habilitado, se da por fallido. Si
-// Cloudbeds cambiara su `data-testid`, el resultado es la barra propia, que funciona.
+// Cloudbeds deshabilita el selector de sedes mientras las carga (y para siempre si no
+// puede cargarlas) y lo habilita al recibirlas. Selector habilitado → "ready"; si tras
+// `timeoutMs` sigue deshabilitado → "failed". Si Cloudbeds cambiara su `data-testid`,
+// el resultado es "failed" y queda la barra propia, que funciona.
 export function useCloudbedsEmbedWatchdog(
   ref: React.RefObject<HTMLElement | null>,
   enabled: boolean,
-  timeoutMs = 8000,
+  timeoutMs = 10000,
 ) {
   React.useEffect(() => {
     if (!enabled) return;
@@ -62,11 +62,12 @@ export function useCloudbedsEmbedWatchdog(
       );
       if (selector && !selector.disabled) {
         window.clearInterval(interval);
+        setStatus("ready");
       } else if (Date.now() - startedAt > timeoutMs) {
         window.clearInterval(interval);
-        markCloudbedsEmbedFailed();
+        setStatus("failed");
       }
-    }, 400);
+    }, 300);
     return () => window.clearInterval(interval);
   }, [ref, enabled, timeoutMs]);
 }

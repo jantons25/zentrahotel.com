@@ -12,17 +12,19 @@
 // lleva fondo ni sombra: duplicarlos dejaba un panel blanco alrededor del motor.
 //
 // El selector de sede lo dibuja el propio web component a partir del subdominio de la
-// Organización (`sub-domain`). Cloudbeds solo lo entrega a los dominios permitidos: si
-// no llega a cargar las sedes (localhost, previews, script bloqueado), el watchdog lo
-// marca como fallido y se pinta una barra propia con el mismo aspecto —incluido su
-// selector de sede— que apunta al Booking Engine de la propiedad elegida.
+// Organización (`sub-domain`). Cloudbeds solo lo entrega a los dominios permitidos, así
+// que desde el primer momento se pinta una barra propia con el mismo aspecto —incluido
+// su selector de sede— que apunta al Booking Engine de la propiedad elegida. El web
+// component se monta oculto detrás y solo la reemplaza cuando confirma que cargó las
+// sedes; si no lo logra (localhost, previews, dominio rechazado, script bloqueado), se
+// desmonta y la barra propia se queda. El visitante nunca ve un motor bloqueado.
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CalendarDays, MapPin, UsersRound } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import {
-  useCloudbedsEmbedFailed,
+  useCloudbedsEmbedStatus,
   useCloudbedsEmbedWatchdog,
 } from "@/features/booking/lib/cloudbeds-embed-status";
 import { propertyBookingUrl } from "@/lib/booking";
@@ -68,19 +70,28 @@ export function CloudbedsSearchBar({
 }: CloudbedsSearchBarProps = {}) {
   const t = useTranslations("home.searchBar");
   const locale = useLocale();
-  const embedFailed = useCloudbedsEmbedFailed();
+  const embedStatus = useCloudbedsEmbedStatus();
   const embedRef = React.useRef<HTMLDivElement>(null);
 
   // Con sede fija se usa siempre la barra propia: el web component de Organización
   // lista todas las propiedades y no admite restringirlo a una sola.
-  const showEmbed =
-    !property && Boolean(cloudbeds.orgSubdomain) && !embedFailed;
-  useCloudbedsEmbedWatchdog(embedRef, showEmbed);
+  const mountEmbed =
+    !property && Boolean(cloudbeds.orgSubdomain) && embedStatus !== "failed";
+  const embedReady = mountEmbed && embedStatus === "ready";
+  useCloudbedsEmbedWatchdog(embedRef, mountEmbed);
 
-  const content = showEmbed ? (
+  const embed = mountEmbed ? (
     <div
       ref={embedRef}
-      className={cn("cb-embed", variant === "compact" && "cb-embed--compact")}
+      // Mientras no confirma que cargó las sedes, queda montado pero invisible e inerte
+      // encima de la barra propia (mismo ancho, para que Cloudbeds calcule su diseño).
+      aria-hidden={!embedReady || undefined}
+      inert={!embedReady}
+      className={cn(
+        "cb-embed",
+        variant === "compact" && "cb-embed--compact",
+        !embedReady && "pointer-events-none invisible absolute inset-x-0 top-0",
+      )}
     >
       <cb-multi-property-date-picker
         sub-domain={cloudbeds.orgSubdomain}
@@ -93,8 +104,15 @@ export function CloudbedsSearchBar({
         {...(propertyOrder ? { "property-order": propertyOrder } : {})}
       />
     </div>
-  ) : (
-    <FallbackSearchBar locked={property} variant={variant} />
+  ) : null;
+
+  // El web component conserva su posición en el árbol al pasar de oculto a visible:
+  // así React no lo desmonta y Cloudbeds no vuelve a cargar.
+  const content = (
+    <div className="relative">
+      {!embedReady && <FallbackSearchBar locked={property} variant={variant} />}
+      {embed}
+    </div>
   );
 
   // La barra del hero queda marcada para que el header sepa cuándo salió de pantalla.
