@@ -150,7 +150,11 @@ export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
 
       {/* Capa de contenido */}
       <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-4 pt-[var(--h-navbar)] sm:px-6 lg:px-8">
-        <div className="flex flex-1 items-center py-8 md:py-10">
+        {/* `min-h-0`: el texto de cada banner no empuja el pie. Sin él, en pantallas
+            bajas un título de tres líneas bajaba la barra de reservas ~80 px (y la
+            recortaba el hero) cada vez que cambiaba el banner, con la lista de sedes
+            abierta saltando bajo el puntero. */}
+        <div className="flex min-h-0 flex-1 items-center py-8 md:py-10">
           <div key={active.id} className="max-w-3xl">
             <p
               className={`${styles.copy} inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[0.6rem] font-semibold tracking-[0.28em] text-white/85 uppercase backdrop-blur md:text-[0.62rem]`}
@@ -164,7 +168,7 @@ export function HeroCarousel({ slides, labels, children }: HeroCarouselProps) {
             </p>
 
             <h1
-              className={`${styles.copy} mt-5 font-[family-name:var(--font-hero-display)] text-[clamp(2.1rem,6vw,5rem)] leading-[0.98] font-light tracking-[-0.02em] text-balance text-white md:mt-6`}
+              className={`${styles.copy} mt-5 font-[family-name:var(--font-hero-display)] text-[clamp(2.1rem,min(6vw,8.5dvh),5rem)] leading-[0.98] font-light tracking-[-0.02em] text-balance text-white md:mt-6`}
               style={{ "--copy-delay": "120ms" } as React.CSSProperties}
             >
               {active.emphasisFirst ? (
