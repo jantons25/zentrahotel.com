@@ -37,10 +37,24 @@ function toISODate(date: Date) {
   return `${y}-${m}-${d}`;
 }
 
-function addDays(base: Date, days: number) {
-  const copy = new Date(base);
-  copy.setDate(copy.getDate() + days);
-  return copy;
+// Suma días a una fecha "YYYY-MM-DD" en hora local. `new Date("YYYY-MM-DD")` la leería
+// como medianoche UTC, que en Lima (UTC-5) es el día anterior.
+function shiftISODate(iso: string, days: number) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return toISODate(new Date(y, m - 1, d + days));
+}
+
+const noopSubscribe = () => () => {};
+
+// "Hoy" según el reloj del visitante. En el servidor y durante la hidratación vale "":
+// el servidor corre en UTC y, de 7 p. m. a medianoche en Lima, ya va un día adelante,
+// lo que desalineaba el HTML del servidor con el del navegador (error #418 de React).
+function useToday() {
+  return React.useSyncExternalStore(
+    noopSubscribe,
+    () => toISODate(new Date()),
+    () => "",
+  );
 }
 
 const { cloudbeds } = siteConfig;
@@ -134,7 +148,7 @@ function FallbackSearchBar({
 }) {
   const t = useTranslations("home.searchBar");
 
-  const today = React.useMemo(() => toISODate(new Date()), []);
+  const today = useToday();
   // Las tres sedes ya tienen código de propiedad. La guarda se mantiene para que una
   // sede nueva sin código se liste inhabilitada en vez de romper la redirección.
   const [property, setProperty] = React.useState<string>(
@@ -143,26 +157,27 @@ function FallbackSearchBar({
       cloudbeds.properties.find((item) => item.code)?.code ??
       "",
   );
-  const [checkin, setCheckin] = React.useState(() =>
-    toISODate(addDays(new Date(), 1)),
-  );
-  const [checkout, setCheckout] = React.useState(() =>
-    toISODate(addDays(new Date(), 3)),
+  // Fechas por defecto (mañana → +3 días) derivadas de `today`; solo se guardan en
+  // estado cuando el visitante las cambia.
+  const [checkinChoice, setCheckinChoice] = React.useState<string | null>(null);
+  const [checkoutChoice, setCheckoutChoice] = React.useState<string | null>(
+    null,
   );
   const [adults, setAdults] = React.useState("2");
 
-  const checkoutMin = React.useMemo(
-    () => toISODate(addDays(new Date(checkin), 1)),
-    [checkin],
-  );
+  const checkin = checkinChoice ?? (today ? shiftISODate(today, 1) : "");
+  const checkout = checkoutChoice ?? (today ? shiftISODate(today, 3) : "");
+  const checkoutMin = checkin ? shiftISODate(checkin, 1) : "";
 
   // Adelanta el checkout si el nuevo checkin lo dejaría en el pasado.
+  // Las fechas "YYYY-MM-DD" se comparan bien como texto.
   const handleCheckinChange = (value: string) => {
-    setCheckin(value);
-    if (new Date(checkout) <= new Date(value)) {
-      setCheckout(toISODate(addDays(new Date(value), 1)));
+    setCheckinChoice(value);
+    if (value && checkout <= value) {
+      setCheckoutChoice(shiftISODate(value, 1));
     }
   };
+  const setCheckout = setCheckoutChoice;
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
