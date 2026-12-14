@@ -94,6 +94,25 @@ export function CloudbedsSearchBar({
   const embedReady = mountEmbed && embedStatus === "ready";
   useCloudbedsEmbedWatchdog(embedRef, mountEmbed);
 
+  // Al presionar una sede, el campo de Cloudbeds pierde el foco y cierra la lista antes
+  // de que se suelte el botón: el clic no llega a la opción (en escritorio no se podía
+  // elegir sede). Anular el `mousedown` dentro de la lista mantiene el foco en el campo
+  // y deja que el clic seleccione. En táctil no aplica: el foco cambia tras el toque.
+  React.useEffect(() => {
+    const container = embedRef.current;
+    if (!mountEmbed || !container) return;
+    const keepFocus = (event: MouseEvent) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('[role="listbox"]')
+      ) {
+        event.preventDefault();
+      }
+    };
+    container.addEventListener("mousedown", keepFocus, true);
+    return () => container.removeEventListener("mousedown", keepFocus, true);
+  }, [mountEmbed]);
+
   const embed = mountEmbed ? (
     <div
       ref={embedRef}
