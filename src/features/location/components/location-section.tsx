@@ -51,7 +51,9 @@ export async function LocationSection({
             >
               {t("titleA")}{" "}
               <span
-                className={plain ? undefined : "italic font-normal text-primary"}
+                className={
+                  plain ? undefined : "italic font-normal text-primary"
+                }
               >
                 {t("titleEmphasis")}
               </span>
@@ -88,7 +90,9 @@ export async function LocationSection({
           <div
             className={`${styles.mapCard} relative overflow-hidden rounded-[1.75rem] border border-secondary/10 bg-card shadow-card`}
           >
-            <div className="relative h-80 w-full md:h-[28rem]">
+            <div
+              className={`relative w-full ${plain ? "h-56 md:h-72" : "h-80 md:h-[28rem]"}`}
+            >
               <Image
                 src="/images/croquis-01.jpeg"
                 alt={t("mapTitle", { brand: siteConfig.name })}

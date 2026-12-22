@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowDown, Download, MessageCircle } from "lucide-react";
 
 import { Container } from "@/components/common/container";
-import { siteConfig } from "@/config/site";
+import { ClaraButton } from "@/features/corporate/components/clara-button";
 import { ResidenceHeroSlides } from "@/features/corporate/components/residence-slides";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import {
@@ -13,7 +13,6 @@ import {
   residenceOffer,
 } from "@/features/corporate/data/corporate";
 import { pick } from "@/lib/i18n-pick";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 import styles from "./corporate.module.css";
 
@@ -52,7 +51,7 @@ export async function CorporateHero() {
           <p className="mt-7 flex flex-wrap items-baseline gap-x-2.5">
             <span>{t("priceFrom")}</span>
             <span className="font-[family-name:var(--font-corporate-display)] text-5xl leading-none">
-              {residenceOffer.nightlyRate}
+              {residenceOffer.dailyRate}
             </span>
             <span>{t("priceUnit")}</span>
             <span className="mt-2 w-full text-sm text-white/85">
@@ -62,24 +61,16 @@ export async function CorporateHero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#residence"
+              href="#convenio"
               className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-colors duration-(--duration-normal) hover:bg-[#8b3722] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
             >
               {t("ctaBook")}
               <ArrowDown className="size-4" aria-hidden="true" />
             </a>
-            <a
-              href={buildWhatsAppUrl(
-                t("whatsappPrefill"),
-                siteConfig.contact.residenceWhatsappNumber,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/60 px-6 py-3.5 font-semibold transition-colors duration-(--duration-normal) hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-            >
+            <ClaraButton className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-lg border border-white/60 px-6 py-3.5 font-semibold transition-colors duration-(--duration-normal) hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none">
               <MessageCircle className="size-4" aria-hidden="true" />
               {t("ctaAdvisor")}
-            </a>
+            </ClaraButton>
           </div>
         </div>
       </ResidenceHeroSlides>

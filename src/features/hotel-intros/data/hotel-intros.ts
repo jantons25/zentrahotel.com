@@ -97,8 +97,8 @@ export const hotelIntros: HotelIntro[] = [
       en: "Our newest hotel, steps from the cathedral.",
     },
     description: {
-      es: "Zentra Plaza es la sede más reciente de la red: habitaciones recién estrenadas, con cabeceras tapizadas, ropa de cama blanca y espacios pensados para descansar de verdad. Está a unas cuadras de la Plaza de Armas y de la catedral, con desayuno buffet incluido y habitaciones de hasta cinco personas para viajar en familia.",
-      en: "Zentra Plaza is the newest hotel in our network: brand-new rooms with upholstered headboards, crisp white linen and spaces designed for real rest. It sits a few blocks from the Plaza de Armas and the cathedral, with a breakfast buffet included and rooms for up to five people, ideal for family trips.",
+      es: "Zentra Plaza es la sede más reciente de la red: habitaciones recién estrenadas, con cabeceras tapizadas, ropa de cama blanca y espacios pensados para descansar de verdad. Está a unas cuadras del Parque Principal y de la catedral, con desayuno buffet incluido y habitaciones de hasta cinco personas para viajar en familia.",
+      en: "Zentra Plaza is the newest hotel in our network: brand-new rooms with upholstered headboards, crisp white linen and spaces designed for real rest. It sits a few blocks from the main square and the cathedral, with a breakfast buffet included and rooms for up to five people, ideal for family trips.",
     },
     photos: [
       [

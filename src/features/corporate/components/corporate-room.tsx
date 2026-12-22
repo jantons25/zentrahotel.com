@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/common/container";
 import { Section } from "@/components/common/section";
-import { siteConfig } from "@/config/site";
+import { ClaraButton } from "@/features/corporate/components/clara-button";
 import { CorporateHeading } from "@/features/corporate/components/corporate-heading";
 import { ResidenceRoomGallery } from "@/features/corporate/components/residence-slides";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
@@ -13,7 +13,6 @@ import {
   residenceEquipmentConfirmed,
 } from "@/features/corporate/data/corporate";
 import { pick } from "@/lib/i18n-pick";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export async function CorporateRoom() {
   const t = await getTranslations("corporate.room");
@@ -67,17 +66,9 @@ export async function CorporateRoom() {
             {residenceEquipmentConfirmed ? null : (
               <p className="mt-9 rounded-lg bg-accent p-4 text-sm leading-relaxed">
                 {t("pendingNote")}{" "}
-                <a
-                  href={buildWhatsAppUrl(
-                    t("pendingPrefill"),
-                    siteConfig.contact.residenceWhatsappNumber,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold underline underline-offset-4 hover:text-primary"
-                >
+                <ClaraButton className="cursor-pointer font-semibold underline underline-offset-4 hover:text-primary">
                   {t("pendingCta")}
-                </a>
+                </ClaraButton>
               </p>
             )}
           </div>

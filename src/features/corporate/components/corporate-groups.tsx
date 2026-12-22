@@ -1,20 +1,18 @@
-// Salida para lo que no cubre la reserva directa: varias personas o menos de 30 noches.
+// Salida para lo que no cubre la reserva directa: varias personas o menos de 28.
 import { getTranslations } from "next-intl/server";
 import { CalendarRange, Users } from "lucide-react";
 
 import { Container } from "@/components/common/container";
 import { Section } from "@/components/common/section";
-import { siteConfig } from "@/config/site";
+import { ClaraButton } from "@/features/corporate/components/clara-button";
 import { CorporateHeading } from "@/features/corporate/components/corporate-heading";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const CTA_CLASS =
   "mt-6 inline-flex w-fit rounded-lg border border-secondary/25 px-5 py-2.5 text-sm font-semibold transition-colors duration-(--duration-normal) hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none";
 
 export async function CorporateGroups() {
   const t = await getTranslations("corporate.groups");
-  const tResidence = await getTranslations("corporate.residence");
 
   return (
     <Section
@@ -51,17 +49,9 @@ export async function CorporateGroups() {
             <p className="mt-3 flex-1 text-sm leading-relaxed text-secondary/75">
               {t("shortText")}
             </p>
-            <a
-              href={buildWhatsAppUrl(
-                tResidence("shorterPrefill"),
-                siteConfig.contact.residenceWhatsappNumber,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={CTA_CLASS}
-            >
+            <ClaraButton className={`${CTA_CLASS} cursor-pointer`}>
               {t("shortCta")}
-            </a>
+            </ClaraButton>
           </article>
         </div>
       </Container>

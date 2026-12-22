@@ -1,11 +1,10 @@
-// Landing Zentra Residence: estadías de 30 noches para empresas y profesionales.
+// Landing Zentra Residence (venta consultiva): estadías desde 28 días para empresas y
+// profesionales. Todos los pedidos van a Clara.
 // La ruta sigue siendo /empresa porque el QR del anuncio apunta a /empresa#residence.
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { CorporateAdvisorButton } from "@/features/corporate/components/corporate-advisor-button";
 import { CorporateCta } from "@/features/corporate/components/corporate-cta";
-import { CorporateFaq } from "@/features/corporate/components/corporate-faq";
 import { CorporateGallery } from "@/features/corporate/components/corporate-gallery";
 import { CorporateGroups } from "@/features/corporate/components/corporate-groups";
 import { CorporateHero } from "@/features/corporate/components/corporate-hero";
@@ -15,7 +14,6 @@ import { CorporateProblem } from "@/features/corporate/components/corporate-prob
 import { CorporateResidence } from "@/features/corporate/components/corporate-residence";
 import { CorporateRoom } from "@/features/corporate/components/corporate-room";
 import { CorporateSectors } from "@/features/corporate/components/corporate-sectors";
-import { CorporateVideo } from "@/features/corporate/components/corporate-video";
 import { ResidenceMotion } from "@/features/corporate/components/residence-motion";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import { LocationSection } from "@/features/location/components/location-section";
@@ -52,11 +50,8 @@ export default async function EmpresaPage({ params }: Props) {
       <CorporateProblem />
       <CorporateSectors />
       <CorporateGallery />
-      <CorporateVideo />
       <CorporateGroups />
-      <CorporateFaq />
       <CorporateCta />
-      <CorporateAdvisorButton />
     </ResidenceMotion>
   );
 }

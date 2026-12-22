@@ -49,8 +49,8 @@ export const aboutValues: AboutValue[] = [
     icon: MapPin,
     title: { es: "Ubicación privilegiada", en: "Prime location" },
     description: {
-      es: "Tres sedes en el centro de Chiclayo, a pocos minutos de la Plaza de Armas y del corazón financiero de la ciudad.",
-      en: "Three locations in downtown Chiclayo, minutes from Plaza de Armas and the city's financial core.",
+      es: "Tres sedes en el centro de Chiclayo, a pocos minutos del Parque Principal y del corazón financiero de la ciudad.",
+      en: "Three locations in downtown Chiclayo, minutes from the main square and the city's financial core.",
     },
   },
   {
@@ -122,4 +122,7 @@ export const aboutHeroBadges: readonly AboutHeroBadge[] = [
   { icon: Star, label: { es: "4.6★ Google", en: "4.6★ Google" } },
 ] as const;
 
-export const aboutPartners = corporateClients;
+// Solo las que tienen logo: esta cinta no muestra nombres.
+export const aboutPartners = corporateClients.flatMap(({ name, logo }) =>
+  logo ? [{ name, logo }] : [],
+);

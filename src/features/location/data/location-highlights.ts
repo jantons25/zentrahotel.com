@@ -1,10 +1,5 @@
 // Ventajas específicas de la ubicación de Zentra Hotel (centro de Chiclayo).
-import {
-  Building2,
-  Landmark,
-  Plane,
-  UtensilsCrossed,
-} from "lucide-react";
+import { Building2, Landmark, Plane, UtensilsCrossed } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import type { LocalizedString } from "@/lib/i18n-pick";
@@ -21,7 +16,7 @@ export const locationHighlights: LocationHighlight[] = [
   {
     icon: Landmark,
     category: { es: "Centro histórico", en: "Historic center" },
-    title: { es: "Plaza de Armas", en: "Plaza de Armas" },
+    title: { es: "Parque Principal", en: "Main square" },
     distance: { es: "5 min caminando", en: "5 min walk" },
     description: {
       es: "Catedral, palmeras y el corazón cultural de Chiclayo, a la vuelta de la esquina.",
@@ -58,8 +53,8 @@ export const locationHighlights: LocationHighlight[] = [
     icon: Plane,
     category: { es: "Movilidad", en: "Mobility" },
     title: {
-      es: "Aeropuerto Ruiz Gallo",
-      en: "Ruiz Gallo Airport",
+      es: "Aeropuerto José Abelardo Quiñones",
+      en: "José Abelardo Quiñones Airport",
     },
     distance: {
       es: "12 min en auto",

@@ -1,18 +1,18 @@
-// Oferta Residence (#residence, destino del QR del anuncio): tarifa, reserva e incluidos.
+// Oferta Residence (#residence, destino del QR del anuncio): tarifa desde, armador de
+// paquete e incluidos.
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/common/container";
 import { Section } from "@/components/common/section";
-import { siteConfig } from "@/config/site";
+import { ClaraButton } from "@/features/corporate/components/clara-button";
 import { CorporateHeading } from "@/features/corporate/components/corporate-heading";
-import { ResidenceBookingForm } from "@/features/corporate/components/residence-booking";
+import { PackageBuilder } from "@/features/corporate/components/package-builder";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import {
   residenceIncluded,
   residenceOffer,
 } from "@/features/corporate/data/corporate";
 import { pick } from "@/lib/i18n-pick";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export async function CorporateResidence() {
   const t = await getTranslations("corporate.residence");
@@ -33,22 +33,27 @@ export async function CorporateResidence() {
               lead={t("lead")}
             />
 
-            <h3 className="mt-10 text-sm font-semibold">
+            <h3 className="mt-10 font-[family-name:var(--font-corporate-display)] text-2xl">
               {t("includedTitle")}
             </h3>
-            <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {residenceIncluded.map(({ icon: Icon, label, note }) => (
-                <li key={label.es} className="flex items-start gap-3">
+                <li
+                  key={label.es}
+                  className="flex items-center gap-4 rounded-lg bg-card p-4"
+                >
                   <span
-                    className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15"
+                    className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"
                     aria-hidden="true"
                   >
                     <Icon className="size-5" strokeWidth={1.5} />
                   </span>
-                  <span className="self-center text-sm leading-snug font-medium">
-                    {pick(label, locale)}
+                  <span>
+                    <strong className="block leading-snug font-semibold">
+                      {pick(label, locale)}
+                    </strong>
                     {note ? (
-                      <span className="mt-0.5 block text-xs font-normal text-secondary/70">
+                      <span className="mt-1.5 inline-block rounded-md bg-(--residence-sage) px-2 py-0.5 text-xs font-semibold">
                         {pick(note, locale)}
                       </span>
                     ) : null}
@@ -58,48 +63,34 @@ export async function CorporateResidence() {
             </ul>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 lg:self-center">
             <div className="rounded-lg border border-secondary/10 bg-card p-6 shadow-card sm:p-8">
               <p className="text-sm font-semibold text-secondary/75">
                 {t("priceLabel")}
               </p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                <span className="font-[family-name:var(--font-corporate-display)] text-6xl leading-none">
-                  {residenceOffer.nightlyRate}
+                <span className="text-base">{t("priceFrom")}</span>
+                <span className="font-[family-name:var(--font-corporate-display)] text-5xl leading-none sm:text-6xl">
+                  {residenceOffer.dailyRate}
                 </span>
                 <span className="text-base">{t("priceUnit")}</span>
               </p>
-              <dl className="mt-5 flex items-baseline justify-between gap-4 border-y border-secondary/12 py-3 text-sm">
-                <dt>
-                  {t("totalLabel", { nights: residenceOffer.nights })}
-                  <span className="block text-xs text-secondary/70">
-                    {t("taxNote")}
-                  </span>
-                </dt>
-                <dd className="text-xl font-semibold">
-                  {residenceOffer.stayTotal}
-                </dd>
-              </dl>
-              <div className="mt-6">
-                <ResidenceBookingForm />
-              </div>
-              <p className="mt-5 border-t border-secondary/12 pt-4 text-xs leading-relaxed text-secondary/75">
-                {t("minNote", { min: residenceOffer.minNights })}
+              <p className="mt-2 text-sm font-semibold">
+                {t("taxNote", { min: residenceOffer.minDays })}
+              </p>
+              <p className="mt-6 mb-4 border-t border-secondary/12 pt-5 text-sm leading-relaxed">
+                {t("builderLead")}
+              </p>
+              <PackageBuilder />
+              <p className="mt-5 text-xs leading-relaxed text-secondary/75">
+                {t("conditions")}
               </p>
             </div>
             <p className="mt-5 text-center text-sm">
-              {t("shorter")}{" "}
-              <a
-                href={buildWhatsAppUrl(
-                  t("shorterPrefill"),
-                  siteConfig.contact.residenceWhatsappNumber,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold underline underline-offset-4 hover:decoration-primary"
-              >
+              {t("shorter", { min: residenceOffer.minDays })}{" "}
+              <ClaraButton className="cursor-pointer font-semibold underline underline-offset-4 hover:decoration-primary">
                 {t("shorterCta")}
-              </a>
+              </ClaraButton>
             </p>
           </div>
         </div>

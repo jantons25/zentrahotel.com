@@ -47,9 +47,6 @@ export const siteConfig = {
     phoneDisplay: "+51 924 048 177",
     whatsappNumber: "51924048177",
     advisorWhatsappNumber: "51921597372",
-    // Línea del plan Residence (la misma que figura en el anuncio impreso).
-    residencePhoneDisplay: "+51 962 354 971",
-    residenceWhatsappNumber: "51962354971",
     email: "zentra.hotel@gmail.com",
     addressBalta: "Calle Leoncio Prado 919",
     addressPlaza: "Calle Elias Aguire 520",

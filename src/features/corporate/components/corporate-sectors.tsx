@@ -39,14 +39,23 @@ export async function CorporateSectors() {
               className="flex items-center justify-center px-8 sm:px-10"
               aria-hidden={index >= corporateClients.length}
             >
-              <Image
-                src={logo}
-                alt={index < corporateClients.length ? name : ""}
-                width={380}
-                height={380}
-                loading="eager"
-                className="h-32 w-auto max-w-[20rem] object-contain"
-              />
+              {logo ? (
+                <Image
+                  src={logo}
+                  alt={index < corporateClients.length ? name : ""}
+                  width={380}
+                  height={380}
+                  loading="eager"
+                  className="h-32 w-auto max-w-[20rem] object-contain"
+                />
+              ) : (
+                <span
+                  aria-hidden={index >= corporateClients.length}
+                  className="flex h-32 items-center text-3xl font-bold tracking-[0.08em] text-secondary/75"
+                >
+                  {name}
+                </span>
+              )}
             </li>
           ))}
         </ul>

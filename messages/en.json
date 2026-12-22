@@ -88,7 +88,7 @@
       "statReceptionValue": "24 h",
       "statReceptionLabel": "Reception and room service",
       "statDistanceValue": "5 min",
-      "statDistanceLabel": "Chiclayo's Plaza de Armas",
+      "statDistanceLabel": "Chiclayo's main square",
       "statRoomsValue": "6",
       "statRoomsLabel": "Room types",
       "statRatingValue": "4.6★",
@@ -107,7 +107,7 @@
       "cardEyebrow": "Booking direct",
       "cardTitle": "Three reasons to skip the middleman.",
       "perkLocationTitle": "Prime location",
-      "perkLocationDetail": "Five minutes from Plaza de Armas.",
+      "perkLocationDetail": "Five minutes from the main square.",
       "perkPriceTitle": "Best rate guaranteed",
       "perkPriceDetail": "Book direct and save on every night.",
       "perkCareTitle": "Warm 24-hour service",
@@ -269,19 +269,18 @@
   },
   "corporate": {
     "meta": {
-      "title": "Zentra Residence · 30-night stays",
-      "description": "Live and work in one place: 30-night stays in Chiclayo from S/ 100 per night, tax, breakfast, cleaning and 2 hours of coworking a day included."
+      "title": "Zentra Residence · Stays from 28 days",
+      "description": "Live and work in one place: stays from 28 days in Chiclayo, from S/ 100 per day, tax included. Build your package and get a quote."
     },
     "hero": {
       "sectionAria": "Zentra Residence",
       "eyebrow": "Zentra Residence",
-      "lead": "30-night stays in downtown Chiclayo, with breakfast, cleaning, laundry and coworking included.",
+      "lead": "Stays of a month or more in downtown Chiclayo, with breakfast, cleaning, laundry and coworking included.",
       "priceFrom": "From",
-      "priceUnit": "per night",
-      "priceNote": "Standard Double · tax included",
+      "priceUnit": "per day",
+      "priceNote": "From 28 days · Standard Double · tax included",
       "ctaBook": "Book my stay",
-      "ctaAdvisor": "Talk to an advisor",
-      "whatsappPrefill": "Hi, I'd like information about Zentra Residence.",
+      "ctaAdvisor": "Chat with Clara",
       "kpisAria": "Zentra Residence at a glance",
       "brochure": "Brochure",
       "title": "Live and work in one place.",
@@ -289,33 +288,22 @@
       "nextAria": "Next photo"
     },
     "residence": {
-      "lead": "A room ready for living and working at Balta, Plaza or San José. For executives, project teams and remote professionals.",
-      "priceLabel": "Standard Double",
-      "priceUnit": "per night",
-      "taxNote": "Tax (IGV) included",
-      "totalLabel": "Total for {nights} nights",
-      "minNote": "The rate applies from {min} nights. Valid for stays during 2027, subject to availability. Flexible cancellation.",
+      "title": "A stay tailored to your project.",
+      "lead": "A room ready to live and work in at any of our three hotels: Balta, Plaza and San José.",
       "includedTitle": "Included in your stay",
-      "shorter": "Fewer than 30 nights?",
-      "shorterCta": "Ask about terms and conditions",
-      "shorterPrefill": "Hi, I'm interested in Zentra Residence, but for fewer than 30 nights. What are the terms?",
-      "title": "A full month, one single rate."
-    },
-    "booking": {
-      "aria": "Book a Residence stay",
-      "venue": "Location",
-      "checkin": "Check-in date",
-      "checkout": "Check-out: {date} · {nights} nights",
-      "submit": "Book 30 nights",
-      "hint": "Our booking engine opens with your dates filled in.",
-      "cardCta": "Book 30 nights",
-      "cardAria": "Book 30 nights at {location}"
+      "priceLabel": "Standard Double",
+      "priceFrom": "From",
+      "priceUnit": "per day",
+      "taxNote": "Tax included · From {min} days",
+      "builderLead": "Choose people, days, hotel and amenities. We will prepare your quote from that.",
+      "conditions": "For stays during 2027, subject to availability. Cancellation subject to conditions.",
+      "shorter": "Fewer than {min} days?",
+      "shorterCta": "Chat with Clara"
     },
     "room": {
-      "lead": "The Residence model adds what you need when a stay is measured in weeks, not days.",
-      "pendingNote": "Equipment may vary by location and room. Please confirm it with an advisor before booking.",
-      "pendingCta": "Ask about equipment",
-      "pendingPrefill": "Hi, I'd like to confirm the Residence room equipment before booking.",
+      "lead": "The Residence room adds what you need when you stay for weeks, not just a few days.",
+      "pendingNote": "Equipment may vary by hotel and room. Please confirm before booking.",
+      "pendingCta": "Ask Clara",
       "title": "Equipped for staying.",
       "renderNote": "Reference render of {name}.",
       "prevAria": "Previous photo",
@@ -341,78 +329,88 @@
     "sectors": {
       "lead": "Teams from different industries stay with us during their operations in Chiclayo.",
       "marqueeAria": "Companies that trust Zentra Hotel & Cowork",
-      "title": "Companies already traveling with Zentra Hotel & Cowork."
+      "title": "Companies that already trust Zentra Hotel & Cowork."
     },
     "gallery": {
       "lead": "Buffet included every morning of your stay, in your hotel's dining area.",
-      "title": "Breakfast is ready.",
+      "title": "Breakfast is served.",
       "carouselAria": "Breakfast photos"
-    },
-    "video": {
-      "lead": "A short look at a team's day in Chiclayo, from the hotel to a desk at Nexus.",
-      "ctaMeeting": "Arrange a visit",
-      "whatsappPrefill": "Hi, I'd like to arrange a visit to see Zentra Residence.",
-      "muteAria": "Mute the video",
-      "unmuteAria": "Unmute the video",
-      "videoBadge": "Video · 0:26",
-      "title": "This is living and working at Zentra."
     },
     "groups": {
       "title": "Need something different?",
       "teamTitle": "Several people from your company",
       "teamText": "Tell us how many rooms you need and when. We arrange the whole team's stay through a single contact.",
       "teamCta": "Request a proposal",
-      "shortTitle": "Fewer than 30 nights",
-      "shortText": "We host shorter stays too. Message us and we will share the terms and conditions.",
-      "shortCta": "Ask on WhatsApp"
-    },
-    "faq": {
-      "title": "Before you book."
+      "shortTitle": "Fewer than 28",
+      "shortText": "We also welcome shorter stays. Clara will share the terms.",
+      "shortCta": "Chat with Clara"
     },
     "cta": {
       "srTitle": "Request your Residence proposal",
       "formTitle": "Tell us about the stay you need.",
-      "formLead": "We use these details to check availability and reply on WhatsApp."
-    },
-    "advisorFloat": {
-      "aria": "Talk to an advisor on WhatsApp",
-      "label": "Talk to an advisor",
-      "prefill": "Hi, I'd like to talk to an advisor about Zentra Residence."
+      "formLead": "With these details we prepare a proposal for your company."
     },
     "form": {
       "aside": {
-        "title": "We help you organize the stay.",
-        "lead": "If several people are coming, you need other dates or you have questions before booking, fill out the form.",
-        "directCta": "Message us directly",
-        "whatsappPrefill": "Hi, I'd like information about Zentra Residence."
+        "title": "We help you plan the stay.",
+        "lead": "Leave your details or talk to Clara, our virtual assistant.",
+        "conditions": "We issue invoices. Cancellation subject to conditions.",
+        "directCta": "Chat with Clara"
       },
       "labelName": "Full name",
-      "labelCompany": "Company (optional)",
+      "labelCompany": "Company",
+      "labelPhone": "Phone",
       "labelEmail": "Email",
-      "labelPhone": "Phone / WhatsApp",
-      "labelLocation": "Location",
-      "labelCheckin": "Check-in date",
-      "labelNights": "Nights",
-      "labelGuests": "Guests",
+      "labelPeople": "People (optional)",
+      "labelMonth": "Arrival month (optional)",
+      "labelNeed": "Tell us what you need (optional)",
+      "unknown": "Not sure yet",
       "errorName": "Enter your full name.",
+      "errorCompany": "Enter your company name.",
+      "errorPhone": "Enter a valid phone number.",
       "errorEmail": "Enter a valid email.",
-      "errorPhone": "Enter a valid phone or WhatsApp number.",
-      "errorCheckin": "Choose a check-in date.",
-      "errorNights": "Enter how many nights you need.",
-      "errorGuests": "Enter how many people are traveling.",
       "submit": "Request a proposal",
-      "hint": "On submit, WhatsApp opens with your request ready to send to {phone}.",
-      "successTitle": "Your request is ready.",
-      "successLead": "We opened WhatsApp with your details. Send the message so an advisor can reply.",
-      "waMessageLead": "Hi, I'd like a Zentra Residence proposal.",
-      "waLabelContact": "Contact",
-      "waLabelCompany": "Company",
-      "waLabelEmail": "Email",
-      "waLabelPhone": "Phone",
-      "waLabelLocation": "Location",
-      "waLabelCheckin": "Check-in",
-      "waLabelNights": "Nights",
-      "waLabelGuests": "Guests"
+      "hint": "We will use your details only to prepare your proposal.",
+      "messageLead": "Hi Clara, I would like a Zentra Residence proposal for my company."
+    },
+    "builder": {
+      "trigger": "Build your package",
+      "title": "Build your package.",
+      "lead": "We recommend 30 days or more. The minimum is {min}.",
+      "close": "Close",
+      "people": "People",
+      "rooms": "Rooms",
+      "days": "Length of stay",
+      "daysExact": "Exact days",
+      "daysOption": "{days} days",
+      "month": "Arrival month",
+      "monthUnknown": "Not sure yet",
+      "venue": "Hotel",
+      "venueAny": "No preference",
+      "breakfast": "Breakfast",
+      "breakfastYes": "With breakfast buffet",
+      "breakfastNo": "No breakfast",
+      "receipt": "Receipt",
+      "invoice": "Company invoice",
+      "boleta": "Personal receipt",
+      "amenities": "Amenities",
+      "amenitiesHint": "Pick what you need",
+      "notes": "Notes",
+      "notesPlaceholder": "Anything else we should know",
+      "less": "Decrease {field}",
+      "more": "Increase {field}",
+      "summary": "{people, plural, one {# person} other {# people}} · {rooms, plural, one {# room} other {# rooms}} · {days} days · {venue}",
+      "submit": "Get your custom quote",
+      "messageLead": "Hi Clara, I would like a quote for a custom Zentra Residence package."
+    },
+    "handoff": {
+      "title": "Send it to Clara.",
+      "lead": "Tap the button: we copy your request and open the chat. Paste the message there and send it.",
+      "messageAria": "Message for Clara",
+      "send": "Copy and open the chat with Clara",
+      "copied": "Copied. Paste it in the chat and send it.",
+      "copyFailed": "We could not copy it. Select the text, copy it and paste it in the chat.",
+      "back": "Back to edit"
     }
   },
   "about": {
