@@ -370,8 +370,9 @@
       "errorPhone": "Ingresa un número de teléfono válido.",
       "errorEmail": "Ingresa un correo válido.",
       "submit": "Solicitar propuesta",
-      "hint": "Usaremos tus datos solo para preparar tu propuesta.",
-      "messageLead": "Hola Clara, quiero una propuesta de Zentra Residence para mi empresa."
+      "hint": "Usaremos tus datos solo para preparar tu propuesta y contactarte.",
+      "messageLead": "Hola Clara, quiero una propuesta de Zentra Residence para mi empresa.",
+      "sending": "Enviando…"
     },
     "builder": {
       "trigger": "Arma tu paquete",
@@ -401,7 +402,15 @@
       "more": "Sumar en {field}",
       "summary": "{people, plural, one {# persona} other {# personas}} · {rooms, plural, one {# habitación} other {# habitaciones}} · {days} días · {venue}",
       "submit": "Cotiza tu paquete personalizado",
-      "messageLead": "Hola Clara, quiero cotizar un paquete personalizado de Zentra Residence."
+      "messageLead": "Hola Clara, quiero cotizar un paquete personalizado de Zentra Residence.",
+      "contactTitle": "¿A quién le respondemos?",
+      "name": "Nombre completo",
+      "company": "Empresa (opcional)",
+      "phone": "Teléfono",
+      "email": "Correo (opcional)",
+      "send": "Enviar solicitud",
+      "sending": "Enviando…",
+      "privacy": "Usaremos tus datos solo para preparar tu cotización y contactarte."
     },
     "handoff": {
       "title": "Envíaselo a Clara.",
@@ -410,7 +419,9 @@
       "send": "Copiar y abrir el chat con Clara",
       "copied": "Copiado. Pégalo en el chat y envíalo.",
       "copyFailed": "No pudimos copiarlo. Selecciona el texto, cópialo y pégalo en el chat.",
-      "back": "Volver a editar"
+      "back": "Volver a editar",
+      "savedTitle": "Recibimos tu solicitud.",
+      "savedLead": "Quedó registrada para que el equipo te contacte. Si quieres adelantar la conversación, toca el botón y pega el mensaje en el chat de Clara."
     }
   },
   "about": {

@@ -1,7 +1,8 @@
 "use client";
 
 // "Arma tu paquete": modal donde la empresa elige su estadía tocando opciones (solo se
-// escribe en "Observaciones") y al final envía el pedido de cotización a Clara.
+// escribe en "Observaciones"), deja a quién responder, y el pedido se guarda y se puede
+// enviar a Clara.
 import * as React from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { useLocale, useTranslations } from "next-intl";
@@ -16,6 +17,7 @@ import {
 
 import { siteConfig } from "@/config/site";
 import { ClaraHandoff } from "@/features/corporate/components/clara-handoff";
+import { INPUT_CLASS } from "@/features/corporate/components/corporate-form";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import {
   residenceAmenities,
@@ -23,6 +25,8 @@ import {
   residenceDayPresets,
   residenceOffer,
 } from "@/features/corporate/data/corporate";
+import { trackResidence } from "@/features/corporate/lib/clara";
+import { saveResidenceLead } from "@/features/corporate/lib/leads";
 import { pick } from "@/lib/i18n-pick";
 import { cn } from "@/lib/utils";
 
@@ -38,11 +42,18 @@ const INITIAL = {
   notes: "",
 };
 
+const NO_CONTACT = { name: "", company: "", phone: "", email: "" };
+
 export function PackageBuilder() {
   const t = useTranslations("corporate.builder");
+  const tHandoff = useTranslations("corporate.handoff");
   const locale = useLocale();
   const [open, setOpen] = React.useState(false);
-  const [review, setReview] = React.useState(false);
+  const [step, setStep] = React.useState<"pack" | "contact" | "send">("pack");
+  const [contact, setContact] = React.useState(NO_CONTACT);
+  const [sending, setSending] = React.useState(false);
+  const [saved, setSaved] = React.useState(false);
+  const lastSaved = React.useRef<string | null>(null);
   const [pack, setPack] = React.useState(INITIAL);
 
   const set = (patch: Partial<typeof INITIAL>) =>
@@ -57,9 +68,7 @@ export function PackageBuilder() {
     .filter(({ id }) => pack.amenities.includes(id))
     .map(({ label }) => pick(label, locale));
 
-  const message = [
-    t("messageLead"),
-    "",
+  const detail = [
     `• ${t("people")}: ${pack.people}`,
     `• ${t("rooms")}: ${pack.rooms}`,
     `• ${t("days")}: ${pack.days}`,
@@ -71,14 +80,61 @@ export function PackageBuilder() {
       ? [`• ${t("amenities")}: ${amenityLabels.join(", ")}`]
       : []),
     ...(pack.notes.trim() ? [`• ${t("notes")}: ${pack.notes.trim()}`] : []),
+  ];
+  const message = [
+    t("messageLead"),
+    "",
+    `• ${t("name")}: ${contact.name}`,
+    ...(contact.company ? [`• ${t("company")}: ${contact.company}`] : []),
+    `• ${t("phone")}: ${contact.phone}`,
+    ...(contact.email ? [`• ${t("email")}: ${contact.email}`] : []),
+    ...detail,
   ].join("\n");
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    // Si vuelve a enviar lo mismo, no se guarda dos veces.
+    let ok = lastSaved.current === message;
+    if (!ok) {
+      setSending(true);
+      ok = await saveResidenceLead({
+        origin: "paquete",
+        ...contact,
+        detail: detail.join("\n"),
+      });
+      setSending(false);
+      if (ok) {
+        lastSaved.current = message;
+        trackResidence("residence_package_quote");
+      }
+    }
+    setSaved(ok);
+    setStep("send");
+  };
+
+  const field = (
+    key: keyof typeof NO_CONTACT,
+    props: React.ComponentProps<"input">,
+  ) => (
+    <label className="flex flex-col gap-1.5">
+      <span className="text-sm font-semibold">{t(key)}</span>
+      <input
+        {...props}
+        value={contact[key]}
+        onChange={(event) =>
+          setContact((current) => ({ ...current, [key]: event.target.value }))
+        }
+        className={INPUT_CLASS}
+      />
+    </label>
+  );
 
   return (
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        if (next) setReview(false);
+        if (next) setStep("pack");
       }}
     >
       <Dialog.Trigger className="inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg bg-primary px-6 py-4 font-semibold text-primary-foreground transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -109,15 +165,67 @@ export function PackageBuilder() {
             </Dialog.Close>
           </div>
 
-          {review ? (
+          {step === "send" ? (
             <div className="overflow-y-auto px-5 py-6 sm:px-7">
               <ClaraHandoff
                 message={message}
+                saved={saved}
                 event="residence_package_quote"
                 onCopied={() => setOpen(false)}
-                onBack={() => setReview(false)}
+                onBack={() => setStep("pack")}
               />
             </div>
+          ) : step === "contact" ? (
+            <form
+              onSubmit={submit}
+              className="flex min-h-0 flex-col gap-4 overflow-y-auto px-5 py-6 sm:px-7"
+            >
+              <p className="font-[family-name:var(--font-corporate-display)] text-2xl leading-tight">
+                {t("contactTitle")}
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {field("name", {
+                  required: true,
+                  minLength: 2,
+                  maxLength: 120,
+                  autoComplete: "name",
+                })}
+                {field("company", {
+                  maxLength: 120,
+                  autoComplete: "organization",
+                })}
+                {field("phone", {
+                  type: "tel",
+                  required: true,
+                  minLength: 6,
+                  maxLength: 40,
+                  autoComplete: "tel",
+                })}
+                {field("email", {
+                  type: "email",
+                  maxLength: 160,
+                  autoComplete: "email",
+                })}
+              </div>
+              <p className="text-xs leading-relaxed text-secondary/70">
+                {t("privacy")}
+              </p>
+              <button
+                type="submit"
+                disabled={sending}
+                className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60"
+              >
+                {sending ? t("sending") : t("send")}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setStep("pack")}
+                className="shrink-0 cursor-pointer self-center text-sm font-semibold underline underline-offset-4 hover:decoration-primary"
+              >
+                {tHandoff("back")}
+              </button>
+            </form>
           ) : (
             <>
               <div className="flex min-h-0 flex-col gap-6 overflow-y-auto px-5 py-6 sm:px-7">
@@ -274,7 +382,7 @@ export function PackageBuilder() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setReview(true)}
+                  onClick={() => setStep("contact")}
                   className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   {t("submit")}

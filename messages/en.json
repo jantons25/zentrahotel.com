@@ -370,8 +370,9 @@
       "errorPhone": "Enter a valid phone number.",
       "errorEmail": "Enter a valid email.",
       "submit": "Request a proposal",
-      "hint": "We will use your details only to prepare your proposal.",
-      "messageLead": "Hi Clara, I would like a Zentra Residence proposal for my company."
+      "hint": "We will use your details only to prepare your proposal and contact you.",
+      "messageLead": "Hi Clara, I would like a Zentra Residence proposal for my company.",
+      "sending": "Sending…"
     },
     "builder": {
       "trigger": "Build your package",
@@ -401,7 +402,15 @@
       "more": "Increase {field}",
       "summary": "{people, plural, one {# person} other {# people}} · {rooms, plural, one {# room} other {# rooms}} · {days} days · {venue}",
       "submit": "Get your custom quote",
-      "messageLead": "Hi Clara, I would like a quote for a custom Zentra Residence package."
+      "messageLead": "Hi Clara, I would like a quote for a custom Zentra Residence package.",
+      "contactTitle": "Who should we reply to?",
+      "name": "Full name",
+      "company": "Company (optional)",
+      "phone": "Phone",
+      "email": "Email (optional)",
+      "send": "Send request",
+      "sending": "Sending…",
+      "privacy": "We will use your details only to prepare your quote and contact you."
     },
     "handoff": {
       "title": "Send it to Clara.",
@@ -410,7 +419,9 @@
       "send": "Copy and open the chat with Clara",
       "copied": "Copied. Paste it in the chat and send it.",
       "copyFailed": "We could not copy it. Select the text, copy it and paste it in the chat.",
-      "back": "Back to edit"
+      "back": "Back to edit",
+      "savedTitle": "We received your request.",
+      "savedLead": "It is registered so our team can contact you. To get ahead, tap the button and paste the message in the chat with Clara."
     }
   },
   "about": {

@@ -1,6 +1,7 @@
 "use client";
 
-// Solicitud de propuesta Residence: pocos datos, validados con Zod, que se envían a Clara.
+// Solicitud de propuesta Residence: pocos datos, validados con Zod, que se guardan y se
+// pueden enviar a Clara.
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -14,15 +15,21 @@ import {
   residenceArrivalMonths,
   residencePeopleRanges,
 } from "@/features/corporate/data/corporate";
+import { trackResidence } from "@/features/corporate/lib/clara";
+import { saveResidenceLead } from "@/features/corporate/lib/leads";
 import { pick } from "@/lib/i18n-pick";
 
-const INPUT_CLASS =
+export const INPUT_CLASS =
   "h-11 w-full rounded-xl border border-secondary/20 bg-white px-4 text-sm text-secondary transition-colors duration-(--duration-fast) outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/25 aria-invalid:border-destructive aria-invalid:ring-4 aria-invalid:ring-destructive/20";
 
 export function CorporateForm() {
   const t = useTranslations("corporate.form");
   const locale = useLocale();
-  const [message, setMessage] = useState<string | null>(null);
+  const [result, setResult] = useState<{
+    message: string;
+    saved: boolean;
+  } | null>(null);
+  const [lastSaved, setLastSaved] = useState<string | null>(null);
 
   const schema = z.object({
     name: z.string().trim().min(2, t("errorName")),
@@ -32,12 +39,13 @@ export function CorporateForm() {
     people: z.string(),
     month: z.string(),
     need: z.string(),
+    website: z.string(),
   });
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -48,45 +56,67 @@ export function CorporateForm() {
       people: "",
       month: "",
       need: "",
+      website: "",
     },
   });
 
   const months = residenceArrivalMonths(locale);
 
-  const onSubmit = handleSubmit((values) => {
+  const onSubmit = handleSubmit(async (values) => {
     const month = months.find(({ value }) => value === values.month)?.label;
-    setMessage(
-      [
-        t("messageLead"),
-        "",
-        `• ${t("labelName")}: ${values.name}`,
-        `• ${t("labelCompany")}: ${values.company}`,
-        `• ${t("labelPhone")}: ${values.phone}`,
-        `• ${t("labelEmail")}: ${values.email}`,
-        ...(values.people ? [`• ${t("labelPeople")}: ${values.people}`] : []),
-        ...(month ? [`• ${t("labelMonth")}: ${month}`] : []),
-        ...(values.need.trim()
-          ? [`• ${t("labelNeed")}: ${values.need.trim()}`]
-          : []),
-      ].join("\n"),
-    );
+    const detail = [
+      ...(values.people ? [`• ${t("labelPeople")}: ${values.people}`] : []),
+      ...(month ? [`• ${t("labelMonth")}: ${month}`] : []),
+      ...(values.need.trim()
+        ? [`• ${t("labelNeed")}: ${values.need.trim()}`]
+        : []),
+    ];
+    const message = [
+      t("messageLead"),
+      "",
+      `• ${t("labelName")}: ${values.name}`,
+      `• ${t("labelCompany")}: ${values.company}`,
+      `• ${t("labelPhone")}: ${values.phone}`,
+      `• ${t("labelEmail")}: ${values.email}`,
+      ...detail,
+    ].join("\n");
+
+    // Si vuelve a enviar lo mismo, no se guarda dos veces.
+    let saved = lastSaved === message;
+    if (!saved) {
+      saved = await saveResidenceLead({
+        origin: "formulario",
+        name: values.name,
+        company: values.company,
+        phone: values.phone,
+        email: values.email,
+        detail: detail.join("\n"),
+        website: values.website,
+      });
+      if (saved) {
+        setLastSaved(message);
+        trackResidence("residence_proposal_request");
+      }
+    }
+    setResult({ message, saved });
   });
 
   // El formulario queda montado (oculto) para poder volver a editarlo sin perder datos.
   return (
     <>
-      {message ? (
+      {result ? (
         <ClaraHandoff
-          message={message}
+          message={result.message}
+          saved={result.saved}
           event="residence_proposal_request"
-          onBack={() => setMessage(null)}
+          onBack={() => setResult(null)}
         />
       ) : null}
       <form
         onSubmit={onSubmit}
         noValidate
         aria-labelledby="convenio-form-titulo"
-        className={message ? "hidden" : "flex flex-col gap-4"}
+        className={result ? "hidden" : "flex flex-col gap-4"}
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
@@ -184,11 +214,21 @@ export function CorporateForm() {
           />
         </Field>
 
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+          {...register("website")}
+        />
+
         <button
           type="submit"
-          className="mt-2 inline-flex cursor-pointer items-center justify-center gap-3 rounded-lg bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          disabled={isSubmitting}
+          className="mt-2 inline-flex cursor-pointer items-center justify-center gap-3 rounded-lg bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary motion-reduce:transition-none motion-reduce:hover:translate-y-0 disabled:cursor-wait disabled:opacity-60"
         >
-          {t("submit")}
+          {isSubmitting ? t("sending") : t("submit")}
           <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />
         </button>
 
