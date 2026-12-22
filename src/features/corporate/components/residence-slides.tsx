@@ -30,6 +30,8 @@ type Direction = "next" | "prev";
 
 /** Tiempo que cada foto queda en el hero antes de pasar a la siguiente. */
 const AUTOPLAY_MS = 6000;
+/** Espera antes de volver a mirar si la siguiente foto ya cargó. */
+const RETRY_MS = 400;
 /** Desplazamiento horizontal mínimo (px) para contar un deslizamiento. */
 const SWIPE_PX = 50;
 
@@ -142,6 +144,7 @@ function SlideStack({
       <div
         key={slide.src}
         aria-hidden={!active}
+        data-slide={position}
         data-direction={direction}
         className={cn(
           styles.slide,
@@ -214,19 +217,31 @@ export function ResidenceHeroSlides({
 }) {
   const { index, previous, direction, go, swipe } = useSlides(slides.length);
 
+  const stack = React.useRef<HTMLDivElement>(null);
+  const total = slides.length;
+
   // Depende de `index`: pasar la foto a mano reinicia la cuenta.
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => go("next"), AUTOPLAY_MS);
+    let timer: ReturnType<typeof setTimeout>;
+    const advance = () => {
+      // Con la conexión lenta espera: si no, la foto siguiente entraría vacía.
+      const next = stack.current?.querySelector<HTMLImageElement>(
+        `[data-slide="${(index + 1) % total}"] img`,
+      );
+      if (next && !next.complete) timer = setTimeout(advance, RETRY_MS);
+      else go("next");
+    };
+    timer = setTimeout(advance, AUTOPLAY_MS);
     return () => clearTimeout(timer);
-  }, [go, index]);
+  }, [go, index, total]);
 
   return (
     <div
       className="relative isolate flex flex-1 touch-pan-y flex-col overflow-hidden bg-secondary"
       {...swipe}
     >
-      <div className="absolute inset-0 -z-20">
+      <div ref={stack} className="absolute inset-0 -z-20">
         <SlideStack
           slides={slides}
           index={index}
