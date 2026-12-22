@@ -1,7 +1,7 @@
 "use client";
 
 // Botón flotante corporativo de WhatsApp: reutiliza el ciclo de expansión suave
-// del botón de reservas, pero enlaza al asesor comercial del convenio B2B.
+// del botón de reservas, pero enlaza al asesor de Zentra Residence.
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { MessageCircle } from "lucide-react";
@@ -46,7 +46,7 @@ export function CorporateAdvisorButton() {
     <a
       href={buildWhatsAppUrl(
         t("prefill"),
-        siteConfig.contact.advisorWhatsappNumber,
+        siteConfig.contact.residenceWhatsappNumber,
       )}
       target="_blank"
       rel="noopener noreferrer"

@@ -13,7 +13,12 @@ import { pick } from "@/lib/i18n-pick";
 
 import styles from "./location-section.module.css";
 
-export async function LocationSection() {
+export async function LocationSection({
+  plain = false,
+}: {
+  /** Sin antetítulo, numeración ni cursiva, y con la tipografía de Residence. */
+  plain?: boolean;
+}) {
   const t = await getTranslations("home.location");
   const locale = await getLocale();
   const total = locationHighlights.length;
@@ -21,7 +26,7 @@ export async function LocationSection() {
   return (
     <Section
       aria-labelledby="ubicacion-titulo"
-      className={`${fontLocationDisplay.variable} relative overflow-hidden bg-accent text-foreground`}
+      className={`${plain ? styles.plain : fontLocationDisplay.variable} relative overflow-hidden bg-accent text-foreground`}
     >
       <div
         className="pointer-events-none absolute -top-32 -right-24 size-[26rem] rounded-full bg-primary/12 blur-3xl"
@@ -29,20 +34,25 @@ export async function LocationSection() {
       />
       <Container className="relative">
         <header
+          data-reveal={plain ? "" : undefined}
           className={`${styles.reveal} flex flex-col gap-8 md:flex-row md:items-end md:justify-between`}
           style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
         >
           <div className="max-w-2xl">
-            <p className="flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.28em] text-secondary/70 uppercase">
-              <span className="h-px w-8 bg-secondary/40" aria-hidden="true" />
-              {t("eyebrow")} · {total.toString().padStart(2, "0")}
-            </p>
+            {plain ? null : (
+              <p className="flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.28em] text-secondary/70 uppercase">
+                <span className="h-px w-8 bg-secondary/40" aria-hidden="true" />
+                {t("eyebrow")} · {total.toString().padStart(2, "0")}
+              </p>
+            )}
             <h2
               id="ubicacion-titulo"
               className="mt-6 font-[family-name:var(--font-location-display)] font-light leading-[0.95] tracking-[-0.02em] text-secondary text-balance text-[clamp(2.5rem,5.5vw,4.5rem)]"
             >
               {t("titleA")}{" "}
-              <span className="italic font-normal text-primary">
+              <span
+                className={plain ? undefined : "italic font-normal text-primary"}
+              >
                 {t("titleEmphasis")}
               </span>
             </h2>
@@ -71,6 +81,7 @@ export async function LocationSection() {
         </header>
 
         <div
+          data-reveal={plain ? "" : undefined}
           className={`${styles.reveal} mt-12 lg:mt-16`}
           style={{ "--reveal-delay": "460ms" } as React.CSSProperties}
         >
@@ -96,6 +107,7 @@ export async function LocationSection() {
               return (
                 <li
                   key={titleText}
+                  data-reveal={plain ? "" : undefined}
                   className={styles.reveal}
                   style={
                     {
@@ -112,10 +124,12 @@ export async function LocationSection() {
                     >
                       <Icon className="size-5" strokeWidth={1.75} />
                     </span>
-                    <p className="mt-6 text-[0.68rem] font-mono tracking-[0.22em] text-secondary/55 uppercase">
-                      {(index + 1).toString().padStart(2, "0")} ·{" "}
-                      {pick(category, locale)}
-                    </p>
+                    {plain ? null : (
+                      <p className="mt-6 text-[0.68rem] font-mono tracking-[0.22em] text-secondary/55 uppercase">
+                        {(index + 1).toString().padStart(2, "0")} ·{" "}
+                        {pick(category, locale)}
+                      </p>
+                    )}
                     <h3 className="mt-2 font-[family-name:var(--font-location-display)] text-xl font-normal leading-tight text-secondary tracking-tight text-balance sm:text-[1.5rem]">
                       {titleText}
                     </h3>

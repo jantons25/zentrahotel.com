@@ -5,6 +5,7 @@
 // por arriba; en páginas sin ese buscador, al bajar 320 px. Solo en escritorio (lg+):
 // en celular y tablet no cabe y reserva el botón flotante.
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import { siteConfig } from "@/config/site";
 import { CloudbedsSearchBar } from "@/features/booking/components/cloudbeds-search-bar";
@@ -16,6 +17,7 @@ const SCROLL_THRESHOLD = 320;
 const HEADER_OFFSET = "-80px 0px 0px 0px";
 
 export function HeaderBookingBar() {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const [visible, setVisible] = React.useState(false);
 
@@ -42,9 +44,20 @@ export function HeaderBookingBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Mismas excepciones que el botón flotante "Reservar": la landing corporativa
-  // dirige a un asesor y en la de agradecimiento el huésped ya reservó.
-  if (pathname === "/empresa" || pathname === "/gracias-reserva") return null;
+  // En la de agradecimiento el huésped ya reservó.
+  if (pathname === "/gracias-reserva") return null;
+
+  // La landing Residence tiene su propia reserva de 30 noches: el header lleva a ella.
+  if (pathname === "/empresa") {
+    return (
+      <a
+        href="#residence"
+        className="ml-auto hidden rounded-full bg-primary px-5 py-2.5 text-[0.72rem] font-semibold tracking-[0.14em] text-primary-foreground uppercase transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:inline-flex"
+      >
+        {t("reservarResidence")}
+      </a>
+    );
+  }
 
   // En la página de una sede (y sus subpáginas) el buscador queda fijo en ella.
   const venue = siteConfig.cloudbeds.properties.find(

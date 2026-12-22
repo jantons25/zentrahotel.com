@@ -1,191 +1,121 @@
-// Sedes corporativas: grid uniforme espejando el layout de "Reserva tu habitación".
+// Sedes de Residence, con el mismo recorrido de la galería de cada sede: en escritorio los
+// datos quedan fijos a la izquierda mientras avanzan las fotos, y cada foto se amplía.
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/common/container";
 import { Section } from "@/components/common/section";
+import { CorporateHeading } from "@/features/corporate/components/corporate-heading";
+import { ResidenceBookingLink } from "@/features/corporate/components/residence-booking";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import { corporateLocations } from "@/features/corporate/data/corporate";
+import {
+  VenueGalleryPhotoButton,
+  VenueGalleryViewerProvider,
+} from "@/features/venues/components/gallery/venue-gallery-viewer";
 import { pick } from "@/lib/i18n-pick";
-
-import styles from "./corporate.module.css";
+import { cn } from "@/lib/utils";
 
 export async function CorporateLocations() {
   const t = await getTranslations("corporate.locations");
+  const tGallery = await getTranslations("venuePage.gallery");
   const locale = await getLocale();
-  const total = corporateLocations.length;
+
+  const photos = corporateLocations.flatMap((location) =>
+    location.renders.map((render) => ({
+      src: render.src,
+      alt: pick(render.alt, locale),
+      section: `${location.name} (${t("renderNote")})`,
+    })),
+  );
 
   return (
     <Section
       id="sedes"
       aria-labelledby="sedes-titulo"
-      className={`${fontCorporateDisplay.variable} relative overflow-hidden bg-[color-mix(in_oklab,var(--accent)_65%,white)]`}
+      className={`${fontCorporateDisplay.variable} bg-(--residence-sage) text-secondary`}
     >
-      <div
-        className="pointer-events-none absolute -top-40 -right-24 size-[26rem] rounded-full bg-primary/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <Container className="relative">
-        <header
-          className={`${styles.reveal} flex flex-col gap-8 md:flex-row md:items-end md:justify-between`}
-          style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
-        >
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-3 text-[0.8rem] font-semibold tracking-[0.28em] text-secondary/70 uppercase">
-              <span className="h-px w-8 bg-secondary/40" aria-hidden="true" />
-              {t("eyebrow")} · {total.toString().padStart(2, "0")}
-            </p>
-            <h2
-              id="sedes-titulo"
-              className="mt-6 font-[family-name:var(--font-corporate-display)] font-light leading-[0.95] tracking-[-0.02em] text-secondary text-balance text-[clamp(2.4rem,5.2vw,4.2rem)]"
-            >
-              {t("titleA")}{" "}
-              <span className="italic font-normal text-primary/90">
-                {t("titleEmphasis")}
-              </span>
-            </h2>
-            <p className="mt-5 max-w-2xl text-[0.95rem] leading-relaxed text-muted-foreground">
-              {t("lead")}
-            </p>
-          </div>
-        </header>
+      <Container>
+        <CorporateHeading id="sedes-titulo" title={t("title")} lead={t("lead")} />
 
-        <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:grid-cols-4 xl:gap-8">
-          {corporateLocations.map((location, index) => {
-            const CapacityIcon = location.stats.capacity.icon;
-            const DetailIcon = location.stats.detail.icon;
-            const LocationIcon = location.stats.location.icon;
-            const background =
-              location.brand === "Nexus Cowork" ? "bg-secondary" : "bg-card";
-            const text =
-              location.brand === "Nexus Cowork"
-                ? "text-white"
-                : "text-secondary";
-            return (
+        <VenueGalleryViewerProvider photos={photos}>
+          <ul className="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
+            {corporateLocations.map((location) => (
               <li
                 key={location.slug}
-                className={styles.reveal}
-                style={
-                  {
-                    "--reveal-delay": `${120 + index * 80}ms`,
-                  } as React.CSSProperties
-                }
+                id={`residence-${location.slug}`}
+                className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14"
               >
-                <article
-                  className={`${styles.card} group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-secondary/10 ${background} shadow-card`}
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary/5">
-                    <Image
-                      src={location.image}
-                      alt={pick(location.imageAlt, locale)}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                      className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                <div className="lg:sticky lg:top-[calc(var(--h-header)+1.5rem)] lg:self-start">
+                  <h3 className="font-[family-name:var(--font-corporate-display)] text-3xl leading-tight sm:text-4xl">
+                    {location.name}
+                  </h3>
+                  <p className="mt-4 leading-relaxed">
+                    {pick(location.description, locale)}
+                  </p>
+                  <ul className="mt-6 space-y-3 text-sm font-medium">
+                    {location.stats.map(({ icon: Icon, label }) => (
+                      <li key={label.es} className="flex items-center gap-3">
+                        <Icon
+                          className="size-5 shrink-0"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                        {pick(label, locale)}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8">
+                    <ResidenceBookingLink
+                      code={location.code}
+                      name={location.name}
                     />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-transparent to-transparent opacity-70"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={`absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full ${background} px-3 py-1 text-[0.65rem] font-semibold tracking-[0.18em] ${text} uppercase shadow-card backdrop-blur`}
-                    >
-                      <span
-                        className="size-1.5 rounded-full bg-primary"
-                        aria-hidden="true"
-                      />
-                      {(index + 1).toString().padStart(2, "0")} ·{" "}
-                      {location.brand}
-                    </span>
                   </div>
+                </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <p
-                      className={`text-[0.68rem] font-mono tracking-[0.22em] ${text}/55 uppercase`}
-                    >
-                      {t("cardEyebrow")} ·{" "}
-                      {(index + 1).toString().padStart(2, "0")}
-                    </p>
-                    <h3
-                      className={`mt-2 font-[family-name:var(--font-corporate-display)] text-2xl font-light leading-tight ${text} tracking-tight text-balance sm:text-[1.7rem]`}
-                    >
-                      {location.name}
-                    </h3>
-                    <dl className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1.5">
-                        <LocationIcon
-                          className={`size-4 ${text}/60`}
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                        <dt className="sr-only">Profile</dt>
-                        <dd
-                          className={
-                            location.brand == "Nexus Cowork" ? "text-white" : ""
-                          }
+                <figure>
+                  <div className="grid grid-cols-2 gap-3">
+                    {location.renders.map((render) => {
+                      const alt = pick(render.alt, locale);
+                      return (
+                        <VenueGalleryPhotoButton
+                          key={render.src}
+                          index={photos.findIndex(
+                            ({ src }) => src === render.src,
+                          )}
+                          aria-label={tGallery("open", { alt })}
+                          data-reveal="image"
+                          className={cn(
+                            "group relative block w-full overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary",
+                            render.wide
+                              ? "col-span-2 aspect-[3/2]"
+                              : "aspect-[4/5]",
+                          )}
                         >
-                          {pick(location.stats.location.label, locale)}
-                        </dd>
-                      </div>
-                      <span className="text-secondary/25" aria-hidden="true">
-                        ·
-                      </span>
-                      <div className="flex items-center gap-1.5">
-                        <DetailIcon
-                          className={`size-4 ${text}60`}
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                        <dt className="sr-only">Detail</dt>
-                        <dd
-                          className={
-                            location.brand == "Nexus Cowork" ? "text-white" : ""
-                          }
-                        >
-                          {pick(location.stats.detail.label, locale)}
-                        </dd>
-                      </div>
-                      <span className="text-secondary/25" aria-hidden="true">
-                        ·
-                      </span>
-                      <div className="flex items-center gap-1.5">
-                        <CapacityIcon
-                          className={`size-4 ${text}60`}
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                        <dt className="sr-only">Detail</dt>
-                        <dd
-                          className={
-                            location.brand == "Nexus Cowork" ? "text-white" : ""
-                          }
-                        >
-                          {pick(location.stats.capacity.label, locale)}
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <div className="mt-auto pt-6">
-                      <a
-                        href="#convenio"
-                        className={`inline-flex items-center gap-2 text-sm font-semibold ${text} transition-colors duration-(--duration-normal) hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none`}
-                        aria-label={t("ctaAria", { location: location.name })}
-                      >
-                        {t("cta")}
-                        <ArrowUpRight
-                          className="size-4 transition-transform duration-(--duration-normal) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                          strokeWidth={2}
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
+                          <Image
+                            src={render.src}
+                            alt={alt}
+                            fill
+                            sizes={
+                              render.wide
+                                ? "(max-width: 1024px) 100vw, 800px"
+                                : "(max-width: 1024px) 50vw, 400px"
+                            }
+                            className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            style={{ objectPosition: render.position }}
+                          />
+                        </VenueGalleryPhotoButton>
+                      );
+                    })}
                   </div>
-                </article>
+                  <figcaption className="mt-3 text-xs">
+                    {t("renderNote")}
+                  </figcaption>
+                </figure>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </VenueGalleryViewerProvider>
       </Container>
     </Section>
   );

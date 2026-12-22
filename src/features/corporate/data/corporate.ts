@@ -1,186 +1,276 @@
-// Contenido estructurado de la landing corporativa (sedes, sectores, beneficios, formulario).
+// Contenido estructurado de la landing Zentra Residence (/empresa): tarifa, lo incluido,
+// habitación, Nexus, sedes, galería, preguntas y opciones del formulario.
 import type { LucideIcon } from "lucide-react";
 import {
-  Award,
+  ArrowUpDown,
   BedDouble,
-  Briefcase,
   Building2,
-  Cable,
-  ClipboardList,
+  CalendarRange,
+  Clock,
   Coffee,
-  Factory,
-  Handshake,
-  HardHat,
+  CupSoda,
+  Droplets,
+  FileText,
+  Laptop,
   LayoutGrid,
-  Leaf,
-  LineChart,
+  Lamp,
   MapPin,
-  MoonStar,
-  Mountain,
-  Presentation,
-  ScrollText,
-  ShoppingBag,
-  Signal,
-  TicketPercent,
+  MonitorOff,
+  Printer,
+  ConciergeBell,
+  ReceiptText,
+  Shirt,
+  Snowflake,
+  Sparkles,
   Timer,
-  TrendingDown,
-  Truck,
-  UserCog,
-  Users,
   Wifi,
-  Zap,
 } from "lucide-react";
 
 import type { LocalizedString } from "@/lib/i18n-pick";
 
-export interface CorporateHeroKpi {
-  label: LocalizedString;
-  detail: LocalizedString;
+// Tarifa publicada: Standard Doble, IGV incluido. El precio que cobra es el del plan
+// "Residence 28+ noches" de Cloudbeds; si cambia allí, hay que cambiarlo aquí.
+export const residenceOffer = {
+  nightlyRate: "S/ 100",
+  stayTotal: "S/ 3,000",
+  nights: 30,
+  minNights: 28,
+} as const;
+
+// El equipamiento sale del modelo Residence. Poner en `true` cuando todas las Standard
+// Doble de las tres sedes lo tengan: así desaparece el aviso de confirmarlo antes.
+export const residenceEquipmentConfirmed = false;
+
+export interface CorporateFeature {
   icon: LucideIcon;
-  href?: string;
+  label: LocalizedString;
+  note?: LocalizedString;
 }
 
-export const corporateHeroKpis: readonly CorporateHeroKpi[] = [
-  { label: { es: "3 hoteles", en: "3 hotels" }, detail: { es: "", en: "" }, icon: Building2 },
-  { label: { es: "1 coworking", en: "1 coworking" }, detail: { es: "", en: "" }, icon: Handshake },
-  { label: { es: "Tarifas Corporativas", en: "Corporate Rates" }, detail: { es: "", en: "" }, icon: Wifi },
-  { label: { es: "Brochure", en: "Brochure" }, detail: { es: "", en: "" }, icon: Timer, href: "/docs/Brochure%20Zentra%20General.pdf" }
-] as const;
+export const corporateHeroKpis: readonly CorporateFeature[] = [
+  {
+    icon: Building2,
+    label: { es: "3 sedes", en: "3 hotels" },
+  },
+  {
+    icon: CalendarRange,
+    label: { es: "30 noches", en: "30 nights" },
+  },
+  {
+    icon: Laptop,
+    label: { es: "2 h diarias en Nexus", en: "2 h a day at Nexus" },
+  },
+];
+
+export const residenceIncluded: readonly CorporateFeature[] = [
+  {
+    icon: Coffee,
+    label: { es: "Desayuno buffet", en: "Breakfast buffet" },
+  },
+  {
+    icon: Wifi,
+    label: { es: "Wi-Fi de alta velocidad", en: "High-speed Wi-Fi" },
+  },
+  {
+    icon: Clock,
+    label: { es: "Recepción 24 h", en: "24-hour front desk" },
+  },
+  {
+    icon: FileText,
+    label: { es: "Factura", en: "Invoice" },
+  },
+  {
+    icon: Sparkles,
+    label: { es: "Limpieza y lavandería", en: "Cleaning and laundry" },
+    note: { es: "Una vez por semana", en: "Once a week" },
+  },
+  {
+    icon: Droplets,
+    label: { es: "Cambio de toallas", en: "Fresh towels" },
+    note: { es: "Cuerpo y manos, 2 veces por semana", en: "Bath and hand towels, twice a week" },
+  },
+  {
+    icon: Laptop,
+    label: { es: "Zona flex en Nexus Cowork", en: "Flex area at Nexus Cowork" },
+    note: { es: "2 horas diarias", en: "2 hours a day" },
+  },
+  {
+    icon: ArrowUpDown,
+    label: { es: "Ascensor y acceso sin escalones", en: "Elevator and step-free access" },
+    note: { es: "Plaza y San José", en: "Plaza and San José" },
+  },
+];
+
+export interface ResidenceEquipment {
+  icon: LucideIcon;
+  title: LocalizedString;
+  items: LocalizedString;
+}
+
+export const residenceEquipment: readonly ResidenceEquipment[] = [
+  {
+    icon: CupSoda,
+    title: { es: "Cocina y bebidas", en: "Kitchen and drinks" },
+    items: { es: "Mininevera, hervidor eléctrico, tazas e infusiones.", en: "Mini fridge, electric kettle, mugs and teas." },
+  },
+  {
+    icon: Laptop,
+    title: { es: "Trabajo", en: "Work" },
+    items: { es: "Escritorio amplio, silla giratoria con apoyabrazos y luz natural.", en: "Large desk, swivel chair with armrests and natural light." },
+  },
+  {
+    icon: Shirt,
+    title: { es: "Ropa y cuidado", en: "Clothes and care" },
+    items: { es: "Clóset con colgadores, plancha, secadora de pelo, toallas y ropa extra.", en: "Closet with hangers, iron, hair dryer, towels and extra linen." },
+  },
+  {
+    icon: Lamp,
+    title: { es: "Descanso y ambiente", en: "Rest and comfort" },
+    items: { es: "Cojines, pie de cama, lámpara de mesa cálida, cuadros y plantas.", en: "Cushions, bed runner, warm table lamp, artwork and plants." },
+  },
+];
+
+export const residenceNexusFeatures: readonly CorporateFeature[] = [
+  {
+    icon: Snowflake,
+    label: { es: "Aire acondicionado", en: "Air conditioning" },
+  },
+  {
+    icon: Wifi,
+    label: { es: "Wi-Fi de alta velocidad", en: "High-speed Wi-Fi" },
+  },
+  {
+    icon: Coffee,
+    label: { es: "Café e infusiones gratis", en: "Free coffee and tea" },
+  },
+  {
+    icon: Droplets,
+    label: { es: "Agua fría y caliente", en: "Hot and cold water" },
+  },
+  {
+    icon: ConciergeBell,
+    label: { es: "Recepción", en: "Front desk" },
+  },
+  {
+    icon: Printer,
+    label: { es: "Impresiones", en: "Printing" },
+    note: { es: "Con costo adicional", en: "Extra charge" },
+  },
+];
+
+export interface ResidenceRender {
+  src: string;
+  alt: LocalizedString;
+  /** Ocupa todo el ancho; sin marcar, va en pareja a media columna. */
+  wide?: boolean;
+  /** Encuadre (`object-position`) cuando la imagen se recorta. */
+  position?: string;
+}
 
 export interface CorporateLocation {
-  brand: "Zentra Hotel" | "Nexus Cowork";
+  /** Código de la propiedad en Cloudbeds (`siteConfig.cloudbeds.properties`). */
+  code: string;
   name: string;
   slug: string;
-  tagline: LocalizedString;
   description: LocalizedString;
-  image: string;
-  imageAlt: LocalizedString;
-  features: LocalizedString[];
-  stats: {
-    capacity: { icon: LucideIcon; label: LocalizedString };
-    detail: { icon: LucideIcon; label: LocalizedString };
-    location: { icon: LucideIcon; label: LocalizedString };
-  };
+  /** Renders de la habitación; el primero va grande. */
+  renders: readonly ResidenceRender[];
+  stats: readonly CorporateFeature[];
 }
 
-export const corporateLocations: CorporateLocation[] = [
+export const corporateLocations: readonly CorporateLocation[] = [
   {
-    brand: "Zentra Hotel",
-    name: "Zentra Plaza",
-    slug: "plaza",
-    tagline: { es: "Estadías largas", en: "Long stays" },
-    description: {
-      es: "Frente a la plaza principal, para equipos que se quedan una semana o más. Habitaciones amplias con espacio para trabajar.",
-      en: "Facing the main square, for teams staying a week or more. Spacious rooms with space to work.",
-    },
-    image: "/images/plaza/cowork-plaza-cuatro.webp",
-    imageAlt: {
-      es: "Habitación de Zentra Plaza con dos camas y zona de estudio.",
-      en: "Zentra Plaza room with two beds and a work area.",
-    },
-    features: [
-      { es: "Habitaciones amplias con sala", en: "Spacious rooms with a lounge area" },
-      { es: "Jacuzzi y ducha española", en: "Jacuzzi and rainfall shower" },
-      { es: "Café e infusiones ilimitadas", en: "Unlimited coffee and tea" },
-      { es: "Lavandería y factura electrónica", en: "Laundry and electronic invoicing" },
-    ],
-    stats: {
-      location: { icon: MapPin, label: { es: "Elias Aguirre 520", en: "Elias Aguirre 520" } },
-      detail: { icon: Timer, label: { es: "Cerca a la catedral", en: "Near the cathedral" } },
-      capacity: { icon: BedDouble, label: { es: "Hotel de estreno", en: "Brand-new hotel" } },
-    },
-  },
-  {
-    brand: "Nexus Cowork",
-    name: "Nexus Cowork",
-    slug: "nexus",
-    tagline: { es: "Oficina lista", en: "Office-ready" },
-    description: {
-      es: "Oficinas privadas, coworking y salas de reuniones 100% implementadas para trabajar sin interrupciones.",
-      en: "Private offices, coworking, and fully equipped meeting rooms so your team works uninterrupted.",
-    },
-    image: "/images/nexus/sala-a-02.webp",
-    imageAlt: {
-      es: "Sala de reuniones de Nexus Cowork con smart TV y pared pizarra.",
-      en: "Nexus Cowork meeting room with smart TV and whiteboard wall.",
-    },
-    features: [
-      { es: "Oficinas privadas para 1 a 12 personas", en: "Private offices for 1 to 12 people" },
-      { es: "Salas de reuniones 5 y 10 personas", en: "Meeting rooms for 5 and 10 people" },
-      { es: "Smart TV y videoconferencia", en: "Smart TV and video conferencing" },
-      { es: "Soporte técnico especializado", en: "Specialized technical support" },
-    ],
-    stats: {
-      location: { icon: MapPin, label: { es: "Balta 506", en: "Balta 506" } },
-      detail: { icon: Timer, label: { es: "Centro Financiero", en: "Financial district" } },
-      capacity: {
-        icon: Presentation,
-        label: { es: "Salas y oficinas equipadas", en: "Equipped rooms and offices" },
-      },
-    },
-  },
-  {
-    brand: "Zentra Hotel",
-    name: "Zentra San José",
-    slug: "san-jose",
-    tagline: { es: "Proyectos técnicos", en: "Technical projects" },
-    description: {
-      es: "Ambiente ejecutivo tranquilo para estadías largas. Perfecta para consultores, auditores y equipos técnicos.",
-      en: "Quiet executive setting for long stays. Perfect for consultants, auditors, and technical teams.",
-    },
-    image: "/images/sanjose/hab-matrimonial.webp",
-    imageAlt: {
-      es: "Habitación ejecutiva individual de Zentra San José.",
-      en: "Zentra San José executive single room.",
-    },
-    features: [
-      { es: "WiFi 5G de alta velocidad", en: "High-speed 5G Wi-Fi" },
-      { es: "Habitación silenciosa con blackout", en: "Quiet room with blackout curtains" },
-      { es: "Espacios comunes para reuniones", en: "Common spaces for meetings" },
-      { es: "Servicio 24 h y room service", en: "24-hour service and room service" },
-    ],
-    stats: {
-      location: { icon: MapPin, label: { es: "San José 554", en: "San José 554" } },
-      detail: { icon: Timer, label: { es: "Cerca a la catedral", en: "Near the cathedral" } },
-      capacity: { icon: MoonStar, label: { es: "Habitaciones amplias", en: "Spacious rooms" } },
-    },
-  },
-  {
-    brand: "Zentra Hotel",
+    code: "h4UU3o",
     name: "Zentra Balta",
     slug: "balta",
-    tagline: { es: "Sede insignia", en: "Flagship location" },
-    description: {
-      es: "Sobre la Av. Balta, a pasos del centro financiero. Ideal para ejecutivos con agenda intensa.",
-      en: "On Av. Balta, steps from the financial district. Ideal for executives with a packed agenda.",
-    },
-    image: "/images/balta/hab-suite-002.webp",
-    imageAlt: {
-      es: "Habitación ejecutiva de Zentra Balta con cama king y escritorio.",
-      en: "Zentra Balta executive room with king bed and desk.",
-    },
-    features: [
-      { es: "Habitaciones ejecutivas con escritorio", en: "Executive rooms with a desk" },
-      { es: "Check-in express en 3 minutos", en: "Express check-in in 3 minutes" },
-      { es: "Desayuno americano incluido", en: "American breakfast included" },
-      { es: "Traslado al aeropuerto", en: "Airport transfer" },
-    ],
-    stats: {
-      location: { icon: MapPin, label: { es: "Leoncio Prado 919", en: "Leoncio Prado 919" } },
-      detail: {
-        icon: Timer,
-        label: {
-          es: "Cerca a la Zona Comercial de Chiclayo",
-          en: "Near Chiclayo's shopping district",
-        },
+    description: { es: "Cerca de la zona comercial de Chiclayo, para quien pasa el día entre reuniones y visitas.", en: "Near Chiclayo's shopping district, for days spent between meetings and visits." },
+    renders: [
+      {
+        src: "/images/residence/balta-3.webp",
+        wide: true,
+        alt: { es: "Habitación de Zentra Balta con escritorio, televisor, clóset y mininevera.", en: "Zentra Balta room with desk, TV, closet and mini fridge." },
+        position: "72% 50%",
       },
-      capacity: { icon: BedDouble, label: { es: "Habitaciones modernas", en: "Modern rooms" } },
-    },
+      {
+        src: "/images/residence/balta-2.webp",
+        alt: { es: "Cama doble junto a la ventana, con cabecera de madera iluminada.", en: "Double bed by the window with a lit wooden headboard." },
+        position: "50% 60%",
+      },
+      {
+        src: "/images/residence/balta-1.webp",
+        alt: { es: "Escritorio con lámpara y clóset con toallas, plancha y secadora.", en: "Desk with lamp and closet with towels, iron and hair dryer." },
+        position: "50% 45%",
+      },
+    ],
+    stats: [
+      { icon: MapPin, label: { es: "Leoncio Prado 919", en: "Leoncio Prado 919" } },
+      { icon: Timer, label: { es: "Cerca de la zona comercial", en: "Near the shopping district" } },
+      { icon: BedDouble, label: { es: "Standard Doble", en: "Standard Double" } },
+    ],
+  },
+  {
+    code: "6lEIN9",
+    name: "Zentra Plaza",
+    slug: "plaza",
+    description: { es: "A pocos pasos de la Catedral y la plaza principal, con todo el centro a pie.", en: "Steps from the Cathedral and main square, with downtown within walking distance." },
+    renders: [
+      {
+        src: "/images/residence/plaza-3.webp",
+        wide: true,
+        alt: { es: "Habitación de Zentra Plaza con pared salvia, cama doble y televisor sobre listones de madera.", en: "Zentra Plaza room with a sage wall, double bed and TV mounted on wooden slats." },
+        position: "75% 50%",
+      },
+      {
+        src: "/images/residence/plaza-1.webp",
+        alt: { es: "Escritorio con silla giratoria, mininevera, hervidor y clóset abierto.", en: "Desk with swivel chair, mini fridge, kettle and open closet." },
+        position: "60% 45%",
+      },
+      {
+        src: "/images/residence/plaza-2.webp",
+        alt: { es: "Cama doble con cojines terracota y luces de lectura.", en: "Double bed with terracotta cushions and reading lights." },
+      },
+    ],
+    stats: [
+      { icon: MapPin, label: { es: "Elías Aguirre 520", en: "Elías Aguirre 520" } },
+      { icon: Timer, label: { es: "Cerca de la Catedral", en: "Near the Cathedral" } },
+      { icon: BedDouble, label: { es: "Standard Doble", en: "Standard Double" } },
+      { icon: ArrowUpDown, label: { es: "Ascensor", en: "Elevator" } },
+    ],
+  },
+  {
+    code: "NXhCN9",
+    name: "Zentra San José",
+    slug: "san-jose",
+    description: { es: "Ambiente ejecutivo en pleno centro, cómodo para proyectos que duran varias semanas.", en: "An executive setting downtown, comfortable for projects lasting several weeks." },
+    renders: [
+      {
+        src: "/images/residence/sanjose-3.webp",
+        wide: true,
+        alt: { es: "Habitación de Zentra San José con cama doble, clóset de madera y ventana amplia.", en: "Zentra San José room with double bed, wooden closet and large window." },
+        position: "72% 50%",
+      },
+      {
+        src: "/images/residence/sanjose-1.webp",
+        wide: true,
+        alt: { es: "Escritorio, silla giratoria, mininevera y televisor sobre listones de madera.", en: "Desk, swivel chair, mini fridge and TV mounted on wooden slats." },
+        position: "75% 50%",
+      },
+      {
+        src: "/images/residence/sanjose-2.webp",
+        wide: true,
+        alt: { es: "Cama doble con cabecera de madera y cuadros botánicos.", en: "Double bed with wooden headboard and botanical prints." },
+      },
+    ],
+    stats: [
+      { icon: MapPin, label: { es: "San José 554", en: "San José 554" } },
+      { icon: Timer, label: { es: "Cerca de la Catedral", en: "Near the Cathedral" } },
+      { icon: BedDouble, label: { es: "Standard Doble", en: "Standard Double" } },
+      { icon: ArrowUpDown, label: { es: "Ascensor", en: "Elevator" } },
+    ],
   },
 ];
 
 export interface CorporateProblem {
-  number: string;
   icon: LucideIcon;
   title: LocalizedString;
   description: LocalizedString;
@@ -188,95 +278,20 @@ export interface CorporateProblem {
 
 export const corporateProblems: readonly CorporateProblem[] = [
   {
-    number: "01",
-    icon: LineChart,
-    title: { es: "Pérdida de productividad", en: "Lost productivity" },
-    description: {
-      es: "Viajar sin reservas expone a tu equipo a un menor rendimiento, debido a espacios deficientes y mal equipados.",
-      en: "Traveling without bookings drops team performance through poor, ill-equipped spaces.",
-    },
-  },
-  {
-    number: "02",
-    icon: TrendingDown,
-    title: { es: "Mayor costo operativo", en: "Higher operating cost" },
-    description: {
-      es: "Los tiempos de desplazamiento entre el hotel y la oficina se facturan como horas productivas.",
-      en: "Commute time between hotel and office ends up billed as productive hours.",
-    },
-  },
-  {
-    number: "03",
-    icon: ClipboardList,
-    title: { es: "Carga administrativa", en: "Admin overhead" },
-    description: {
-      es: "Tu equipo se ve en la necesidad de coordinar varias reservas y gestionar múltiples facturas.",
-      en: "Your team ends up juggling multiple bookings and managing multiple invoices.",
-    },
-  },
-  {
-    number: "04",
     icon: LayoutGrid,
-    title: { es: "Proveedores dispersos", en: "Scattered vendors" },
-    description: {
-      es: "Más proveedores, más riesgo de fallo, más coordinación y menos control sobre el presupuesto de viajes corporativos.",
-      en: "More vendors, more failure points, more coordination, and less control over your corporate travel budget.",
-    },
+    title: { es: "Un proveedor para cada cosa", en: "A vendor for everything" },
+    description: { es: "Hospedaje, desayuno, lavandería y oficina por separado son cuatro coordinaciones. Residence las junta en una sola estadía.", en: "Lodging, breakfast, laundry and office bought separately mean four things to coordinate. Residence puts them in one stay." },
   },
-] as const;
-
-export interface CorporateFeature {
-  icon: LucideIcon;
-  label: LocalizedString;
-}
-
-export const corporateSolutionZentraFeatures: readonly CorporateFeature[] = [
-  { icon: Building2, label: { es: "Habitaciones ejecutivas\ncon escritorio", en: "Executive rooms\nwith desk" } },
-  { icon: Timer, label: { es: "Espacios de\ntrabajo", en: "Work\nspaces" } },
-  { icon: Wifi, label: { es: "Internet continuo y de alta velocidad", en: "Reliable high-speed internet" } },
-  { icon: Coffee, label: { es: "Desayuno\nBuffet", en: "Buffet\nbreakfast" } },
-  { icon: Coffee, label: { es: "Café e infusiones\nilimitadas", en: "Unlimited coffee\nand tea" } },
-  { icon: Building2, label: { es: "Frigobar\nincorporado", en: "In-room\nminibar" } },
-  { icon: Timer, label: { es: "Ambientes modernos y\nseguros", en: "Modern and\nsafe spaces" } },
-  { icon: Timer, label: { es: "Room Service\n24 horas", en: "24-hour\nroom service" } },
-] as const;
-
-export const corporateSolutionNexusFeatures: readonly CorporateFeature[] = [
-  { icon: Briefcase, label: { es: "Oficinas\nprivadas", en: "Private\noffices" } },
-  { icon: Users, label: { es: "Escritorios de trabajo\nen áreas compartidas", en: "Workstations in\nshared areas" } },
-  { icon: Signal, label: { es: "Sala de reuniones\npara 7 y 10 personas", en: "Meeting rooms\nfor 7 and 10 people" } },
-  { icon: UserCog, label: { es: "Aire\nacondicionado", en: "Air\nconditioning" } },
-  { icon: Coffee, label: { es: "Comedor y\nKitchenette", en: "Dining area and\nkitchenette" } },
-  { icon: Wifi, label: { es: "Internet de fibra óptica\ncon respaldo", en: "Fiber internet with\nbackup" } },
-  { icon: Users, label: { es: "Soporte técnico\nespecializado", en: "Specialized technical\nsupport" } },
-  { icon: Coffee, label: { es: "Café, infusiones y\nagua ilimitadas", en: "Unlimited coffee,\ntea, and water" } },
-] as const;
-
-export interface CorporateHubHighlight {
-  value: string;
-  label: LocalizedString;
-}
-
-export const corporateHubHighlights: readonly CorporateHubHighlight[] = [
-  { value: "1", label: { es: "espacio cowork", en: "coworking space" } },
-  { value: "1", label: { es: "factura consolidada", en: "consolidated invoice" } },
-] as const;
-
-export interface CorporateSector {
-  label: LocalizedString;
-  icon: LucideIcon;
-}
-
-export const corporateSectors: CorporateSector[] = [
-  { label: { es: "Minería", en: "Mining" }, icon: Mountain },
-  { label: { es: "Construcción e infraestructura", en: "Construction and infrastructure" }, icon: HardHat },
-  { label: { es: "Telecomunicaciones", en: "Telecommunications" }, icon: Cable },
-  { label: { es: "Energía y utilities", en: "Energy and utilities" }, icon: Zap },
-  { label: { es: "Agroindustria", en: "Agribusiness" }, icon: Leaf },
-  { label: { es: "Logística y distribución", en: "Logistics and distribution" }, icon: Truck },
-  { label: { es: "Retail y consumo masivo", en: "Retail and consumer goods" }, icon: ShoppingBag },
-  { label: { es: "Consultoría y servicios financieros", en: "Consulting and financial services" }, icon: Briefcase },
-  { label: { es: "Industria manufacturera", en: "Manufacturing industry" }, icon: Factory },
+  {
+    icon: ReceiptText,
+    title: { es: "Gastos difíciles de prever", en: "Costs that are hard to predict" },
+    description: { es: "Con una tarifa por noche con IGV incluido, sabes desde el inicio cuánto cuesta el mes completo.", en: "With one nightly rate, tax included, you know from the start what the whole month costs." },
+  },
+  {
+    icon: MonitorOff,
+    title: { es: "Sin un lugar para trabajar", en: "Nowhere to work" },
+    description: { es: "Además de la habitación, tienes 2 horas diarias en la zona flex de Nexus Cowork.", en: "On top of the room, you get 2 hours a day in the Nexus Cowork flex area." },
+  },
 ];
 
 export interface CorporateClient {
@@ -298,214 +313,148 @@ export const corporateClients: CorporateClient[] = [
   { name: "Grupo Quiola", logo: "/images/empresas/quiola.png" },
 ];
 
-export interface CorporateBenefit {
-  number: string;
-  icon: LucideIcon;
-  title: LocalizedString;
-  description: LocalizedString;
-}
-
-export const corporateBenefits: readonly CorporateBenefit[] = [
-  {
-    number: "01",
-    icon: TicketPercent,
-    title: { es: "Tarifas corporativas preferenciales", en: "Preferred corporate rates" },
-    description: {
-      es: "Accede a tarifas diseñadas para equipos en desplazamiento frecuente, con condiciones que mejoran según el volumen de uso.",
-      en: "Rates designed for teams that travel often, with terms that improve as usage grows.",
-    },
-  },
-  {
-    number: "02",
-    icon: TrendingDown,
-    title: { es: "Descuentos por volumen", en: "Volume discounts" },
-    description: {
-      es: "Mientras más viajes tu equipo, mejor la condición. La cadena Zentra escala tus ahorros mes a mes, sin renegociaciones.",
-      en: "The more your team travels, the better the terms. Zentra scales your savings month over month — no renegotiation.",
-    },
-  },
-  {
-    number: "03",
-    icon: Award,
-    title: { es: "Acceso prioritario a espacios", en: "Priority access to spaces" },
-    description: {
-      es: "Habitaciones y salas de Nexus Cowork con disponibilidad garantizada para tu equipo, incluso en fechas de alta demanda.",
-      en: "Rooms and Nexus Cowork spaces guaranteed for your team, even on high-demand dates.",
-    },
-  },
-  {
-    number: "04",
-    icon: ScrollText,
-    title: { es: "Ejecutivo de cuenta", en: "Account executive" },
-    description: {
-      es: "Un solo contacto humano que conoce tu operación: gestiona reservas, resuelve incidencias y consolida tu facturación.",
-      en: "A single human contact who knows your operation: manages bookings, resolves issues, and consolidates your invoicing.",
-    },
-  },
-] as const;
-
 export interface CorporateGalleryItem {
   src: string;
   alt: LocalizedString;
-  caption: LocalizedString;
-  brand: "Zentra Hotel" | "Nexus Cowork";
+  venue: string;
 }
 
-export const corporateGallery: CorporateGalleryItem[] = [
+export const corporateGallery: readonly CorporateGalleryItem[] = [
   {
-    src: "/images/plaza/habitacion-001.webp",
-    alt: { es: "Habitación Individual.", en: "Single room." },
-    caption: { es: "Zentra Plaza · Habitaciones", en: "Zentra Plaza · Rooms" },
-    brand: "Zentra Hotel",
+    src: "/images/balta/landing/comedor/comedor-0958.webp",
+    alt: { es: "Barra del desayuno buffet.", en: "Breakfast buffet counter." },
+    venue: "Zentra Balta",
   },
   {
-    src: "/images/plaza/cowork-plaza-cuatro.webp",
-    alt: { es: "Suite Zentra con jacuzzi privado.", en: "Zentra suite with private jacuzzi." },
-    caption: { es: "Zentra Plaza · Coworking integrado", en: "Zentra Plaza · Integrated coworking" },
-    brand: "Zentra Hotel",
+    src: "/images/plaza/landing/comedor/desayuno-bandeja.webp",
+    alt: { es: "Desayuno servido, visto desde arriba.", en: "Breakfast served, seen from above." },
+    venue: "Zentra Plaza",
   },
   {
-    src: "/images/nexus/sala-b.webp",
-    alt: { es: "Sala de reuniones B", en: "Meeting room B" },
-    caption: { es: "Nexus Cowork · Sala B", en: "Nexus Cowork · Room B" },
-    brand: "Nexus Cowork",
+    src: "/images/sanjose/landing/comedor/comedor-1213.webp",
+    alt: { es: "Comedor con la barra del desayuno al fondo.", en: "Dining area with the breakfast counter behind." },
+    venue: "Zentra San José",
   },
   {
-    src: "/images/nexus/oficina-privada.webp",
-    alt: { es: "Oficina privada de Nexus Cowork.", en: "Nexus Cowork private office." },
-    caption: { es: "Nexus Cowork · Oficina privada", en: "Nexus Cowork · Private office" },
-    brand: "Nexus Cowork",
+    src: "/images/balta/landing/comedor/comedor-1153.webp",
+    alt: { es: "Huésped tomando desayuno.", en: "Guest having breakfast." },
+    venue: "Zentra Balta",
   },
   {
-    src: "/images/balta/hab-suite-002.webp",
-    alt: {
-      es: "Habitación ejecutiva de Zentra con cama matrimonial.",
-      en: "Zentra executive room with queen bed.",
-    },
-    caption: { es: "Zentra Balta · Suite", en: "Zentra Balta · Suite" },
-    brand: "Zentra Hotel",
+    src: "/images/plaza/landing/comedor/comedor-5655.webp",
+    alt: { es: "Comedor con mesas junto a las ventanas.", en: "Dining area with tables by the windows." },
+    venue: "Zentra Plaza",
   },
   {
-    src: "/images/sanjose/comedor-001.webp",
-    alt: { es: "Sala de comedor y coworking.", en: "Dining and coworking area." },
-    caption: { es: "Zentra San José · Comedor", en: "Zentra San José · Dining area" },
-    brand: "Zentra Hotel",
+    src: "/images/sanjose/landing/comedor/comedor-1356.webp",
+    alt: { es: "Huésped sirviéndose del buffet.", en: "Guest serving themselves from the buffet." },
+    venue: "Zentra San José",
   },
   {
-    src: "/images/nexus/sala-flex.webp",
-    alt: { es: "Espacio flex de trabajo corporativo.", en: "Flex corporate workspace." },
-    caption: { es: "Nexus Cowork · Sala Flex", en: "Nexus Cowork · Flex room" },
-    brand: "Nexus Cowork",
+    src: "/images/balta/landing/comedor/comedor-0977.webp",
+    alt: { es: "Desayuno con jugo, pan y huevos.", en: "Breakfast with juice, bread and eggs." },
+    venue: "Zentra Balta",
   },
   {
-    src: "/images/plaza/individual.webp",
-    alt: { es: "Zona de coworking de Zentra Plaza.", en: "Zentra Plaza coworking area." },
-    caption: { es: "Zentra Plaza · Espacios de trabajo", en: "Zentra Plaza · Workspaces" },
-    brand: "Zentra Hotel",
-  },
-  {
-    src: "/images/nexus/sala-a-02.webp",
-    alt: { es: "Sala de reuniones A de Nexus Cowork.", en: "Nexus Cowork meeting room A." },
-    caption: { es: "Nexus Cowork · Sala A", en: "Nexus Cowork · Room A" },
-    brand: "Nexus Cowork",
-  },
-  {
-    src: "/images/sanjose/hab-matrimonial.webp",
-    alt: {
-      es: "Habitación matrimonial de Zentra San José.",
-      en: "Zentra San José queen room.",
-    },
-    caption: { es: "Zentra San José · Matrimonial", en: "Zentra San José · Queen room" },
-    brand: "Zentra Hotel",
-  },
-  {
-    src: "/images/balta/hab-suite.webp",
-    alt: {
-      es: "Habitación ejecutiva de Zentra Balta con cama king.",
-      en: "Zentra Balta executive room with king bed.",
-    },
-    caption: { es: "Zentra Balta · Ejecutiva", en: "Zentra Balta · Executive" },
-    brand: "Zentra Hotel",
-  },
-  {
-    src: "/images/sanjose/hab-doble.webp",
-    alt: { es: "Habitación doble de Zentra San José.", en: "Zentra San José double room." },
-    caption: { es: "Zentra San José · Doble", en: "Zentra San José · Double room" },
-    brand: "Zentra Hotel",
+    src: "/images/sanjose/landing/comedor/comedor-1431.webp",
+    alt: { es: "Huésped desayunando en el comedor.", en: "Guest having breakfast in the dining area." },
+    venue: "Zentra San José",
   },
 ];
 
-export interface CorporatePlan {
-  number: string;
-  name: LocalizedString;
-  rangeBadge: LocalizedString;
-  features: LocalizedString[];
-  featured?: boolean;
+export interface ResidenceFaq {
+  question: LocalizedString;
+  answer: LocalizedString;
 }
 
-export const corporatePlans: readonly CorporatePlan[] = [
+export const residenceFaqs: readonly ResidenceFaq[] = [
   {
-    number: "01",
-    name: { es: "Nivel Operativo", en: "Operational Tier" },
-    rangeBadge: { es: "1–5 personas/mes", en: "1–5 people/mo" },
-    features: [
-      { es: "Habitación ejecutiva", en: "Executive room" },
-      { es: "Desayuno incluido", en: "Breakfast included" },
-      { es: "1 factura mensual consolidada", en: "1 consolidated monthly invoice" },
-    ],
+    question: { es: "¿Qué incluye la tarifa de S/ 100 por noche?", en: "What does the S/ 100 nightly rate include?" },
+    answer: { es: "La habitación Standard Doble con IGV, desayuno buffet, Wi-Fi, limpieza y lavandería semanales, cambio de toallas dos veces por semana y 2 horas diarias en la zona flex de Nexus Cowork.", en: "The Standard Double room with tax, breakfast buffet, Wi-Fi, weekly cleaning and laundry, fresh towels twice a week and 2 hours a day in the Nexus Cowork flex area." },
   },
   {
-    number: "02",
-    name: { es: "Nivel Equipo", en: "Team Tier" },
-    rangeBadge: { es: "6–15 personas/mes", en: "6–15 people/mo" },
-    features: [
-      { es: "Todo lo del Nivel Operativo", en: "Everything in the Operational Tier" },
-      { es: "Acceso a coworking compartido", en: "Access to shared coworking" },
-      { es: "Tarifa preferencial escalonada", en: "Tiered preferential rates" },
-    ],
+    question: { es: "¿Puedo quedarme menos de 30 noches?", en: "Can I stay fewer than 30 nights?" },
+    answer: { es: "La tarifa aplica desde 28 noches. Si necesitas menos, escríbenos por WhatsApp y te contamos los plazos y condiciones.", en: "The rate applies from 28 nights. If you need fewer, message us on WhatsApp and we will share the terms." },
   },
   {
-    number: "03",
-    name: { es: "Nivel Corporativo", en: "Corporate Tier" },
-    rangeBadge: { es: "16–40 personas/mes", en: "16–40 people/mo" },
-    features: [
-      { es: "Todo lo del Nivel Equipo", en: "Everything in the Team Tier" },
-      {
-        es: "Horas de sala de reuniones incluidas al mes",
-        en: "Meeting room hours included each month",
-      },
-      { es: "Prioridad de disponibilidad", en: "Priority availability" },
-    ],
+    question: { es: "¿Puedo elegir otro tipo de habitación?", en: "Can I choose another room type?" },
+    answer: { es: "Sí. Las demás habitaciones también tienen tarifa Residence. Verás el precio de cada una en el motor de reservas al elegir tus fechas.", en: "Yes. Our other rooms have a Residence rate too. You will see each price in the booking engine once you pick your dates." },
   },
   {
-    number: "04",
-    name: { es: "Nivel Enterprise", en: "Enterprise Tier" },
-    rangeBadge: { es: "+40 personas/mes", en: "40+ people/mo" },
-    featured: true,
-    features: [
-      { es: "Oficina privada en Nexus Cowork", en: "Private office at Nexus Cowork" },
-      { es: "Ejecutivo de cuenta dedicado", en: "Dedicated account executive" },
-      { es: "SLA de respuesta garantizado", en: "Guaranteed response SLA" },
-      { es: "Condiciones a medida", en: "Tailored terms" },
-    ],
+    question: { es: "¿Cómo funciona el acceso a Nexus Cowork?", en: "How does access to Nexus Cowork work?" },
+    answer: { es: "Son 2 horas diarias, no acumulables, de lunes a sábado entre 8:00 a. m. y 8:00 p. m., sujetas a disponibilidad. Nexus está en Balta 506.", en: "You get 2 hours a day, which do not roll over, Monday to Saturday between 8:00 a.m. and 8:00 p.m., subject to availability. Nexus is at Balta 506." },
   },
-] as const;
-
-export const corporateTravelFrequencyOptions: readonly LocalizedString[] = [
-  { es: "1 a 5 personas al mes", en: "1 to 5 people per month" },
-  { es: "6 a 15 personas al mes", en: "6 to 15 people per month" },
-  { es: "16 a 40 personas al mes", en: "16 to 40 people per month" },
-  { es: "Más de 40 personas al mes", en: "More than 40 people per month" },
-] as const;
-
-export const corporateSectorOptions: readonly LocalizedString[] = corporateSectors.map(
-  (s) => s.label,
-);
+  {
+    question: { es: "¿Emiten factura?", en: "Do you issue invoices?" },
+    answer: { es: "Sí, emitimos factura a nombre de tu empresa. La tarifa ya incluye IGV.", en: "Yes, we issue an invoice in your company name. The rate already includes tax (IGV)." },
+  },
+  {
+    question: { es: "¿Qué pasa si necesito cancelar?", en: "What if I need to cancel?" },
+    answer: { es: "La cancelación es flexible. La fecha límite para recibir el reembolso aparece en el motor antes de confirmar la reserva.", en: "Cancellation is flexible. The refund deadline is shown in the booking engine before you confirm." },
+  },
+  {
+    question: { es: "¿Se suma a otras promociones?", en: "Can it be combined with other offers?" },
+    answer: { es: "No. La tarifa Residence no se acumula con ZENTRA30 ni con ZENTRADOMINGO. Es válida para estadías durante 2027, sujeta a disponibilidad.", en: "No. The Residence rate cannot be combined with ZENTRA30 or ZENTRADOMINGO. It is valid for stays during 2027, subject to availability." },
+  },
+];
 
 export const corporatePreferredLocations: readonly LocalizedString[] = [
   { es: "Sin preferencia", en: "No preference" },
   { es: "Zentra Balta", en: "Zentra Balta" },
   { es: "Zentra Plaza", en: "Zentra Plaza" },
   { es: "Zentra San José", en: "Zentra San José" },
-  { es: "Todas las sedes", en: "All locations" },
-] as const;
+];
+
+/** Fotos de fondo del hero: habitaciones, desayuno y Nexus, intercalados. */
+export const residenceHeroSlides: readonly {
+  src: string;
+  /** Versión vertical para celular. */
+  srcMobile?: string;
+  alt: LocalizedString;
+  caption: LocalizedString;
+  position?: string;
+}[] = [
+  {
+    src: "/images/residence/plaza-3.webp",
+    srcMobile: "/images/residence/plaza-1.webp",
+    alt: { es: "Habitación con pared salvia, cama doble y televisor.", en: "Room with sage wall, double bed and TV." },
+    caption: { es: "Render referencial, Zentra Plaza", en: "Reference render, Zentra Plaza" },
+    position: "72% 50%",
+  },
+  {
+    src: "/images/balta/landing/comedor/comedor-0977.webp",
+    srcMobile: "/images/balta/landing/comedor/comedor-0958.webp",
+    alt: { es: "Desayuno buffet de Zentra Balta.", en: "Breakfast buffet at Zentra Balta." },
+    caption: { es: "Desayuno buffet, Zentra Balta", en: "Breakfast buffet, Zentra Balta" },
+  },
+  {
+    src: "/images/nexus/sala-flex.webp",
+    alt: { es: "Dos personas trabajan en la zona flex de Nexus Cowork.", en: "Two people working in the Nexus Cowork flex area." },
+    caption: { es: "Zona flex, Nexus Cowork", en: "Flex area, Nexus Cowork" },
+    position: "45% 50%",
+  },
+  {
+    src: "/images/residence/balta-3.webp",
+    srcMobile: "/images/residence/balta-1.webp",
+    alt: { es: "Habitación con escritorio, televisor y clóset.", en: "Room with desk, TV and closet." },
+    caption: { es: "Render referencial, Zentra Balta", en: "Reference render, Zentra Balta" },
+  },
+  {
+    src: "/images/sanjose/landing/comedor/comedor-1431.webp",
+    srcMobile: "/images/sanjose/landing/comedor/comedor-1213.webp",
+    alt: { es: "Desayuno en el comedor de Zentra San José.", en: "Breakfast in the Zentra San Jos\u00e9 dining area." },
+    caption: { es: "Desayuno buffet, Zentra San José", en: "Breakfast buffet, Zentra San Jos\u00e9" },
+  },
+  {
+    src: "/images/residence/sanjose-3.webp",
+    alt: { es: "Habitación con cama doble, clóset de madera y ventana amplia.", en: "Room with double bed, wooden closet and large window." },
+    caption: { es: "Render referencial, Zentra San José", en: "Reference render, Zentra San Jos\u00e9" },
+    position: "72% 50%",
+  },
+  {
+    src: "/images/nexus/sala-b.webp",
+    alt: { es: "Equipo reunido en una sala de Nexus Cowork.", en: "Team in a Nexus Cowork meeting room." },
+    caption: { es: "Sala de reuniones, Nexus Cowork", en: "Meeting room, Nexus Cowork" },
+    position: "60% 50%",
+  },
+];

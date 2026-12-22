@@ -14,6 +14,7 @@ import {
 import { mainNavLeft, siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
+import { FooterBrand } from "./footer-brand";
 import { fontFooterDisplay } from "./footer-fonts";
 import styles from "./footer.module.css";
 
@@ -67,10 +68,7 @@ export async function Footer() {
               id="footer-brand"
               className="mt-5 font-[family-name:var(--font-footer-display)] text-[clamp(2.25rem,4vw,3.5rem)] leading-[0.95] font-light tracking-[-0.02em] text-balance text-white"
             >
-              {siteConfig.name.split(" ")[0]}{" "}
-              <span className="font-normal text-primary italic">
-                {siteConfig.name.split(" ").slice(1).join(" ")}.
-              </span>
+              <FooterBrand />
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
               {t("description")}

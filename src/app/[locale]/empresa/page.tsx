@@ -1,49 +1,62 @@
-// Landing corporativa: convenio B2B Zentra Hotel & Cowork.
+// Landing Zentra Residence: estadías de 30 noches para empresas y profesionales.
+// La ruta sigue siendo /empresa porque el QR del anuncio apunta a /empresa#residence.
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CorporateAdvisorButton } from "@/features/corporate/components/corporate-advisor-button";
-import { CorporateBenefits } from "@/features/corporate/components/corporate-benefits";
 import { CorporateCta } from "@/features/corporate/components/corporate-cta";
+import { CorporateFaq } from "@/features/corporate/components/corporate-faq";
 import { CorporateGallery } from "@/features/corporate/components/corporate-gallery";
+import { CorporateGroups } from "@/features/corporate/components/corporate-groups";
 import { CorporateHero } from "@/features/corporate/components/corporate-hero";
 import { CorporateLocations } from "@/features/corporate/components/corporate-locations";
-import { CorporatePlans } from "@/features/corporate/components/corporate-plans";
+import { CorporateNexus } from "@/features/corporate/components/corporate-nexus";
 import { CorporateProblem } from "@/features/corporate/components/corporate-problem";
+import { CorporateResidence } from "@/features/corporate/components/corporate-residence";
+import { CorporateRoom } from "@/features/corporate/components/corporate-room";
 import { CorporateSectors } from "@/features/corporate/components/corporate-sectors";
-import { CorporateSolution } from "@/features/corporate/components/corporate-solution";
 import { CorporateVideo } from "@/features/corporate/components/corporate-video";
+import { ResidenceMotion } from "@/features/corporate/components/residence-motion";
+import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import { LocationSection } from "@/features/location/components/location-section";
-
-export const metadata: Metadata = {
-  title: "Empresa · Convenio corporativo B2B",
-  description:
-    "Cadena hotelera corporativa Zentra Hotel & Cowork: tres sedes ejecutivas más espacios de trabajo premium en Chiclayo bajo un solo convenio.",
-  alternates: { canonical: "/empresa" },
-};
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "corporate.meta" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: { canonical: "/empresa" },
+  };
+}
 
 export default async function EmpresaPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   return (
-    <>
+    <ResidenceMotion
+      data-theme="residence"
+      className={fontCorporateDisplay.variable}
+    >
       <CorporateHero />
-      <CorporateProblem />
-      <CorporateBenefits />
-      <CorporateSectors />
+      <CorporateResidence />
+      <CorporateRoom />
+      <CorporateNexus />
       <CorporateLocations />
-      <LocationSection />
+      <LocationSection plain />
+      <CorporateProblem />
+      <CorporateSectors />
       <CorporateGallery />
-      <CorporateSolution />
-      <CorporatePlans />
       <CorporateVideo />
+      <CorporateGroups />
+      <CorporateFaq />
       <CorporateCta />
       <CorporateAdvisorButton />
-    </>
+    </ResidenceMotion>
   );
 }

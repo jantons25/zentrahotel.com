@@ -41,7 +41,7 @@ export function BookingFloatingButton() {
 
   const expanded = autoExpanded || interacting;
 
-  // En la landing corporativa se sustituye por el botón "Hablar con un asesor";
+  // En la landing Residence (/empresa) se sustituye por el botón "Hablar con un asesor";
   // en la de agradecimiento el huésped ya reservó y la acción es pagar. En las
   // páginas de sede reservan la tarjeta lateral y la barra inferior de Cloudbeds.
   if (

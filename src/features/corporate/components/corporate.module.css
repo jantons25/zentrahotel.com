@@ -1,140 +1,120 @@
-/* Landing corporativa: reveal escalonado, auroras, grain y microinteracciones compartidas. */
+/* Línea gráfica de Zentra Residence, tomada de los renders de las habitaciones: pared
+   salvia, madera de nogal y tejido arena. Los colores base (`--primary`,
+   `--secondary`, `--accent`...) los cambia globals.css con `data-theme="residence"`. */
 
-.section {
-  isolation: isolate;
-}
-
-.auroraOne,
-.auroraTwo,
-.auroraThree {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 9999px;
-  filter: blur(90px);
-  z-index: 0;
-}
-
-.auroraOne {
-  top: -14rem;
-  right: -10rem;
-  width: 30rem;
-  height: 30rem;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--primary) 45%, transparent),
-    transparent 70%
+/* Pared pintada a dos tonos, como en Zentra San José. */
+.paintedWall {
+  background-image: linear-gradient(
+    to bottom,
+    var(--residence-sand) 0 52%,
+    var(--residence-sage) 52% 100%
   );
-  opacity: 0.55;
 }
 
-.auroraTwo {
-  bottom: -18rem;
-  left: -12rem;
-  width: 32rem;
-  height: 32rem;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, white 18%, transparent),
-    transparent 70%
-  );
-  opacity: 0.4;
-}
-
-.auroraThree {
-  top: 30%;
-  left: 45%;
-  width: 22rem;
-  height: 22rem;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--primary) 30%, transparent),
-    transparent 70%
-  );
-  opacity: 0.35;
-  transform: translate(-50%, -50%);
-}
-
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(
-      color-mix(in oklab, white 6%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 3px 3px;
-  mix-blend-mode: overlay;
-  opacity: 0.35;
-}
-
-.grainDark {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(
-      color-mix(in oklab, var(--secondary) 10%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 3px 3px;
-  mix-blend-mode: overlay;
-  opacity: 0.35;
-}
-
-@keyframes corp-hero-zoom {
+/* Fotos que se suceden (residence-slides.tsx): barrido horizontal y zoom suave. En la
+   galería y el hero, "siguiente" entra por la derecha. */
+@keyframes residence-zoom {
   from {
-    transform: scale(1.08);
-  }
-  to {
     transform: scale(1);
   }
-}
-
-@keyframes corp-reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.09);
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  animation: corp-reveal-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--reveal-delay, 0ms);
+@keyframes residence-slide-in {
+  from {
+    transform: translate3d(var(--from), 0, 0);
+  }
 }
 
-.card {
-  transition:
-    transform var(--duration-normal, 250ms) cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow var(--duration-normal, 250ms) ease,
-    border-color var(--duration-normal, 250ms) ease,
-    background-color var(--duration-normal, 250ms) ease;
+@keyframes residence-slide-out {
+  to {
+    transform: translate3d(calc(var(--from) * -1), 0, 0);
+  }
 }
 
-.card:hover,
-.card:focus-within {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px rgb(0 0 0 / 0.16);
+.slide {
+  --from: 100%;
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
 }
 
-.cardDark:hover,
-.cardDark:focus-within {
-  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+.slide[data-direction="prev"] {
+  --from: -100%;
 }
 
-.iconChip {
-  transition: transform var(--duration-normal, 250ms) cubic-bezier(0.22, 1, 0.36, 1);
+.slideActive {
+  visibility: visible;
 }
 
-.card:hover .iconChip,
-.card:focus-within .iconChip {
-  transform: rotate(-4deg) scale(1.05);
+.slideActive .slideImage,
+.slideLeaving .slideImage {
+  animation: residence-zoom 8s ease-out both;
+}
+
+.slideEntering {
+  animation: residence-slide-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slideLeaving {
+  visibility: visible;
+  animation: residence-slide-out 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pantallas bajas: se aprieta el contenido para que el hero entre completo. */
+@media (max-height: 44rem) {
+  .heroBody.heroBody {
+    padding-top: calc(var(--h-navbar) + 0.5rem);
+    padding-bottom: 0.75rem;
+  }
+  .heroBody h1 {
+    font-size: clamp(2.2rem, 5vw, 3.25rem);
+  }
+  .heroBody h1 ~ *,
+  .heroBody .heroControls {
+    margin-top: 0.75rem;
+  }
+  .heroBody a {
+    padding-block: 0.625rem;
+  }
+}
+
+/* Celular en horizontal: título en una línea, sin texto de entrada y franja en una fila. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .heroBody.heroBody {
+    padding-top: var(--h-navbar);
+    padding-bottom: 0.5rem;
+  }
+  .heroBody h1 {
+    margin-top: 0;
+    font-size: 1.9rem;
+  }
+  .heroBody h1 ~ *,
+  .heroBody .heroControls {
+    margin-top: 0.5rem;
+  }
+  .heroBody a {
+    padding-block: 0.5rem;
+  }
+  .heroLead {
+    display: none;
+  }
+  .heroStrip ul {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-block: 0.4rem;
+    font-size: 0.75rem;
+  }
+  .heroStrip li,
+  .heroStrip a {
+    padding: 0.4rem 0.7rem;
+  }
+  .heroStrip li:has(a) {
+    padding: 0;
+  }
 }
 
 @keyframes corp-marquee {
@@ -148,13 +128,6 @@
 
 .marqueeViewport {
   overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
 }
 
 .marqueeTrack {
@@ -167,112 +140,99 @@
   animation-play-state: paused;
 }
 
-/* Hub diagram signature: orbit rings + nodes */
-
-.hubDiagram {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  width: 100%;
-  max-width: 30rem;
-  margin-inline: auto;
-}
-
-.hubRing {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1px dashed color-mix(in oklab, white 24%, transparent);
-  animation: hub-orbit 60s linear infinite;
-}
-
-.hubRingInner {
-  inset: 14%;
-  border-color: color-mix(in oklab, white 32%, transparent);
-  animation-duration: 45s;
-  animation-direction: reverse;
-}
-
-@keyframes hub-orbit {
+/* Entradas al hacer scroll (ver residence-motion.tsx). */
+@keyframes residence-rise {
   from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+    opacity: 0;
+    transform: translateY(1.5rem);
   }
 }
 
-.hubCore {
-  position: absolute;
-  inset: 32%;
-  border-radius: 9999px;
-  background: color-mix(in oklab, var(--primary) 82%, white);
-  color: var(--primary-foreground);
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  text-align: center;
-  box-shadow:
-    0 0 0 8px color-mix(in oklab, var(--primary) 25%, transparent),
-    0 22px 44px rgb(0 0 0 / 0.35);
+.motion [data-motion="wait"] {
+  opacity: 0;
 }
 
-.hubNode {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.motion [data-motion="in"] {
+  animation: residence-rise 800ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--reveal-delay, 0ms) backwards;
 }
 
-.hubNodeChip {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.85rem;
-  border-radius: 9999px;
-  background: color-mix(in oklab, white 12%, transparent);
-  color: #fff;
-  border: 1px solid color-mix(in oklab, white 25%, transparent);
-  backdrop-filter: blur(6px);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: auto;
-  transition: transform var(--duration-normal, 250ms) ease;
+/* Las fotos no se ocultan: solo crecen despacio dentro de su marco. */
+.motion [data-reveal="image"] {
+  opacity: 1;
+  animation: none;
 }
 
-.hubNodeChip:hover {
-  transform: translate(-50%, -50%) scale(1.04);
+.motion [data-reveal="image"][data-motion="in"] img {
+  animation: residence-zoom 5s ease-out both;
+}
+
+/* Cinta del desayuno: 2 fotos a la vista en celular, 3 en tablet y 4 en escritorio. */
+.carousel {
+  --per: 2;
+  --gap: 0.75rem;
+  --loop: 24s;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .carousel {
+    --per: 3;
+    --gap: 1.25rem;
+    --loop: 30s;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel {
+    --per: 4;
+    --loop: 34s;
+  }
+}
+
+.carouselTrack {
+  display: flex;
+  width: max-content;
+  animation: corp-marquee var(--loop) linear infinite;
+}
+
+@media (hover: hover) {
+  .carouselTrack:hover {
+    animation-play-state: paused;
+  }
+}
+
+.carouselTrack:active {
+  animation-play-state: paused;
+}
+
+/* El espacio va dentro de cada foto para que la mitad de la cinta sea una vuelta exacta. */
+.carouselSlide {
+  flex: none;
+  width: calc((100cqw + var(--gap)) / var(--per));
+  padding-right: var(--gap);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .marqueeTrack,
+  .carouselTrack,
+  .slideEntering,
+  .slideLeaving,
+  .slideActive .slideImage,
+  .slideLeaving .slideImage {
     animation: none;
   }
-  .card,
-  .card:hover,
-  .card:focus-within,
-  .cardDark:hover,
-  .cardDark:focus-within,
-  .iconChip,
-  .card:hover .iconChip,
-  .card:focus-within .iconChip {
-    transform: none;
-    transition: none;
+
+  .slideLeaving {
+    visibility: hidden;
   }
-  .marqueeTrack {
-    animation: none;
-    transform: none;
+
+  /* Sin movimiento, la cinta se recorre a mano. */
+  .carousel {
+    overflow-x: auto;
   }
-  .hubRing,
-  .hubRingInner {
-    animation: none;
-  }
-  .hubNodeChip:hover {
-    transform: translate(-50%, -50%);
+  .carouselClone {
+    display: none;
   }
 }

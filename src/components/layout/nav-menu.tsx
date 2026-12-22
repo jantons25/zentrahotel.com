@@ -38,6 +38,7 @@ const socialLinks = [
 export function NavMenu() {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const isResidence = pathname === "/empresa";
   const [open, setOpen] = React.useState(false);
   const close = () => setOpen(false);
 
@@ -177,11 +178,12 @@ export function NavMenu() {
                 </ul>
 
                 <a
-                  {...bookingLinkProps}
+                  // En la landing Residence la reserva está en la propia página.
+                  {...(isResidence ? { href: "#residence" } : bookingLinkProps)}
                   onClick={close}
                   className="group mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3 text-[0.7rem] font-semibold tracking-[0.16em] text-primary-foreground uppercase transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  {t("reservarAhora")}
+                  {t(isResidence ? "reservarResidence" : "reservarAhora")}
                   <ArrowUpRight
                     className="size-4 transition-transform duration-(--duration-normal) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                     strokeWidth={2}

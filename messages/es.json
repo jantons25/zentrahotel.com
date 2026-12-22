@@ -3,7 +3,7 @@
     "inicio": "Inicio",
     "nosotros": "Nosotros",
     "habitaciones": "Habitaciones",
-    "empresa": "Empresa",
+    "empresa": "Residence",
     "blog": "Ruta del papa",
     "promociones": "Promociones",
     "reservar": "Reservar",
@@ -19,7 +19,8 @@
     "sedeBalta": "Balta",
     "sedePlaza": "Plaza",
     "sedeSanJose": "San José",
-    "galeria": "Galería"
+    "galeria": "Galería",
+    "reservarResidence": "Reservar estadía"
   },
   "languageSelector": {
     "trigger": "Cambiar idioma",
@@ -267,140 +268,151 @@
     }
   },
   "corporate": {
+    "meta": {
+      "title": "Zentra Residence · Estadías de 30 noches",
+      "description": "Vive y trabaja en un solo lugar: estadías de 30 noches en Chiclayo desde S/ 100 por noche con IGV, desayuno, limpieza y 2 horas diarias de coworking."
+    },
     "hero": {
-      "sectionAria": "Bienvenida corporativa",
-      "eyebrow": "Cadena hotelera corporativa · 3 hoteles 1 coworking",
-      "titleA": "Tu equipo opera desde",
-      "titleEmphasis": "el primer minuto.",
-      "lead": "Elige tu hospedaje ejecutivo en cualquiera de nuestras 3 sedes, más espacios de coworking premium.",
-      "ctaQuote": "Solicita tu cotización",
+      "sectionAria": "Zentra Residence",
+      "eyebrow": "Zentra Residence",
+      "lead": "Estadías de 30 noches en el centro de Chiclayo, con desayuno, limpieza, lavandería y coworking incluidos.",
+      "priceFrom": "Desde",
+      "priceUnit": "por noche",
+      "priceNote": "Standard Doble · IGV incluido",
+      "ctaBook": "Reservar mi estadía",
       "ctaAdvisor": "Hablar con un asesor",
-      "whatsappPrefill": "Hola, quiero información sobre el convenio corporativo Zentra Hotel & Cowork.",
-      "kpisAria": "Indicadores clave del convenio"
+      "whatsappPrefill": "Hola, quiero información sobre Zentra Residence.",
+      "kpisAria": "Zentra Residence en resumen",
+      "brochure": "Brochure",
+      "title": "Vive y trabaja en un solo lugar.",
+      "prevAria": "Foto anterior",
+      "nextAria": "Foto siguiente"
+    },
+    "residence": {
+      "lead": "Una habitación lista para vivir y trabajar en Balta, Plaza o San José. Para ejecutivos, equipos en proyecto y profesionales que trabajan a distancia.",
+      "priceLabel": "Standard Doble",
+      "priceUnit": "por noche",
+      "taxNote": "IGV incluido",
+      "totalLabel": "Total por {nights} noches",
+      "minNote": "La tarifa aplica desde {min} noches. Válida para estadías durante 2027, sujeta a disponibilidad. Cancelación flexible.",
+      "includedTitle": "Incluido en tu estadía",
+      "shorter": "¿Menos de 30 noches?",
+      "shorterCta": "Consulta plazos y condiciones",
+      "shorterPrefill": "Hola, me interesa Zentra Residence, pero por menos de 30 noches. ¿Qué plazos y condiciones tienen?",
+      "title": "Un mes completo, una sola tarifa."
+    },
+    "booking": {
+      "aria": "Reservar una estadía Residence",
+      "venue": "Sede",
+      "checkin": "Fecha de entrada",
+      "checkout": "Salida: {date} · {nights} noches",
+      "submit": "Reservar 30 noches",
+      "hint": "Se abre nuestro motor de reservas con tus fechas puestas.",
+      "cardCta": "Reservar 30 noches",
+      "cardAria": "Reservar 30 noches en {location}"
+    },
+    "room": {
+      "lead": "El modelo Residence suma lo que hace falta cuando la estadía se cuenta en semanas y no en días.",
+      "pendingNote": "El equipamiento puede variar según la sede y la habitación. Confírmalo con un asesor antes de reservar.",
+      "pendingCta": "Consultar equipamiento",
+      "pendingPrefill": "Hola, quiero confirmar el equipamiento de la habitación Residence antes de reservar.",
+      "title": "Equipada para quedarte.",
+      "renderNote": "Render referencial de {name}.",
+      "prevAria": "Foto anterior",
+      "nextAria": "Foto siguiente"
+    },
+    "nexus": {
+      "badge": "2 horas diarias, no acumulables",
+      "lead": "Usa la zona flex de Nexus Cowork de lunes a sábado, entre 8:00 a. m. y 8:00 p. m., sujeto a disponibilidad. Está en Balta 506, en el centro de Chiclayo.",
+      "photo": "Dos personas conversan en la zona flex de Nexus Cowork.",
+      "title": "Tu oficina, incluida."
     },
     "locations": {
-      "eyebrow": "Nuestra cadena hotelera",
-      "titleA": "Cuatro establecimientos ejecutivos en el",
-      "titleEmphasis": "centro de Chiclayo.",
-      "lead": "Donde se aloje tu equipo, siempre estará a pocos minutos del centro financiero y de las oficinas de Nexus Cowork. Elige la sede que más te convenga.",
-      "cardEyebrow": "Sede",
-      "cta": "Solicitar sede",
-      "ctaAria": "Solicitar sede {location}"
+      "lead": "La misma tarifa Residence en las tres sedes. Elige la que te quede más cerca del trabajo.",
+      "title": "Tres hoteles en el centro de Chiclayo.",
+      "renderNote": "Renders referenciales."
     },
     "problem": {
-      "eyebrow": "El costo invisible del viaje corporativo",
       "title": "¿Tu equipo viaja a Chiclayo?",
-      "lead": "Unifica alojamiento, espacios de trabajo y reuniones en una sola solución. Menos gestión, más productividad."
-    },
-    "solution": {
-      "eyebrow": "La solución",
-      "titleEmphasis": "Zentra Hotel & Cowork te reduce",
-      "titleTail": "la complejidad logística",
-      "lead": "Somos el primer hub corporativo en Chiclayo que integra una cadena de tres hoteles ejecutivos y un Coworking premium. Tu equipo estará listo para operar desde el primer minuto.",
-      "highlightsAria": "Highlights del hub",
-      "ctaAdvisor": "Hablar con un asesor",
-      "whatsappPrefill": "Hola, quiero información sobre el convenio corporativo Zentra Hotel & Cowork.",
-      "videoAria": "Video del hub corporativo",
-      "videoBadge": "Video · 0:26",
-      "muteAria": "Silenciar el video del hub corporativo",
-      "unmuteAria": "Activar el sonido del video del hub corporativo",
-      "zentraEyebrow": "Cadena Zentra Hotel · Hospedaje ejecutivo",
-      "zentraTitle": "Tres establecimientos en el centro, diseñados para el viajero de negocios.",
-      "zentraLead": "Comodidad, tecnología y servicio sin tiempos de espera. Habitaciones pensadas para equipos que trabajan hasta tarde y arrancan temprano.",
-      "nexusEyebrow": "Nexus Cowork · Espacios de trabajo premium",
-      "nexusTitle": "Oficinas privadas, coworking y salas 100% implementadas.",
-      "nexusLead": "Tu equipo trabaja con las mismas herramientas que en la oficina central, sin interrupciones. Un solo punto de contacto, operación sin fricciones."
-    },
-    "plans": {
-      "eyebrow": "Niveles de convenio",
-      "titleA": "Un convenio que escala",
-      "titleEmphasis": "con tu operación.",
-      "lead": "Cuatro niveles según cuántas personas viajan cada mes. Mientras más crece tu equipo, mejores condiciones y más servicios incluidos.",
-      "ctaAdvisor": "Hablar con un asesor",
-      "whatsappPrefill": "Hola, quiero información sobre el convenio corporativo Zentra Hotel & Cowork.",
-      "cardEyebrow": "Nivel",
-      "ctaPlan": "Solicitar este nivel",
-      "ctaPlanAria": "Solicitar información sobre el {plan}",
-      "whatsappPlanPrefill": "Hola, quiero información sobre el {plan} del convenio corporativo Zentra Hotel & Cowork."
+      "lead": "Un proyecto de varias semanas no debería convertirse en un rompecabezas de proveedores.",
+      "photo": "Equipo en una reunión de trabajo en una sala de Nexus Cowork.",
+      "photoCaption": "Sala de reuniones de Nexus Cowork. Residence incluye la zona flex."
     },
     "sectors": {
-      "eyebrow": "Empresas que confían en nosotros",
-      "titleA": "Compañías que ya viajan y trabajan con",
-      "titleEmphasis": "Zentra Hotel & Cowork.",
-      "lead": "Equipos corporativos de distintos rubros eligen Zentra Hotel & Cowork para sus operaciones en Chiclayo.",
+      "lead": "Equipos de distintos rubros se alojan con nosotros durante sus operaciones en Chiclayo.",
       "marqueeAria": "Empresas que confían en Zentra Hotel & Cowork",
-      "closingNote": "¿Tu empresa aún no está aquí? Cuéntanos qué opera tu equipo. Nuestro ejecutivo de cuenta arma la propuesta a la medida."
-    },
-    "benefits": {
-      "eyebrow": "Nuestros convenios",
-      "titleA": "Más que hospedaje, una",
-      "titleEmphasis": "solución para tu equipo de trabajo en Chiclayo.",
-      "lead": "Al firmar tu convenio con Zentra Hotel & Cowork, tu empresa accede a condiciones que ningún hotel de Chiclayo puede ofrecerte de forma integrada.",
-      "ctaAdvisor": "Hablar con un asesor"
+      "title": "Compañías que ya viajan con Zentra Hotel & Cowork."
     },
     "gallery": {
-      "eyebrow": "Nuestros espacios",
-      "titleA": "Conoce el hub",
-      "titleEmphasis": "antes de llegar.",
-      "lead": "Todas las fotos son de los espacios reales de la cadena Zentra y Nexus Cowork en Chiclayo."
+      "lead": "Buffet incluido cada mañana de tu estadía, en el comedor de tu sede.",
+      "title": "El desayuno ya está puesto.",
+      "carouselAria": "Fotos del desayuno"
     },
     "video": {
-      "eyebrow": "En acción · 26 segundos",
-      "titleA": "Mira cómo opera un equipo en el",
-      "titleEmphasis": "hub corporativo.",
-      "lead": "Así es un día de operación continua para tu equipo en Chiclayo: del check-in express al escritorio en Nexus, sin fricciones.",
-      "ctaMeeting": "Reserva una reunión",
-      "whatsappPrefill": "Hola, quiero coordinar una reunión para conocer la propuesta corporativa Zentra Hotel & Cowork.",
-      "muteAria": "Silenciar el video del hub corporativo",
-      "unmuteAria": "Activar el sonido del video del hub corporativo",
-      "videoBadge": "Video · 0:26"
+      "lead": "Un recorrido corto por el día de un equipo en Chiclayo, del hotel al escritorio en Nexus.",
+      "ctaMeeting": "Coordinar una visita",
+      "whatsappPrefill": "Hola, quiero coordinar una visita para conocer Zentra Residence.",
+      "muteAria": "Silenciar el video",
+      "unmuteAria": "Activar el sonido del video",
+      "videoBadge": "Video · 0:26",
+      "title": "Así se vive y se trabaja en Zentra."
+    },
+    "groups": {
+      "title": "¿Necesitas algo distinto?",
+      "teamTitle": "Varias personas de tu empresa",
+      "teamText": "Cuéntanos cuántas habitaciones necesitas y en qué fechas. Coordinamos la estadía de todo el equipo con un solo contacto.",
+      "teamCta": "Solicitar propuesta",
+      "shortTitle": "Menos de 30 noches",
+      "shortText": "También recibimos estadías más cortas. Escríbenos y te contamos los plazos y condiciones.",
+      "shortCta": "Consultar por WhatsApp"
+    },
+    "faq": {
+      "title": "Antes de reservar."
     },
     "cta": {
-      "srTitle": "Solicita tu convenio corporativo",
-      "formTitle": "Consulta sobre nuestro convenio empresarial.",
-      "formLead": "Datos básicos para armar la propuesta. Todo lo demás lo conversamos por WhatsApp."
+      "srTitle": "Solicita tu propuesta Residence",
+      "formTitle": "Cuéntanos qué estadía necesitas.",
+      "formLead": "Con estos datos revisamos disponibilidad y te respondemos por WhatsApp."
     },
     "advisorFloat": {
       "aria": "Hablar con un asesor por WhatsApp",
       "label": "Hablar con un asesor",
-      "prefill": "Hola, quiero hablar con un asesor sobre el convenio corporativo Zentra Hotel & Cowork."
+      "prefill": "Hola, quiero hablar con un asesor sobre Zentra Residence."
     },
     "form": {
       "aside": {
-        "eyebrow": "Activa tu convenio",
-        "title": "Un ejecutivo te contactará en menos de 24 horas.",
-        "lead": "Completa el formulario y nuestro equipo diseñará una propuesta personalizada para tu empresa. Sin compromisos.",
+        "title": "Te ayudamos a organizar la estadía.",
+        "lead": "Si vienen varias personas, necesitas otras fechas o quieres resolver dudas antes de reservar, completa el formulario.",
         "directCta": "Escríbenos directo",
-        "whatsappPrefill": "Hola, quiero información sobre el convenio corporativo Zentra Hotel & Cowork."
+        "whatsappPrefill": "Hola, quiero información sobre Zentra Residence."
       },
       "labelName": "Nombre completo",
-      "labelCompany": "Empresa / Razón social",
-      "labelRole": "Cargo / Área",
-      "labelEmail": "Correo corporativo",
-      "labelPhone": "Teléfono /\nWhatsApp",
-      "labelFrequency": "¿Cuántas personas viajan y con qué frecuencia?",
-      "labelSector": "Sector de tu empresa",
-      "placeholderSelectFrequency": "Selecciona una opción",
-      "placeholderSelectSector": "Selecciona un sector",
+      "labelCompany": "Empresa (opcional)",
+      "labelEmail": "Correo",
+      "labelPhone": "Teléfono / WhatsApp",
+      "labelLocation": "Sede",
+      "labelCheckin": "Fecha de entrada",
+      "labelNights": "Noches",
+      "labelGuests": "Personas",
       "errorName": "Ingresa tu nombre completo.",
-      "errorCompany": "Ingresa el nombre o razón social.",
-      "errorRole": "Ingresa tu cargo o área.",
-      "errorEmail": "Ingresa un correo corporativo válido.",
+      "errorEmail": "Ingresa un correo válido.",
       "errorPhone": "Ingresa un número de teléfono o WhatsApp válido.",
-      "errorFrequency": "Cuéntanos con qué frecuencia viaja tu equipo.",
-      "errorSector": "Selecciona el sector de tu empresa.",
-      "submit": "Solicitar mi propuesta corporativa",
-      "hint": "Al enviar, abrimos WhatsApp con tu propuesta pre-cargada al {phone}. Sin compromisos.",
-      "successTitle": "Solicitud recibida.",
-      "successLead": "Abrimos WhatsApp con tu propuesta pre-cargada. Un ejecutivo de cuenta te contactará en menos de 24 horas hábiles.",
-      "waMessageLead": "Hola, quiero activar un convenio corporativo con Zentra Hotel & Cowork.",
+      "errorCheckin": "Elige la fecha de entrada.",
+      "errorNights": "Ingresa cuántas noches necesitas.",
+      "errorGuests": "Ingresa cuántas personas viajan.",
+      "submit": "Solicitar propuesta",
+      "hint": "Al enviar, se abre WhatsApp con tu solicitud lista para mandar al {phone}.",
+      "successTitle": "Tu solicitud está lista.",
+      "successLead": "Abrimos WhatsApp con tus datos. Envía el mensaje para que un asesor te responda.",
+      "waMessageLead": "Hola, quiero una propuesta de Zentra Residence.",
       "waLabelContact": "Contacto",
       "waLabelCompany": "Empresa",
       "waLabelEmail": "Correo",
       "waLabelPhone": "Teléfono",
-      "waLabelTravelers": "Viajeros",
-      "waLabelSector": "Sector",
-      "waLabelLocation": "Sede de preferencia"
+      "waLabelLocation": "Sede",
+      "waLabelCheckin": "Entrada",
+      "waLabelNights": "Noches",
+      "waLabelGuests": "Personas"
     }
   },
   "about": {

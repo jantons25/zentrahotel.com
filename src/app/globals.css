@@ -86,6 +86,31 @@
   }
 }
 
+/* Zentra Residence (/empresa): paleta cálida de los renders. Se activa sola mientras la
+   landing está en pantalla y alcanza también al header, el menú y el pie. */
+:root:has([data-theme="residence"]) {
+  --residence-sand: #ece0cb;
+  --residence-sage: #b9c3a4;
+  --residence-sage-deep: #56694b;
+  --background: #fffcf6;
+  --foreground: #3b271a;
+  --card: #fffcf6;
+  --card-foreground: #3b271a;
+  --primary: #a3432b;
+  --primary-foreground: #ffffff;
+  --secondary: #3b271a;
+  --secondary-foreground: #ffffff;
+  --muted-foreground: #665445;
+  --accent: #ece0cb;
+  --accent-foreground: #3b271a;
+  --ring: #a3432b;
+}
+
+/* Sobre el marrón del pie, la terracota no contrasta: ahí el acento es salvia. */
+:root:has([data-theme="residence"]) footer {
+  --primary: var(--residence-sage);
+}
+
 .dark {
   --background: #0e1418;
   --foreground: #f2f2f2;

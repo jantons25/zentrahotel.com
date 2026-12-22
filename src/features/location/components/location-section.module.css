@@ -67,3 +67,15 @@
     transition: none;
   }
 }
+
+/* Variante de Zentra Residence: hereda la tipografía de títulos de esa landing. */
+.plain {
+  --font-location-display: var(--font-corporate-display);
+}
+
+/* Ahí la entrada la maneja ResidenceMotion, al llegar con el scroll. */
+.plain :where(.reveal) {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}

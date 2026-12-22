@@ -1,6 +1,6 @@
 "use client";
 
-// Formulario del convenio: valida con Zod y despacha al WhatsApp del ejecutivo con toda la data.
+// Solicitud de propuesta Residence: valida con Zod y abre WhatsApp con los datos de la estadía.
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -16,9 +16,9 @@ import { z } from "zod";
 
 import {
   corporatePreferredLocations,
-  corporateSectorOptions,
-  corporateTravelFrequencyOptions,
+  residenceOffer,
 } from "@/features/corporate/data/corporate";
+import { trackResidence } from "@/features/corporate/lib/residence-booking";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { siteConfig } from "@/config/site";
 import { pick } from "@/lib/i18n-pick";
@@ -33,13 +33,13 @@ export function CorporateForm() {
 
   const schema = z.object({
     name: z.string().min(2, t("errorName")),
-    company: z.string().min(2, t("errorCompany")),
-    role: z.string().min(2, t("errorRole")),
+    company: z.string(),
     email: z.email(t("errorEmail")),
     phone: z.string().min(6, t("errorPhone")),
-    frequency: z.string().min(1, t("errorFrequency")),
-    sector: z.string().min(1, t("errorSector")),
-    location: z.string().optional(),
+    location: z.string(),
+    checkin: z.string().min(1, t("errorCheckin")),
+    nights: z.string().regex(/^[1-9]\d*$/, t("errorNights")),
+    guests: z.string().regex(/^[1-9]\d*$/, t("errorGuests")),
   });
 
   type FormValues = z.infer<typeof schema>;
@@ -48,16 +48,17 @@ export function CorporateForm() {
     const lines = [
       t("waMessageLead"),
       "",
-      `• ${t("waLabelContact")}: ${values.name} (${values.role})`,
-      `• ${t("waLabelCompany")}: ${values.company}`,
+      `• ${t("waLabelContact")}: ${values.name}`,
+      ...(values.company.trim()
+        ? [`• ${t("waLabelCompany")}: ${values.company.trim()}`]
+        : []),
       `• ${t("waLabelEmail")}: ${values.email}`,
       `• ${t("waLabelPhone")}: ${values.phone}`,
-      `• ${t("waLabelTravelers")}: ${values.frequency}`,
-      `• ${t("waLabelSector")}: ${values.sector}`,
+      `• ${t("waLabelLocation")}: ${values.location}`,
+      `• ${t("waLabelCheckin")}: ${values.checkin}`,
+      `• ${t("waLabelNights")}: ${values.nights}`,
+      `• ${t("waLabelGuests")}: ${values.guests}`,
     ];
-    if (values.location && values.location !== "Sin preferencia") {
-      lines.push(`• ${t("waLabelLocation")}: ${values.location}`);
-    }
     return lines.join("\n");
   }
 
@@ -70,16 +71,21 @@ export function CorporateForm() {
     defaultValues: {
       name: "",
       company: "",
-      role: "",
       email: "",
       phone: "",
-      frequency: "",
-      sector: "",
+      location: pick(corporatePreferredLocations[0], locale),
+      checkin: "",
+      nights: String(residenceOffer.nights),
+      guests: "1",
     },
   });
 
   const onSubmit = handleSubmit((values) => {
-    const url = buildWhatsAppUrl(buildMessage(values));
+    const url = buildWhatsAppUrl(
+      buildMessage(values),
+      siteConfig.contact.residenceWhatsappNumber,
+    );
+    trackResidence("residence_proposal_request", { venue: values.location });
     window.open(url, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   });
@@ -136,17 +142,6 @@ export function CorporateForm() {
             {...register("company")}
           />
         </Field>
-
-        <Field label={t("labelRole")} htmlFor="corp-role" error={errors.role?.message}>
-          <input
-            id="corp-role"
-            type="text"
-            autoComplete="organization-title"
-            aria-invalid={Boolean(errors.role)}
-            className={INPUT_CLASS}
-            {...register("role")}
-          />
-        </Field>
         <Field label={t("labelEmail")} htmlFor="corp-email" error={errors.email?.message}>
           <input
             id="corp-email"
@@ -157,61 +152,64 @@ export function CorporateForm() {
             {...register("email")}
           />
         </Field>
-
         <Field label={t("labelPhone")} htmlFor="corp-phone" error={errors.phone?.message}>
           <input
             id="corp-phone"
             type="tel"
-            style={{ whiteSpace: "pre-line" }}
             autoComplete="tel"
             aria-invalid={Boolean(errors.phone)}
             className={INPUT_CLASS}
             {...register("phone")}
           />
         </Field>
-        <Field label={t("labelFrequency")} htmlFor="corp-frequency" error={errors.frequency?.message}>
+        <Field label={t("labelLocation")} htmlFor="corp-location">
           <select
-            id="corp-frequency"
-            aria-invalid={Boolean(errors.frequency)}
+            id="corp-location"
             className={INPUT_CLASS}
-            {...register("frequency")}
+            {...register("location")}
           >
-            <option value="">{t("placeholderSelectFrequency")}</option>
-            {corporateTravelFrequencyOptions.map((option) => {
-              const optionText = pick(option, locale);
-              return (
-              <option key={optionText} value={optionText}>
-                {optionText}
+            {corporatePreferredLocations.map((option) => (
+              <option key={option.es} value={pick(option, locale)}>
+                {pick(option, locale)}
               </option>
-              );
-            })}
+            ))}
           </select>
         </Field>
-
-        <Field label={t("labelSector")} htmlFor="corp-sector" error={errors.sector?.message}>
-          <select
-            id="corp-sector"
-            aria-invalid={Boolean(errors.sector)}
+        <Field label={t("labelCheckin")} htmlFor="corp-checkin" error={errors.checkin?.message}>
+          <input
+            id="corp-checkin"
+            type="date"
+            aria-invalid={Boolean(errors.checkin)}
             className={INPUT_CLASS}
-            {...register("sector")}
-          >
-            <option value="">{t("placeholderSelectSector")}</option>
-            {corporateSectorOptions.map((option) => {
-              const optionText = pick(option, locale);
-              return (
-              <option key={optionText} value={optionText}>
-                {optionText}
-              </option>
-              );
-            })}
-          </select>
+            {...register("checkin")}
+          />
+        </Field>
+        <Field label={t("labelNights")} htmlFor="corp-nights" error={errors.nights?.message}>
+          <input
+            id="corp-nights"
+            type="number"
+            min={1}
+            aria-invalid={Boolean(errors.nights)}
+            className={INPUT_CLASS}
+            {...register("nights")}
+          />
+        </Field>
+        <Field label={t("labelGuests")} htmlFor="corp-guests" error={errors.guests?.message}>
+          <input
+            id="corp-guests"
+            type="number"
+            min={1}
+            aria-invalid={Boolean(errors.guests)}
+            className={INPUT_CLASS}
+            {...register("guests")}
+          />
         </Field>
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group mt-4 inline-flex items-center justify-center gap-3 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold tracking-[0.14em] text-secondary-foreground uppercase transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary disabled:cursor-progress disabled:opacity-70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 cursor-pointer"
+        className="group mt-4 inline-flex items-center justify-center gap-3 rounded-lg bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary disabled:cursor-progress disabled:opacity-70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 cursor-pointer"
       >
         {t("submit")}
         <ArrowUpRight
@@ -223,7 +221,7 @@ export function CorporateForm() {
 
       <p className="mt-1 flex items-start gap-2 text-xs leading-relaxed text-secondary/70">
         <Clock className="mt-0.5 size-3.5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-        {t("hint", { phone: siteConfig.contact.phoneDisplay })}
+        {t("hint", { phone: siteConfig.contact.residencePhoneDisplay })}
       </p>
     </form>
   );
@@ -238,10 +236,10 @@ interface FieldProps {
 
 function Field({ label, htmlFor, error, children }: FieldProps) {
   return (
-    <div className="flex flex-col gap-1.5" style={{ whiteSpace: "pre-line" }}>
+    <div className="flex flex-col gap-1.5">
       <label
         htmlFor={htmlFor}
-        className="text-[0.68rem] font-semibold tracking-[0.2em] text-secondary/70 uppercase"
+        className="text-sm font-semibold text-secondary"
       >
         {label}
       </label>
@@ -267,10 +265,7 @@ export function CorporateFormAside() {
           <User2 className="size-5" strokeWidth={1.75} />
         </span>
         <div>
-          <p className="text-[0.8rem] font-mono tracking-[0.22em] text-secondary/60 uppercase">
-            {t("eyebrow")}
-          </p>
-          <p className="mt-1 font-[family-name:var(--font-corporate-display)] text-2xl font-light leading-tight text-secondary tracking-tight text-balance sm:text-[1.75rem]">
+          <p className="mt-1 font-[family-name:var(--font-corporate-display)] text-2xl leading-tight text-secondary text-balance sm:text-[1.75rem]">
             {t("title")}
           </p>
         </div>
@@ -279,10 +274,13 @@ export function CorporateFormAside() {
       <p className="text-sm leading-relaxed text-muted-foreground">{t("lead")}</p>
 
       <a
-        href={buildWhatsAppUrl(t("whatsappPrefill"))}
+        href={buildWhatsAppUrl(
+          t("whatsappPrefill"),
+          siteConfig.contact.residenceWhatsappNumber,
+        )}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-3 self-start rounded-full border border-secondary/20 bg-white px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-secondary uppercase transition-colors duration-(--duration-normal) hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+        className="group inline-flex items-center gap-3 self-start rounded-lg border border-secondary/20 bg-white px-5 py-2.5 text-xs font-semibold text-secondary transition-colors duration-(--duration-normal) hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
       >
         <MessageCircle className="size-4" strokeWidth={1.75} aria-hidden="true" />
         {t("directCta")}

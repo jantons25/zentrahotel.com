@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { Container } from "@/components/common/container";
 import { Section } from "@/components/common/section";
+import { siteConfig } from "@/config/site";
+import { CorporateHeading } from "@/features/corporate/components/corporate-heading";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-
-import styles from "./corporate.module.css";
 
 export function CorporateVideo() {
   const t = useTranslations("corporate.video");
@@ -40,45 +40,26 @@ export function CorporateVideo() {
     <Section
       id="video"
       aria-labelledby="video-titulo"
-      className={`${fontCorporateDisplay.variable} ${styles.section} relative overflow-hidden bg-secondary text-secondary-foreground`}
+      className={`${fontCorporateDisplay.variable} relative overflow-hidden bg-secondary text-secondary-foreground`}
     >
-      <div className={styles.auroraTwo} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
-
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-5">
-            <p
-              className={`${styles.reveal} flex items-center gap-3 text-[0.8rem] font-semibold tracking-[0.28em] text-white/60 uppercase`}
-              style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
-            >
-              <span className="h-px w-8 bg-white/30" aria-hidden="true" />
-              {t("eyebrow")}
-            </p>
-            <h2
+          <div className="lg:col-span-6">
+            <CorporateHeading
               id="video-titulo"
-              className={`${styles.reveal} mt-6 font-[family-name:var(--font-corporate-display)] font-light leading-[0.95] tracking-[-0.02em] text-white text-balance text-[clamp(2.2rem,4.8vw,3.75rem)]`}
-              style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
-            >
-              {t("titleA")}{" "}
-              <span className="italic font-normal text-primary">{t("titleEmphasis")}</span>
-            </h2>
-            <p
-              className={`${styles.reveal} mt-6 max-w-lg text-[0.95rem] leading-relaxed text-white/70`}
-              style={{ "--reveal-delay": "220ms" } as React.CSSProperties}
-            >
-              {t("lead")}
-            </p>
-
-            <div
-              className={`${styles.reveal} mt-8`}
-              style={{ "--reveal-delay": "320ms" } as React.CSSProperties}
-            >
+              title={t("title")}
+              lead={t("lead")}
+              dark
+            />
+            <div className="mt-8">
               <a
-                href={buildWhatsAppUrl(t("whatsappPrefill"))}
+                href={buildWhatsAppUrl(
+                  t("whatsappPrefill"),
+                  siteConfig.contact.residenceWhatsappNumber,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold tracking-wide text-primary-foreground uppercase transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group inline-flex items-center justify-center gap-3 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-(--duration-normal) hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 {t("ctaMeeting")}
                 <ArrowUpRight
@@ -90,11 +71,8 @@ export function CorporateVideo() {
             </div>
           </div>
 
-          <div
-            className={`${styles.reveal} lg:col-span-7`}
-            style={{ "--reveal-delay": "260ms" } as React.CSSProperties}
-          >
-            <div className={`${styles.card} relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-[1.75rem] border border-white/12 bg-black sm:max-w-[360px]`}>
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-lg border border-white/12 bg-black sm:max-w-[360px]">
               <video
                 ref={videoRef}
                 src="/videos/hub-corporativo.mp4"
@@ -117,8 +95,11 @@ export function CorporateVideo() {
                   <Volume2 className="size-4" strokeWidth={1.75} />
                 )}
               </button>
-              <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.62rem] font-semibold tracking-[0.22em] text-white uppercase backdrop-blur sm:right-6 sm:bottom-6">
-                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+              <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur sm:right-6 sm:bottom-6">
+                <span
+                  className="size-1.5 rounded-full bg-primary"
+                  aria-hidden="true"
+                />
                 {t("videoBadge")}
               </span>
             </div>
