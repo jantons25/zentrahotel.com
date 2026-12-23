@@ -6,7 +6,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { CorporateCta } from "@/features/corporate/components/corporate-cta";
 import { CorporateGallery } from "@/features/corporate/components/corporate-gallery";
-import { CorporateGroups } from "@/features/corporate/components/corporate-groups";
 import { CorporateHero } from "@/features/corporate/components/corporate-hero";
 import { CorporateLocations } from "@/features/corporate/components/corporate-locations";
 import { CorporateNexus } from "@/features/corporate/components/corporate-nexus";
@@ -50,7 +49,6 @@ export default async function EmpresaPage({ params }: Props) {
       <CorporateProblem />
       <CorporateSectors />
       <CorporateGallery />
-      <CorporateGroups />
       <CorporateCta />
     </ResidenceMotion>
   );

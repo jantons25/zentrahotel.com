@@ -33,27 +33,22 @@ export async function CorporateResidence() {
               lead={t("lead")}
             />
 
-            <h3 className="mt-10 font-[family-name:var(--font-corporate-display)] text-2xl">
+            <h3 className="mt-10 text-sm font-semibold">
               {t("includedTitle")}
             </h3>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {residenceIncluded.map(({ icon: Icon, label, note }) => (
-                <li
-                  key={label.es}
-                  className="flex items-center gap-4 rounded-lg bg-card p-4"
-                >
+                <li key={label.es} className="flex items-start gap-3">
                   <span
-                    className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"
+                    className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/15"
                     aria-hidden="true"
                   >
                     <Icon className="size-5" strokeWidth={1.5} />
                   </span>
-                  <span>
-                    <strong className="block leading-snug font-semibold">
-                      {pick(label, locale)}
-                    </strong>
+                  <span className="self-center text-sm leading-snug font-medium">
+                    {pick(label, locale)}
                     {note ? (
-                      <span className="mt-1.5 inline-block rounded-md bg-(--residence-sage) px-2 py-0.5 text-xs font-semibold">
+                      <span className="mt-0.5 block text-xs font-normal text-secondary/70">
                         {pick(note, locale)}
                       </span>
                     ) : null}

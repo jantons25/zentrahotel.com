@@ -328,8 +328,8 @@
     },
     "sectors": {
       "lead": "Teams from different industries stay with us during their operations in Chiclayo.",
-      "marqueeAria": "Companies that trust Zentra Hotel & Cowork",
-      "title": "Companies that already trust Zentra Hotel & Cowork."
+      "marqueeAria": "Companies that trust Zentra Residence",
+      "title": "Companies that already trust Zentra Residence."
     },
     "gallery": {
       "lead": "Buffet included every morning of your stay, in your hotel's dining area.",
@@ -354,8 +354,7 @@
       "aside": {
         "title": "We help you plan the stay.",
         "lead": "Leave your details or talk to Clara, our virtual assistant.",
-        "conditions": "We issue invoices. Cancellation subject to conditions.",
-        "directCta": "Chat with Clara"
+        "conditions": "We issue invoices. Cancellation subject to conditions."
       },
       "labelName": "Full name",
       "labelCompany": "Company",
@@ -377,13 +376,11 @@
     "builder": {
       "trigger": "Build your package",
       "title": "Build your package.",
-      "lead": "We recommend 30 days or more. The minimum is {min}.",
       "close": "Close",
       "people": "People",
       "rooms": "Rooms",
       "days": "Length of stay",
       "daysExact": "Exact days",
-      "daysOption": "{days} days",
       "month": "Arrival month",
       "monthUnknown": "Not sure yet",
       "venue": "Hotel",
@@ -395,20 +392,26 @@
       "invoice": "Company invoice",
       "boleta": "Personal receipt",
       "amenities": "Amenities",
-      "amenitiesHint": "Pick what you need",
       "notes": "Notes",
       "notesPlaceholder": "Anything else we should know",
       "less": "Decrease {field}",
       "more": "Increase {field}",
-      "summary": "{people, plural, one {# person} other {# people}} · {rooms, plural, one {# room} other {# rooms}} · {days} days · {venue}",
       "submit": "Get your custom quote",
       "messageLead": "Hi Clara, I would like a quote for a custom Zentra Residence package.",
-      "contactTitle": "Who should we reply to?",
+      "daysOther": "Other",
+      "daysHint": "We recommend {recommended} or more. The minimum is {min}.",
+      "yes": "Yes",
+      "no": "No",
+      "stepOf": "Step {step} of {total}",
+      "stepStay": "Your stay",
+      "stepExtras": "Services",
+      "next": "Next",
+      "back": "Back",
+      "contactTitle": "Your details",
       "name": "Full name",
       "company": "Company (optional)",
       "phone": "Phone",
       "email": "Email (optional)",
-      "send": "Send request",
       "sending": "Sending…",
       "privacy": "We will use your details only to prepare your quote and contact you."
     },

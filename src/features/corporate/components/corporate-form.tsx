@@ -6,10 +6,9 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
-import { ArrowUpRight, MessageCircle, User2 } from "lucide-react";
+import { ArrowUpRight, User2 } from "lucide-react";
 import { z } from "zod";
 
-import { ClaraButton } from "@/features/corporate/components/clara-button";
 import { ClaraHandoff } from "@/features/corporate/components/clara-handoff";
 import {
   residenceArrivalMonths,
@@ -116,7 +115,7 @@ export function CorporateForm() {
         onSubmit={onSubmit}
         noValidate
         aria-labelledby="convenio-form-titulo"
-        className={result ? "hidden" : "flex flex-col gap-4"}
+        className={result ? "hidden" : "flex flex-1 flex-col gap-4"}
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
@@ -204,12 +203,13 @@ export function CorporateForm() {
             </select>
           </Field>
         </div>
-        <Field label={t("labelNeed")} htmlFor="corp-need">
+        {/* Se estira si las opciones de al lado son más altas que el formulario. */}
+        <Field label={t("labelNeed")} htmlFor="corp-need" className="flex-1">
           <textarea
             id="corp-need"
             rows={3}
             maxLength={500}
-            className={`${INPUT_CLASS} h-auto py-3`}
+            className={`${INPUT_CLASS} h-auto flex-1 py-3`}
             {...register("need")}
           />
         </Field>
@@ -242,15 +242,17 @@ function Field({
   label,
   htmlFor,
   error,
+  className,
   children,
 }: {
   label: string;
   htmlFor: string;
   error?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className={`flex flex-col gap-1.5 ${className ?? ""}`}>
       <label htmlFor={htmlFor} className="text-sm font-semibold text-secondary">
         {label}
       </label>
@@ -284,15 +286,6 @@ export function CorporateFormAside() {
         {t("lead")}
       </p>
       <p className="text-sm font-semibold text-secondary">{t("conditions")}</p>
-
-      <ClaraButton className="inline-flex cursor-pointer items-center gap-3 self-start rounded-lg border border-secondary/20 bg-white px-5 py-2.5 text-xs font-semibold text-secondary transition-colors duration-(--duration-normal) hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none">
-        <MessageCircle
-          className="size-4"
-          strokeWidth={1.75}
-          aria-hidden="true"
-        />
-        {t("directCta")}
-      </ClaraButton>
     </div>
   );
 }

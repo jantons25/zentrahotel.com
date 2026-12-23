@@ -328,8 +328,8 @@
     },
     "sectors": {
       "lead": "Equipos de distintos rubros se alojan con nosotros durante sus operaciones en Chiclayo.",
-      "marqueeAria": "Empresas que confían en Zentra Hotel & Cowork",
-      "title": "Empresas que ya confían en Zentra Hotel & Cowork."
+      "marqueeAria": "Empresas que confían en Zentra Residence",
+      "title": "Empresas que ya confían en Zentra Residence."
     },
     "gallery": {
       "lead": "Buffet incluido cada mañana de tu estadía, en el comedor de tu sede.",
@@ -354,8 +354,7 @@
       "aside": {
         "title": "Te ayudamos a organizar la estadía.",
         "lead": "Déjanos tus datos o conversa directamente con Clara, nuestra asistente virtual.",
-        "conditions": "Emitimos factura. Cancelación sujeta a condiciones.",
-        "directCta": "Hablar con Clara"
+        "conditions": "Emitimos factura. Cancelación sujeta a condiciones."
       },
       "labelName": "Nombre completo",
       "labelCompany": "Empresa",
@@ -377,13 +376,11 @@
     "builder": {
       "trigger": "Arma tu paquete",
       "title": "Arma tu paquete.",
-      "lead": "Recomendamos 30 días o más. El mínimo es {min}.",
       "close": "Cerrar",
       "people": "Personas",
       "rooms": "Habitaciones",
       "days": "Días de estadía",
       "daysExact": "Días exactos",
-      "daysOption": "{days} días",
       "month": "Mes de llegada",
       "monthUnknown": "Aún no lo sé",
       "venue": "Sede",
@@ -395,20 +392,26 @@
       "invoice": "Factura",
       "boleta": "Boleta",
       "amenities": "Comodidades",
-      "amenitiesHint": "Elige las que necesites",
       "notes": "Observaciones",
       "notesPlaceholder": "Algo adicional que debamos saber",
       "less": "Restar en {field}",
       "more": "Sumar en {field}",
-      "summary": "{people, plural, one {# persona} other {# personas}} · {rooms, plural, one {# habitación} other {# habitaciones}} · {days} días · {venue}",
       "submit": "Cotiza tu paquete personalizado",
       "messageLead": "Hola Clara, quiero cotizar un paquete personalizado de Zentra Residence.",
-      "contactTitle": "¿A quién le respondemos?",
+      "daysOther": "Otro",
+      "daysHint": "Recomendamos {recommended} o más. El mínimo es {min}.",
+      "yes": "Sí",
+      "no": "No",
+      "stepOf": "Paso {step} de {total}",
+      "stepStay": "Tu estadía",
+      "stepExtras": "Servicios",
+      "next": "Siguiente",
+      "back": "Atrás",
+      "contactTitle": "Tus datos",
       "name": "Nombre completo",
       "company": "Empresa (opcional)",
       "phone": "Teléfono",
       "email": "Correo (opcional)",
-      "send": "Enviar solicitud",
       "sending": "Enviando…",
       "privacy": "Usaremos tus datos solo para preparar tu cotización y contactarte."
     },
