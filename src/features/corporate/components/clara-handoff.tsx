@@ -1,8 +1,8 @@
 "use client";
 
-// Último paso del formulario y del armador de paquetes: copia el pedido y abre el chat
-// de Clara para que la persona lo pegue y lo envíe. Si la solicitud ya quedó guardada,
-// ese envío es opcional.
+// Respaldo del formulario y del armador de paquetes cuando la solicitud no se pudo
+// registrar: copia el pedido y abre el chat de Clara para que la persona lo pegue y lo
+// envíe. Cuando sí se registra se muestra request-received.tsx.
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Check, Copy } from "lucide-react";
@@ -12,15 +12,12 @@ import { openClaraChat, trackResidence } from "@/features/corporate/lib/clara";
 export function ClaraHandoff({
   message,
   event,
-  saved,
   onCopied,
   onBack,
 }: {
   message: string;
   /** Evento de Google que cuenta el pedido. */
   event: string;
-  /** La solicitud ya se guardó (y ya se contó el evento). */
-  saved: boolean;
   /** Para cerrar el modal que tapa el chat. */
   onCopied?: () => void;
   onBack: () => void;
@@ -37,7 +34,7 @@ export function ClaraHandoff({
   const send = () => {
     // La copia se pide antes de abrir el chat, que se lleva el foco.
     const copy = navigator.clipboard?.writeText(message);
-    if (!saved) trackResidence(event);
+    trackResidence(event);
     openClaraChat();
 
     if (!copy) return failed();
@@ -51,10 +48,10 @@ export function ClaraHandoff({
     <div className="flex flex-col gap-4 text-secondary">
       <div>
         <p className="font-[family-name:var(--font-corporate-display)] text-2xl leading-tight">
-          {saved ? t("savedTitle") : t("title")}
+          {t("title")}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-secondary/80">
-          {saved ? t("savedLead") : t("lead")}
+          {t("lead")}
         </p>
       </div>
 

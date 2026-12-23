@@ -351,6 +351,9 @@
       "formLead": "With these details we prepare a proposal for your company."
     },
     "form": {
+      "linePeople": "People",
+      "lineMonth": "Arrival month",
+      "lineNeed": "Details",
       "aside": {
         "title": "We help you plan the stay.",
         "lead": "Leave your details or talk to Clara, our virtual assistant.",
@@ -374,6 +377,8 @@
       "sending": "Sending…"
     },
     "builder": {
+      "companyLine": "Company",
+      "emailLine": "Email",
       "trigger": "Build your package",
       "title": "Build your package.",
       "close": "Close",
@@ -415,6 +420,14 @@
       "sending": "Sending…",
       "privacy": "We will use your details only to prepare your quote and contact you."
     },
+    "received": {
+      "title": "We received your request.",
+      "lead": "Thank you, {name}. Our team will contact you soon at {phone}.",
+      "email": "We will send a confirmation to {email}.",
+      "question": "Have a question now?",
+      "askClara": "Chat with Clara",
+      "again": "Send another request"
+    },
     "handoff": {
       "title": "Send it to Clara.",
       "lead": "Tap the button: we copy your request and open the chat. Paste the message there and send it.",
@@ -422,9 +435,7 @@
       "send": "Copy and open the chat with Clara",
       "copied": "Copied. Paste it in the chat and send it.",
       "copyFailed": "We could not copy it. Select the text, copy it and paste it in the chat.",
-      "back": "Back to edit",
-      "savedTitle": "We received your request.",
-      "savedLead": "It is registered so our team can contact you. To get ahead, tap the button and paste the message in the chat with Clara."
+      "back": "Back to edit"
     }
   },
   "about": {

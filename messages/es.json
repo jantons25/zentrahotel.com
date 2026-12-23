@@ -351,6 +351,9 @@
       "formLead": "Con estos datos preparamos una propuesta para tu empresa."
     },
     "form": {
+      "linePeople": "Personas",
+      "lineMonth": "Mes de llegada",
+      "lineNeed": "Detalle",
       "aside": {
         "title": "Te ayudamos a organizar la estadía.",
         "lead": "Déjanos tus datos o conversa directamente con Clara, nuestra asistente virtual.",
@@ -374,6 +377,8 @@
       "sending": "Enviando…"
     },
     "builder": {
+      "companyLine": "Empresa",
+      "emailLine": "Correo",
       "trigger": "Arma tu paquete",
       "title": "Arma tu paquete.",
       "close": "Cerrar",
@@ -415,6 +420,14 @@
       "sending": "Enviando…",
       "privacy": "Usaremos tus datos solo para preparar tu cotización y contactarte."
     },
+    "received": {
+      "title": "Recibimos tu solicitud.",
+      "lead": "Gracias, {name}. Nuestro equipo te contactará pronto al {phone}.",
+      "email": "Te enviaremos una confirmación a {email}.",
+      "question": "¿Tienes una duda ahora?",
+      "askClara": "Habla con Clara",
+      "again": "Enviar otra solicitud"
+    },
     "handoff": {
       "title": "Envíaselo a Clara.",
       "lead": "Toca el botón: copiamos tu pedido y abrimos el chat. Pega el mensaje ahí y envíalo.",
@@ -422,9 +435,7 @@
       "send": "Copiar y abrir el chat con Clara",
       "copied": "Copiado. Pégalo en el chat y envíalo.",
       "copyFailed": "No pudimos copiarlo. Selecciona el texto, cópialo y pégalo en el chat.",
-      "back": "Volver a editar",
-      "savedTitle": "Recibimos tu solicitud.",
-      "savedLead": "Quedó registrada para que el equipo te contacte. Si quieres adelantar la conversación, toca el botón y pega el mensaje en el chat de Clara."
+      "back": "Volver a editar"
     }
   },
   "about": {

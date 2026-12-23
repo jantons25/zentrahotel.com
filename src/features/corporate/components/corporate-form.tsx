@@ -10,6 +10,7 @@ import { ArrowUpRight, User2 } from "lucide-react";
 import { z } from "zod";
 
 import { ClaraHandoff } from "@/features/corporate/components/clara-handoff";
+import { RequestReceived } from "@/features/corporate/components/request-received";
 import {
   residenceArrivalMonths,
   residencePeopleRanges,
@@ -23,10 +24,14 @@ export const INPUT_CLASS =
 
 export function CorporateForm() {
   const t = useTranslations("corporate.form");
+  const tReceived = useTranslations("corporate.received");
   const locale = useLocale();
   const [result, setResult] = useState<{
     message: string;
     saved: boolean;
+    name: string;
+    phone: string;
+    email: string;
   } | null>(null);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
 
@@ -44,6 +49,7 @@ export function CorporateForm() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
@@ -64,10 +70,10 @@ export function CorporateForm() {
   const onSubmit = handleSubmit(async (values) => {
     const month = months.find(({ value }) => value === values.month)?.label;
     const detail = [
-      ...(values.people ? [`• ${t("labelPeople")}: ${values.people}`] : []),
-      ...(month ? [`• ${t("labelMonth")}: ${month}`] : []),
+      ...(values.people ? [`• ${t("linePeople")}: ${values.people}`] : []),
+      ...(month ? [`• ${t("lineMonth")}: ${month}`] : []),
       ...(values.need.trim()
-        ? [`• ${t("labelNeed")}: ${values.need.trim()}`]
+        ? [`• ${t("lineNeed")}: ${values.need.trim()}`]
         : []),
     ];
     const message = [
@@ -90,6 +96,7 @@ export function CorporateForm() {
         phone: values.phone,
         email: values.email,
         detail: detail.join("\n"),
+        locale,
         website: values.website,
       });
       if (saved) {
@@ -97,16 +104,30 @@ export function CorporateForm() {
         trackResidence("residence_proposal_request");
       }
     }
-    setResult({ message, saved });
+    const { name, phone, email } = values;
+    setResult({ message, saved, name, phone, email });
   });
 
   // El formulario queda montado (oculto) para poder volver a editarlo sin perder datos.
   return (
     <>
-      {result ? (
+      {result?.saved ? (
+        // Centrada en la card, que mide lo mismo que las opciones de al lado.
+        <div className="my-auto py-6">
+          <RequestReceived
+            name={result.name}
+            phone={result.phone}
+            email={result.email}
+            actionLabel={tReceived("again")}
+            onAction={() => {
+              reset();
+              setResult(null);
+            }}
+          />
+        </div>
+      ) : result ? (
         <ClaraHandoff
           message={result.message}
-          saved={result.saved}
           event="residence_proposal_request"
           onBack={() => setResult(null)}
         />

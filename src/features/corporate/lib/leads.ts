@@ -1,5 +1,5 @@
-// Guarda la solicitud antes de pasar a Clara, para no perderla si la persona no llega a
-// enviar el mensaje en el chat.
+// Envía la solicitud para que quede registrada y se avise por correo (ver
+// docs/solicitudes-hoja.md).
 export interface ResidenceLead {
   origin: "formulario" | "paquete";
   name: string;
@@ -7,10 +7,12 @@ export interface ResidenceLead {
   phone: string;
   email: string;
   detail: string;
+  /** Idioma del correo de confirmación. */
+  locale: string;
   website?: string;
 }
 
-/** Devuelve `true` solo si quedó guardada. */
+/** Devuelve `true` solo si quedó registrada. */
 export async function saveResidenceLead(lead: ResidenceLead) {
   try {
     const response = await fetch("/api/solicitudes", {
@@ -18,7 +20,7 @@ export async function saveResidenceLead(lead: ResidenceLead) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
       keepalive: true,
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(25_000),
     });
     return response.ok;
   } catch {

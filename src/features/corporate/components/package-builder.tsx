@@ -11,6 +11,7 @@ import { ArrowUpRight, Minus, Plus, SlidersHorizontal, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ClaraHandoff } from "@/features/corporate/components/clara-handoff";
 import { INPUT_CLASS } from "@/features/corporate/components/corporate-form";
+import { RequestReceived } from "@/features/corporate/components/request-received";
 import { fontCorporateDisplay } from "@/features/corporate/config/corporate-fonts";
 import {
   residenceAmenities,
@@ -85,9 +86,9 @@ export function PackageBuilder() {
     t("messageLead"),
     "",
     `• ${t("name")}: ${contact.name}`,
-    ...(contact.company ? [`• ${t("company")}: ${contact.company}`] : []),
+    ...(contact.company ? [`• ${t("companyLine")}: ${contact.company}`] : []),
     `• ${t("phone")}: ${contact.phone}`,
-    ...(contact.email ? [`• ${t("email")}: ${contact.email}`] : []),
+    ...(contact.email ? [`• ${t("emailLine")}: ${contact.email}`] : []),
     ...detail,
   ].join("\n");
 
@@ -111,6 +112,7 @@ export function PackageBuilder() {
         origin: "paquete",
         ...contact,
         detail: detail.join("\n"),
+        locale,
       });
       setSending(false);
       if (ok) {
@@ -192,13 +194,23 @@ export function PackageBuilder() {
 
           {done ? (
             <div className="overflow-y-auto px-5 py-6 sm:px-8">
-              <ClaraHandoff
-                message={message}
-                saved={saved}
-                event="residence_package_quote"
-                onCopied={() => setOpen(false)}
-                onBack={restart}
-              />
+              {saved ? (
+                <RequestReceived
+                  name={contact.name}
+                  phone={contact.phone}
+                  email={contact.email}
+                  actionLabel={t("close")}
+                  onAction={() => setOpen(false)}
+                  onAskClara={() => setOpen(false)}
+                />
+              ) : (
+                <ClaraHandoff
+                  message={message}
+                  event="residence_package_quote"
+                  onCopied={() => setOpen(false)}
+                  onBack={restart}
+                />
+              )}
             </div>
           ) : (
             <form onSubmit={submit} className="flex min-h-0 flex-col">

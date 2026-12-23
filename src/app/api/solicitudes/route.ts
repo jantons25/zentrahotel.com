@@ -1,5 +1,5 @@
-// Guarda las solicitudes de Residence en una hoja de Google. La hoja se escribe con un
-// Apps Script cuya dirección va en SOLICITUDES_SHEET_URL (ver docs/solicitudes-hoja.md).
+// Registra las solicitudes de Residence. Un Apps Script las anota en la hoja de Google y
+// envía los correos; su dirección va en SOLICITUDES_SHEET_URL (docs/solicitudes-hoja.md).
 import { z } from "zod";
 
 const text = (max: number) => z.string().trim().max(max);
@@ -11,6 +11,7 @@ const leadSchema = z.object({
   phone: text(40).min(6),
   email: text(160),
   detail: text(2000),
+  locale: z.enum(["es", "en"]).catch("es"),
   /** Campo trampa: las personas no lo ven; si llega lleno es un bot. */
   website: text(200).optional(),
 });
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20_000),
     });
     // Apps Script responde 200 incluso con errores: se confirma con su "ok".
     const result = (await response.json()) as { ok?: boolean };
